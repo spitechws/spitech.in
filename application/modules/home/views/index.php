@@ -62,7 +62,7 @@
                                 ?>             
                                 <div class="col-md-3">
                                     <div class="client-box"> 
-                                        <a href="<?php echo $link; ?>" target="_blank" >
+                                        <a>
                                             <img src="<?php echo $image; ?>" alt="<?php echo $title; ?>" class="img-responsive center-block client-img" />
                                             <h5 class="text-center client-title"><?php echo $title; ?></h5>
                                         </a>

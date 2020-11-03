@@ -10,7 +10,7 @@
     /*-------------------------------------
      jQuery MeanMenu
      -------------------------------------*/
-    $('nav#dropdown').meanmenu({siteLogo: "<a href='index.php'><img src='http://spitech.in/assets-site/logo/spitech_logo.png'/></a>"});
+    $('nav#dropdown').meanmenu({siteLogo: "<a href='index.php'><img src='https://spitech.in/assets-site/images/logo.png'/></a>"});
 
     /*-------------------------------------
      Jquery Fixed Header Menu
