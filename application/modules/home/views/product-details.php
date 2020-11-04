@@ -40,13 +40,10 @@ if (isset($aProductDetails) && is_object($aProductDetails) && !empty($aProductDe
                             <div class="tab-content">
 
                                 <div class="overlayer"></div>
-                                <a href="single-product.html" class="zoom ex"> 
+                                <a class="zoom ex"> 
                                     <?php echo $image; ?>
                                     <div class="overlayer"></div>
                                 </a>
-
-
-
                             </div>
                             <?php include_once('product-sidebar-home.php'); ?>
                         </div>

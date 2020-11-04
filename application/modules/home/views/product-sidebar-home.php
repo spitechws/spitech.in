@@ -7,7 +7,7 @@
                 foreach ($aProduct as $row) {
                     $name = $row->caption;
                     ?>
-                    <li><a href="<?php echo base_url() ?>product?product=<?php echo base64_encode($row->product_id); ?>"><?php echo $name; ?></a></li>
+                    <li><a href="<?php echo base_url() ?>product-details?product=<?php echo base64_encode($row->product_id); ?>"><?php echo $name; ?></a></li>
                     <?php
                 }
             }
