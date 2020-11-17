@@ -26,10 +26,25 @@ if (!function_exists('admin_url')) {
 		return base_url().'admin/';
 	}
 }
+if (!function_exists('support_url')) {
+	function support_url() {
+		return base_url().'support/';
+	}
+}
 if (!function_exists('site_assets')) {
 	function site_assets() {
 		echo base_url().config_item('site_assets').'/';
 	}
+}
+
+if (!function_exists('module_path')) {
+    function module_path($module_name, $module_directory = '') {
+        $path=config_item('root_path') . 'application/modules/' . $module_name . '/';
+        if ($module_directory != '') {
+            $path=config_item('root_path') . 'application/modules/' . $module_name . '/' . $module_directory . '/';
+        }       
+        return $path;
+    }
 }
 
 ?>

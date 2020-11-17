@@ -1,0 +1,22 @@
+.main-menu li.active{
+    background-color:green;
+}
+.main-menu ul > li.active > a{
+    color:white;
+}
+.main-menu nav {
+    margin-top: 40px;
+}
+.main-menu nav > ul > li > a {
+    line-height: 35px;
+}
+@media only screen and (max-width: 767px)
+{
+    .mean-container .mean-bar {
+        background: #FFFFFF;
+    }
+    .mean-container a.meanmenu-reveal span {
+        background: #000000;
+    }
+}
+

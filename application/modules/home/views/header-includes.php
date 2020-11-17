@@ -22,6 +22,7 @@
 <link rel="stylesheet" href="<?php site_assets()?>vendor/slider/css/preview.css" type="text/css" media="screen" />
 <link rel="stylesheet" href="<?php site_assets()?>css/style.css">
 <link rel="stylesheet" href="<?php site_assets()?>css/button.css">
+<link rel="stylesheet" href="<?php site_assets()?>css/custom.css">
 <script src="<?php site_assets()?>js/jquery-1.11.1.min.js" type="text/javascript"></script> 
 <script src="<?php site_assets()?>js/bootstrap.min.js" type="text/javascript"></script> 
 <script type="text/javascript">

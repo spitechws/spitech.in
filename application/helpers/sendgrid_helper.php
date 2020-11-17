@@ -11,6 +11,7 @@ if (!function_exists('sendSendgridEmail')) {
       'html' => '<p> the HTML </p>',
       'text' => 'the plain text',
       'from' => 'example@sendgrid.com',
+      'fromname' => 'spitech',
       'files[' . $fileName . ']' => '@' . $filePath . '/' . $fileName
       );
      */
@@ -23,16 +24,12 @@ if (!function_exists('sendSendgridEmail')) {
         $request = $url . 'api/mail.send.json';
         $arrParam['api_user'] = $user;
         $arrParam['api_key'] = $pass;
-        // Generate curl request
-        $session = curl_init($request);
-        // Tell curl to use HTTP POST
-        curl_setopt($session, CURLOPT_POST, true);
-        // Tell curl that this is the body of the POST
-        curl_setopt($session, CURLOPT_POSTFIELDS, $arrParam);
-        // Tell curl not to return headers, but do return the response
+       
+        $session = curl_init($request);      
+        curl_setopt($session, CURLOPT_POST, true);      
+        curl_setopt($session, CURLOPT_POSTFIELDS, $arrParam);      
         curl_setopt($session, CURLOPT_HEADER, false);
-        curl_setopt($session, CURLOPT_RETURNTRANSFER, true);
-        // obtain response
+        curl_setopt($session, CURLOPT_RETURNTRANSFER, true);      
         $response = curl_exec($session);
         curl_close($session);
         $strRetMessage = json_decode($response);

@@ -81,6 +81,20 @@ if (!function_exists('checkAdminLogin')) {
 
 }
 
+
+if (!function_exists('checkSupportLogin')) {
+
+    function checkSupportLogin() {      
+        if (isset($_SESSION['aCustomer']) && isset($_SESSION['aCustomer']->customer_id) && $_SESSION['aCustomer']->customer_id>0) {
+
+        }else{
+           header("location:".base_url().'support/');
+           exit;
+       }
+   }
+
+}
+
 if (!function_exists('set_message')) {
 
     function set_message($msg, $type = 's') {

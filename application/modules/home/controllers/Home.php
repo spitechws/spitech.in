@@ -8,31 +8,21 @@ class Home extends MY_Controller {
     function __construct() {
         parent::__construct();
         parent::setModuleUrl('home');
-        $this->load->model('HomeModel', 'oMainModel');
+        $this->load->model('Home_model', 'oMainModel');
 
         $this->load->models(array(
             'admin/Enquiry_model',
             'admin/Feedback_model',
             'admin/Quote_model',
-            'admin/Banner_model',
-            'admin/Gallery_model',
-            'admin/Media_model',
-            'admin/News_model',
-            'admin/Facility_model',
-            'admin/Faculty_model',
-            'admin/Topper_model',
-            'admin/Course_model',
-            'admin/Service_model',
-            'admin/Support_model',
-            'admin/Industry_model',
+            'admin/Banner_model', 
+            'admin/Service_model',  
             'admin/Client_model',
-            'admin/Product_model',
-            'admin/Download_model'
+            'admin/Product_model'
         ));
     }
 
     function _remap($method) {
-        $pages = array('index', 'videos', 'curriculum', 'about', 'contact', 'vision-mission', 'founders-message', 'solution', 'quality-policy', 'facilities', 'directors-message', 'gallery', 'sitemap', 'facilities', 'fee-structure', 'terms-conditions', 'privacy-policy', 'faculty', 'toppers', 'disclaimer', 'download', 'course', 'enquiry', 'downloads', 'news-media', 'academic-calendar', 'faculty', 'examination', 'admission-procedure', 'code-of-conduct', 'scholarship', 'management', 'admission', 'admission-process', 'become-reseller', 'departments', 'events', 'refund-policy', 'feedback', 'imp-links', 'quote', 'videos', 'events', 'service', 'support', 'industry', 'product', 'product-details');
+        $pages = array('index', 'videos', 'curriculum','about', 'contact', 'vision-mission', 'founders-message', 'solution', 'quality-policy', 'facilities', 'directors-message', 'gallery', 'sitemap', 'facilities', 'fee-structure', 'terms-conditions', 'privacy-policy', 'faculty', 'toppers', 'disclaimer', 'download', 'course', 'enquiry', 'downloads', 'news-media', 'academic-calendar', 'faculty', 'examination', 'admission-procedure', 'code-of-conduct', 'scholarship', 'management', 'admission', 'admission-process', 'become-reseller', 'departments', 'events', 'refund-policy', 'feedback', 'imp-links', 'quote', 'videos', 'events', 'service', 'support', 'industry', 'product', 'product-details');
         if (config_item('is_suspended') == "1") {
             suspended();
         } else if (config_item('is_underconstruction') == "1") {
@@ -45,15 +35,10 @@ class Home extends MY_Controller {
     }
 
     function cms_page($page_name) {
-        $view_name = $page_name;
-        $data['aNews'] = $this->News_model->get_list_home();
-        $data['aCourse'] = $this->Course_model->get_list_home();
-        $data['aService'] = $this->Service_model->get_list_home();
-        $data['aSupport'] = $this->Support_model->get_list_home();
-        $data['aIndustry'] = $this->Industry_model->get_list_home();
+        $view_name = $page_name;             
         $data['aProduct'] = $this->Product_model->get_list_home();
 
-        $cms_pages = array('about', 'vision-mission', 'founders-message', 'solution', 'facilities', 'directors-message', 'fee-structure', 'terms-conditions', 'privacy-policy', 'disclaimer', 'academic-calendar', 'examination', 'admission-procedure', 'code-of-conduct', 'scholarship', 'management', 'quality-policy', 'refund-policy', 'placement', 'departments', 'syllabus', 'imp-links', 'edu-links', 'videos');
+        $cms_pages = array('about', 'vision-mission','founders-message', 'solution', 'facilities', 'directors-message', 'fee-structure', 'terms-conditions', 'privacy-policy', 'disclaimer', 'academic-calendar', 'examination', 'admission-procedure', 'code-of-conduct', 'scholarship', 'management', 'quality-policy', 'refund-policy', 'placement', 'departments', 'syllabus', 'imp-links', 'edu-links', 'videos');
         if (in_array($page_name, $cms_pages)) {
             $view_name = 'cms';
             //$menu='about';
@@ -67,50 +52,12 @@ class Home extends MY_Controller {
                 $view_name = 'index';
 
                 $str_select = 't1.image,t1.caption,t1.short_description';
-                $data['aBanner'] = $this->Banner_model->get_list_home($str_select, array("t1.status" => '1'));
-                //$data['aGallery']=$this->Gallery_model->get_list_home();
+                $data['aBanner'] = $this->Banner_model->get_list_home($str_select, array("t1.status" => '1'));             
                 $data['aProductlist'] = $this->oMainModel->product_list_home(array(''), '3');
-                $data['aProduct'] = $this->Product_model->get_list_home();
-                $data['aGalleryImages'] = $this->oMainModel->gallery_image_list1(array('b.status' => '1'), '8');
-                $data['aClient'] = $this->Client_model->get_list_home();
-                $data['aFacility'] = $this->Facility_model->get_list_home();
-                $data['aTopper'] = $this->Topper_model->get_list_home();
+                $data['aProduct'] = $this->Product_model->get_list_home();             
+                $data['aClient'] = $this->Client_model->get_list_home();               
                 break;
-
-            /* case "facilities":
-              $view_name='facilities';
-              $data['aFacility']=$this->Facility_model->get_list_home();
-              break; */
-
-            case "faculty":
-                $view_name = 'faculty';
-                $data['aFaculty'] = $this->Faculty_model->get_list_home();
-                break;
-
-            case "toppers":
-                $view_name = 'toppers';
-                $data['aTopper'] = $this->Topper_model->get_list_home();
-                break;
-
-            case "gallery":
-                $view_name = 'gallery';
-                $data['aGallery'] = $this->Gallery_model->get_list_home();
-                break;
-
-            case "events":
-                $view_name = 'events';
-                $data['aMedia'] = $this->Media_model->get_list_home();
-                break;
-
-            case "course":
-                $view_name = 'course';
-                $course_id = 1;
-                if (isset($_GET['course'])) {
-                    $course_id = base64_decode($_GET['course']);
-                }
-                $data['aCourseDetails'] = get_row('course', array("course_id" => $course_id));
-                break;
-
+            
             case "product":
                 $view_name = 'product';
                 $data['aProduct'] = $this->Product_model->get_list_home();
@@ -126,30 +73,8 @@ class Home extends MY_Controller {
                     $cms->page_title = $aProductDetails->caption;
                     $data['aProductDetails'] = $aProductDetails;
                 }
-                break;
-            case "industry":
-                $view_name = 'industry';
-                //$course_id=1;
-                if (isset($_GET['industry'])) {
-                    $industry_id = base64_decode($_GET['industry']);
-                }
-                $data['aIndustryDetails'] = get_row('industry', array("industry_id" => $industry_id));
-                break;
-
-            case "support":
-                $view_name = 'support';
-                $support_id = 1;
-                if (isset($_GET['support'])) {
-                    $support_id = base64_decode($_GET['support']);
-                }
-                $data['aSupportDetails'] = get_row('support', array("support_id" => $support_id));
-                break;
-
-            case "downloads":
-                $view_name = 'downloads';
-                $data['aDownload'] = $this->Download_model->get_list_home();
-                break;
-
+                break;   
+          
             case "contact":
                 $view_name = 'contact';
                 $this->save_enquiry();
@@ -164,7 +89,6 @@ class Home extends MY_Controller {
                 $view_name = 'index';
                 $this->save_quote();
                 break;
-
 
             case "enquiry":
                 $view_name = 'enquiry';

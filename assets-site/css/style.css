@@ -512,7 +512,6 @@ blockquote p::before {
   text-transform: capitalize;
   font-family: 'Poppins', sans-serif;
 }
-.main-menu ul > li.active > a,
 .main-menu ul > li > a:hover {
   color: #14104f;
   -webkit-transition: all 0.3s ease-in-out;
