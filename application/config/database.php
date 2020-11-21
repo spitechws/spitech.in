@@ -24,7 +24,7 @@ $db['default'] = array(
 );
 
 if (is_localhost()) {
-    $db['default']['hostname'] = 'localhost';
+    $db['default']['hostname'] = 'localhost:3308';
     $db['default']['username'] = 'root';
     $db['default']['password'] = '';
     $db['default']['database'] = 'spitech_cms';

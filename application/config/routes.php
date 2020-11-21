@@ -30,5 +30,9 @@ $route["global_api/(:any)"]="home/global_api/$1";
 $route["global_api"]="home/global_api/index/";	
 
 
+$route["sales_api/(:any)"]="api/Sales_api/$1";
+$route["sales_api"]="api/Sales_api/index/";
+
+
 $str_admin=implode("|",$aAdmin);
 $route['^(?!'.$str_admin.').*'] = "home/$0";
