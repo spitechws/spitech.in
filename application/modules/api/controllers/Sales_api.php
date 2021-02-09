@@ -20,14 +20,14 @@ class Sales_api extends MY_Controller {
         send_response($this->response);
     }
     
-    function visit_list() {
+    function company_list() {
         if (is_authorized()) {
-           $this->response = $this->oMainModel->visit_list();           
+           $this->response = $this->oMainModel->company_list();           
         }       
        send_response($this->response);
     }
     
-    function save_company() {
+    function company_save() {
         if (is_authorized()) {
            $this->response = $this->oMainModel->save_company();           
         }       

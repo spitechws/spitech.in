@@ -20,7 +20,7 @@
 <script src="js/html5shiv.js"></script>
 <script src="js/respond.min.js"></script>
 <![endif]-->
-<script src="<?php assets();?>js/jquery-1.11.1.min.js" ></script>
+<script src="<?php assets();?>js/jquery-3.5.1.min.js" ></script>
 <script src="<?php echo base_url();?>ckeditor/ckeditor.js"></script>
 <script src="<?php assets();?>js/dropzone.js"></script>
 <!---Custom Javascript-->

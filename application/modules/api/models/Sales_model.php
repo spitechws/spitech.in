@@ -23,7 +23,7 @@ class Sales_model extends MY_Model {
         return $this->response;
     }
 
-    function visit_list() {
+    function company_list() {
         $type = $this->input->post('type');
         $staff_id = $this->input->post('staff_id');
         $aWhere = array(
@@ -32,22 +32,24 @@ class Sales_model extends MY_Model {
         if ($type == "today") {
             $aWhere['t1.date'] = date('Y-m-d');
         }
-        $str_select = 't1.*';
+        $str_select = "t1.*,t2.staff_name,DATE_FORMAT(t1.date,'%d/%b/%Y') as date";
         $this->db->select($str_select);
         $this->db->from(tbl_prefix() . 'visit as t1');
+        $this->db->join(tbl_prefix() . 'staff as t2','t1.staff_id=t2.staff_id');
         $this->db->where($aWhere);
         $res = $this->db->get()->result();
         if (isset($res) && !empty($res) && is_array($res)) {
             $this->response['status'] = 1;
             $this->response['data'] = $res;
         } else {
-            $this->response["message"] = "No Record Found" . $this->db->last_query();
+            $this->response["message"] = "No Record Found";
         }
         return $this->response;
     }
 
-    function save_company() {
+    function company_save() {
         $company_id = $this->input->post('company_id');
+        $this->form_validation->set_rules('contact_person', 'Contact Person Name', "required");
         $this->form_validation->set_rules('company_name', 'Company Name', "required");
         $this->form_validation->set_rules('contact_no', 'Contact No', "required|valid_unique_mobile[visit,contact_no,company_id,$company_id]");
         if ($this->form_validation->run() == TRUE) {
@@ -57,8 +59,10 @@ class Sales_model extends MY_Model {
             $contact_no = $this->input->post('contact_no');
             $email = $this->input->post('email');
             $address = $this->input->post('address');
+            $whatsapp = $this->input->post('whatsapp');
             $aInput = array(
                 "staff_id" => $staff_id,
+                "whatsapp"=>$whatsapp,
                 "company_name" => $company_name,
                 "contact_person" => $contact_person,
                 "contact_no" => $contact_no,
