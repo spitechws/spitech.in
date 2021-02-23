@@ -29,7 +29,26 @@ class Sales_api extends MY_Controller {
     
     function company_save() {
         if (is_authorized()) {
-           $this->response = $this->oMainModel->save_company();           
+           $this->response = $this->oMainModel->company_save();           
+        }       
+       send_response($this->response);
+    }
+    
+    function visit_list() {
+        if (is_authorized()) {
+           $this->response = $this->oMainModel->visit_list();           
+        }       
+       send_response($this->response);
+    }
+    function visit_save() {
+        if (is_authorized()) {
+           $this->response = $this->oMainModel->visit_save();           
+        }       
+       send_response($this->response);
+    }
+    function service_list() {
+        if (is_authorized()) {
+           $this->response = $this->oMainModel->service_list();           
         }       
        send_response($this->response);
     }
