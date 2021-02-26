@@ -63,14 +63,14 @@ if ( ! function_exists('lang'))
 	 */
 	function lang($line1, $for = '', $attributes = array())
 	{
-		$line = get_instance()->lang->line($line1);
-		if($line==''){
-			$line=$line1;
-		}
-		if ($for !== '')
-		{
-			$line = '<label for="'.$for.'"'._stringify_attributes($attributes).'>'.$line.'</label>';
-		}		
+//		$line = get_instance()->lang->line($line1);
+//		if($line==''){
+//			$line=$line1;
+//		}
+//		if ($for !== '')
+//		{
+//			$line = '<label for="'.$for.'"'._stringify_attributes($attributes).'>'.$line.'</label>';
+//		}		
 		return $line;
 	}
 }
