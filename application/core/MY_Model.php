@@ -224,18 +224,12 @@ class MY_Model extends CI_Model {
         }
     }
 
-    function save($tbl_name = '', $aData, $pk = "id", $isArchive = 0, $printQry = 0) {
+    function save($tbl_name = '', $aData, $pk = "id",$printQry = 0) {
         $response = '';
         $this->db->trans_start();
         if (isset($_POST['rowId']) && $_POST['rowId'] > 0) {
-            //----update record--------			
-            if ($isArchive) {
-                $this->setTable($tbl_name);
-                $aOldData = $this->getRecord('*', array($pk => $_POST['rowId']));
-                $aOldData = (array) $aOldData;
-                $aNewData = $aData;
-                $this->archieveData($tbl_name, $pk, $_POST['rowId'], $aOldData, $aNewData);
-            }
+            //----update record--------		
+           
             $aData['edited_date'] = date('Y-m-d h:i:s');
             $aData['edited_by'] = $_SESSION['aUser']->user_id;
             $this->db->update(tbl_prefix() . $tbl_name, $aData, array($pk => $_POST['rowId']));

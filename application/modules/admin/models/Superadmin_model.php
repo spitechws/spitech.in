@@ -76,7 +76,7 @@ class Superadmin_model extends MY_Model {
 			);
 			$_POST['rowId']=$editId;
 			parent::setTable('modules');
-			$lastId=parent::save($this->tbl_name,$aInput,'module_id',1); 
+			$lastId=parent::save($this->tbl_name,$aInput,'module_id'); 
 			$response['msg']=$lastId;
 		}else{
 			$response['is_error']=1;
