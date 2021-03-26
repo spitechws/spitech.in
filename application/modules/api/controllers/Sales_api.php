@@ -13,6 +13,13 @@ class Sales_api extends MY_Controller {
         $this->load->model('Sales_model', 'oMainModel');
     }
 
+    function home_counters() {
+        if (is_authorized()) {
+           $this->response = $this->oMainModel->home_counters();           
+        }       
+       send_response($this->response);
+    }
+    
     function device_check() {
         if (is_authorized()) {
             $this->response = $this->oMainModel->device_check();            

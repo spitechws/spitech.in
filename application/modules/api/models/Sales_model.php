@@ -146,7 +146,7 @@ class Sales_model extends MY_Model {
                 "company_id" => $company_id,
                 "datetime" => date('Y-m-d h:i:s'),
                 "next_date" => date('Y-m-d', strtotime($next_date))
-            );           
+            );
             $aStaff = get_row('staff', array("staff_id" => $staff_id));
             if (isset($aStaff->staff_id)) {
                 $_POST['rowId'] = $rowId;
@@ -173,6 +173,35 @@ class Sales_model extends MY_Model {
         } else {
             $this->response["message"] = "No Record Found";
         }
+        return $this->response;
+    }
+
+    function home_counters() {
+        $staff_id = $this->input->post('staff_id');
+
+        $temp = new stdClass();
+         $temp->target_achieved_count = 0;
+
+        $aWhere = array(
+            "staff_id" => $staff_id
+        );
+        $temp->company_count = get_count('visit_company', $aWhere);
+        
+        $aWhere = array(
+            "staff_id" => $staff_id,
+            'status' => "1"
+        );
+        $temp->converted_count = get_count('visit_follow_up', $aWhere);
+       
+        $aWhere = array(
+            "staff_id" => $staff_id,
+            'next_date' => date('Y-m-d')
+        );
+        $temp->today_visit_count = get_count('visit_follow_up', $aWhere);
+
+        $this->response['status'] = 1;
+        $this->response['message'] = "success";
+        $this->response['data'] = $temp;
         return $this->response;
     }
 
