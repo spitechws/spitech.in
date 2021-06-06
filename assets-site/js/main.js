@@ -1,376 +1,245 @@
-(function ($) {
+/**
+* Template Name: NewBiz - v4.3.0
+* Template URL: https://bootstrapmade.com/newbiz-bootstrap-business-template/
+* Author: BootstrapMade.com
+* License: https://bootstrapmade.com/license/
+*/
+(function() {
+  "use strict";
 
-    "use strict";
+  /**
+   * Easy selector helper function
+   */
+  const select = (el, all = false) => {
+    el = el.trim()
+    if (all) {
+      return [...document.querySelectorAll(el)]
+    } else {
+      return document.querySelector(el)
+    }
+  }
 
-    /*-------------------------------------
-     Wow js Active
-     -------------------------------------*/
-    new WOW().init();
+  /**
+   * Easy event listener function
+   */
+  const on = (type, el, listener, all = false) => {
+    let selectEl = select(el, all)
+    if (selectEl) {
+      if (all) {
+        selectEl.forEach(e => e.addEventListener(type, listener))
+      } else {
+        selectEl.addEventListener(type, listener)
+      }
+    }
+  }
 
-    /*-------------------------------------
-     jQuery MeanMenu
-     -------------------------------------*/
-    $('nav#dropdown').meanmenu({siteLogo: "<a href='index.php'><img src='https://spitech.in/assets-site/images/logo.png'/></a>"});
+  /**
+   * Easy on scroll event listener 
+   */
+  const onscroll = (el, listener) => {
+    el.addEventListener('scroll', listener)
+  }
 
-    /*-------------------------------------
-     Jquery Fixed Header Menu
-     -----------------------------------*/
-    $(window).scroll(function () {
+  /**
+   * Navbar links active state on scroll
+   */
+  let navbarlinks = select('#navbar .scrollto', true)
+  const navbarlinksActive = () => {
+    let position = window.scrollY + 200
+    navbarlinks.forEach(navbarlink => {
+      if (!navbarlink.hash) return
+      let section = select(navbarlink.hash)
+      if (!section) return
+      if (position >= section.offsetTop && position <= (section.offsetTop + section.offsetHeight)) {
+        navbarlink.classList.add('active')
+      } else {
+        navbarlink.classList.remove('active')
+      }
+    })
+  }
+  window.addEventListener('load', navbarlinksActive)
+  onscroll(document, navbarlinksActive)
 
-        var s = $("#sticker");
-        var w = $(".wrapper");
-        //alert(pos.top);
-        var windowpos = $(window).scrollTop();
-        if ($(window).width() > 767) {
+  /**
+   * Scrolls to an element with header offset
+   */
+  const scrollto = (el) => {
+    let header = select('#header')
+    let offset = header.offsetHeight
 
-            if (windowpos > 0) {
-                s.addClass("stick");
-                var h = $(".header-top-area").outerHeight();
-                w.css('padding-top', h + "px");
-            } else {
-                s.removeClass("stick");
-                w.css('padding-top', 0);
-            }
-
-        }
-
-    });
-
-    /*-------------------------------------
-     jQuery Search Box customization
-     -------------------------------------*/
-    $(".header-top-search.search-box").on('click', '.search-button', function (event) {
-
-        event.preventDefault();
-        var v = $(this).prev('.search-text');
-        if (v.hasClass('active')) {
-            v.removeClass('active');
-        } else {
-            v.addClass('active');
-        }
-        return false;
-
-    });
-
-    /*-------------------------------------
-     About Counter
-     -------------------------------------*/
-    var aboutContainer = $('.about-counter');
-    if (aboutContainer.length) {
-
-        aboutContainer.counterUp({
-            delay: 50,
-            time: 5000
-        });
-
+    if (!header.classList.contains('header-scrolled')) {
+      offset -= 20
     }
 
-    /*-------------------------------------
-     OwlCarousel
-     -------------------------------------*/
-    $('.rc-carousel').each(function () {
+    let elementPos = select(el).offsetTop
+    window.scrollTo({
+      top: elementPos - offset,
+      behavior: 'smooth'
+    })
+  }
 
-        var carousel = $(this),
-            loop = carousel.data('loop'),
-            items = carousel.data('items'),
-            margin = carousel.data('margin'),
-            stagePadding = carousel.data('stage-padding'),
-            autoplay = carousel.data('autoplay'),
-            autoplayTimeout = carousel.data('autoplay-timeout'),
-            smartSpeed = carousel.data('smart-speed'),
-            dots = carousel.data('dots'),
-            nav = carousel.data('nav'),
-            navSpeed = carousel.data('nav-speed'),
-            rXsmall = carousel.data('r-x-small'),
-            rXsmallNav = carousel.data('r-x-small-nav'),
-            rXsmallDots = carousel.data('r-x-small-dots'),
-            rSmall = carousel.data('r-small'),
-            rSmallNav = carousel.data('r-small-nav'),
-            rSmallDots = carousel.data('r-small-dots'),
-            rMedium = carousel.data('r-medium'),
-            rMediumNav = carousel.data('r-medium-nav'),
-            rMediumDots = carousel.data('r-medium-dots');
+  /**
+   * Toggle .header-scrolled class to #header when page is scrolled
+   */
+  let selectHeader = select('#header')
+  if (selectHeader) {
+    const headerScrolled = () => {
+      if (window.scrollY > 100) {
+        selectHeader.classList.add('header-scrolled')
+      } else {
+        selectHeader.classList.remove('header-scrolled')
+      }
+    }
+    window.addEventListener('load', headerScrolled)
+    onscroll(document, headerScrolled)
+  }
 
-        carousel.owlCarousel({
-            loop: (loop ? true : false),
-            items: (items ? items : 4),
-            lazyLoad: true,
-            margin: (margin ? margin : 0),
-            //stagePadding: (stagePadding ? stagePadding : 0),
-            autoplay: (autoplay ? true : false),
-            autoplayTimeout: (autoplayTimeout ? autoplayTimeout : 1000),
-            smartSpeed: (smartSpeed ? smartSpeed : 250),
-            dots: (dots ? true : false),
-            nav: (nav ? true : false),
-            navText: ["<i class='fa fa-angle-left'></i>", "<i class='fa fa-angle-right'></i>"],
-            navSpeed: (navSpeed ? true : false),
-            responsiveClass: true,
-            responsive: {
-                0: {
-                    items: ( rXsmall ? rXsmall : 1),
-                    nav: ( rXsmallNav ? true : false),
-                    dots: ( rXsmallDots ? true : false)
-                },
-                768: {
-                    items: ( rSmall ? rSmall : 3),
-                    nav: ( rSmallNav ? true : false),
-                    dots: ( rSmallDots ? true : false)
-                },
-                992: {
-                    items: ( rMedium ? rMedium : 4),
-                    nav: ( rMediumNav ? true : false),
-                    dots: ( rMediumDots ? true : false)
-                }
-            }
-        });
+  /**
+   * Back to top button
+   */
+  let backtotop = select('.back-to-top')
+  if (backtotop) {
+    const toggleBacktotop = () => {
+      if (window.scrollY > 100) {
+        backtotop.classList.add('active')
+      } else {
+        backtotop.classList.remove('active')
+      }
+    }
+    window.addEventListener('load', toggleBacktotop)
+    onscroll(document, toggleBacktotop)
+  }
 
-    });
+  /**
+   * Mobile nav toggle
+   */
+  on('click', '.mobile-nav-toggle', function(e) {
+    select('#navbar').classList.toggle('navbar-mobile')
+    this.classList.toggle('bi-list')
+    this.classList.toggle('bi-x')
+  })
 
-    /*-------------------------------------
-     On click loadmore functionality
-     -------------------------------------*/
-    $('.loadmore').on('click', 'a', function (e) {
+  /**
+   * Mobile nav dropdowns activate
+   */
+  on('click', '.navbar .dropdown > a', function(e) {
+    if (select('#navbar').classList.contains('navbar-mobile')) {
+      e.preventDefault()
+      this.nextElementSibling.classList.toggle('dropdown-active')
+    }
+  }, true)
 
+  /**
+   * Scrool with ofset on links with a class name .scrollto
+   */
+  on('click', '.scrollto', function(e) {
+    if (select(this.hash)) {
+      e.preventDefault()
+
+      let navbar = select('#navbar')
+      if (navbar.classList.contains('navbar-mobile')) {
+        navbar.classList.remove('navbar-mobile')
+        let navbarToggle = select('.mobile-nav-toggle')
+        navbarToggle.classList.toggle('bi-list')
+        navbarToggle.classList.toggle('bi-x')
+      }
+      scrollto(this.hash)
+    }
+  }, true)
+
+  /**
+   * Scroll with ofset on page load with hash links in the url
+   */
+  window.addEventListener('load', () => {
+    if (window.location.hash) {
+      if (select(window.location.hash)) {
+        scrollto(window.location.hash)
+      }
+    }
+  });
+
+  /**
+   * Porfolio isotope and filter
+   */
+  window.addEventListener('load', () => {
+    let portfolioContainer = select('.portfolio-container');
+    if (portfolioContainer) {
+      let portfolioIsotope = new Isotope(portfolioContainer, {
+        itemSelector: '.portfolio-item'
+      });
+
+      let portfolioFilters = select('#portfolio-flters li', true);
+
+      on('click', '#portfolio-flters li', function(e) {
         e.preventDefault();
-        var _this = $(this),
-            _parent = _this.parents('.menu-list-wrapper'),
-            _target = _parent.find('.menu-list'),
-            _set = _target.find('.menu-item.hidden').slice(0, 2); // Herre 2 is the limit
-        if (_set.length) {
-            _set.animate({opacity: 0});
-            _set.promise().done(function () {
-                _set.removeClass('hidden');
-                _set.show().animate({opacity: 1}, 1000);
-            });
-        } else {
-            _this.text('No more item to display');
-        }
-        return false;
-
-    });
-
-    /*-------------------------------------
-     Jquery Scollup
-     -------------------------------------*/
-    $.scrollUp({
-        scrollText: '<i class="fa fa-arrow-up"></i>',
-        easingType: 'linear',
-        scrollSpeed: 900,
-        animation: 'fade'
-    });
-
-    /*-------------------------------------
-     Accordion
-     -------------------------------------*/
-    var accordion = $('#accordion');
-    accordion.children('.panel').children('.panel-collapse').each(function () {
-        if ($(this).hasClass('in')) {
-            $(this).parent('.panel').children('.panel-heading').addClass('active');
-        }
-    });
-    accordion
-        .on('show.bs.collapse', function (e) {
-            $(e.target).prev('.panel-heading').addClass('active');
-        })
-        .on('hide.bs.collapse', function (e) {
-            $(e.target).prev('.panel-heading').removeClass('active');
+        portfolioFilters.forEach(function(el) {
+          el.classList.remove('filter-active');
         });
+        this.classList.add('filter-active');
 
-
-    /*----------------------------
-     Product Count added spinner
-     ------------------------------ */
-    var spiner = $('.spinner');
-    spiner.find('.btn:first-of-type').on('click', function () {
-        var target = $(this).parents('.spinner').find('input');
-        target.val(parseInt(target.val(), 10) + 1);
-    });
-    spiner.find('.btn:last-of-type').on('click', function () {
-        var target = $(this).parents('.spinner').find('input');
-        target.val(parseInt(target.val(), 10) - 1);
-    });
-
-    /*----------------------------
-     Google Map activation code
-     ------------------------------ */
-    if ($('#googleMap').length) {
-
-        var initialize = function () {
-            var mapOptions = {
-                zoom: 12,
-                scrollwheel: true,
-                center: new google.maps.LatLng(40.70614846, -73.99223328)
-            };
-
-            var map = new google.maps.Map(document.getElementById('googleMap'),
-                mapOptions);
-
-            var marker = new google.maps.Marker({
-                position: map.getCenter(),
-                animation: google.maps.Animation.BOUNCE,
-                icon: 'img/map-marker.png',
-                map: map
-            });
-
-        }
-        google.maps.event.addDomListener(window, 'load', initialize);
-
+        portfolioIsotope.arrange({
+          filter: this.getAttribute('data-filter')
+        });
+        portfolioIsotope.on('arrangeComplete', function() {
+          AOS.refresh()
+        });
+      }, true);
     }
 
-    /*----------------------------
-     Contact Form activation code
-     ------------------------------ */
-    var contactForm = $('#contact-form');
-    if (contactForm.length) {
-        contactForm.validator().on('submit', function (e) {
+  });
 
-            var $this = $(this),
-                $target = contactForm.find(".form-response");
-            if (e.isDefaultPrevented()) {
-                $target.html("<div class='alert alert-success'><p>Please select all required field.</p></div>");
-            } else {
+  /**
+   * Initiate portfolio lightbox 
+   */
+  const portfolioLightbox = GLightbox({
+    selector: '.portfolio-lightbox'
+  });
 
-                // ajax call
-                $.ajax({
-                    url: 'php/form-process.php',
-                    type: 'POST',
-                    data: contactForm.serialize(),
-                    beforeSend: function () {
-                        $target.html("<div class='alert alert-info'><p>Loading ...</p></div>");
-                    },
-                    success: function (text) {
-                        if (text == "success") {
-                            $this[0].reset();
-                            $target.html("<div class='alert alert-success'><p>Message has been sent.</p></div>");
-                        } else {
-                            $target.html("<div class='alert alert-success'><p>" + text + "</p></div>");
-                        }
-                    }
-                });
-
-                return false;
-            }
-
-        });
+  /**
+   * Portfolio details slider
+   */
+  new Swiper('.portfolio-details-slider', {
+    speed: 400,
+    loop: true,
+    autoplay: {
+      delay: 5000,
+      disableOnInteraction: false
+    },
+    pagination: {
+      el: '.swiper-pagination',
+      type: 'bullets',
+      clickable: true
     }
+  });
 
-    /*----------------------------
-     Contact Form activation code
-     ------------------------------ */
-    var checkOutForm = $('#checkoutForm');
-    if (checkOutForm.length) {
-
-        checkOutForm.validator().on('submit', function (e) {
-            var $this = $(this),
-                $target = checkOutForm.find(".form-response");
-            if (e.isDefaultPrevented()) {
-                $target.html("<div class='alert alert-success'><p>Please select all required field.</p></div>");
-            } else {
-
-                // ajax call
-                $.ajax({
-                    url: 'php/checkout-process.php',
-                    type: 'POST',
-                    data: checkOutForm.serialize(),
-                    beforeSend: function () {
-                        $target.html("<div class='alert alert-info'><p>Loading ...</p></div>");
-                    },
-                    success: function (text) {
-                        if (text == "success") {
-                            $this[0].reset();
-                            $target.html("<div class='alert alert-success'><p>Message has been sent.</p></div>");
-                        } else {
-                            $target.html("<div class='alert alert-success'><p>" + text + "</p></div>");
-                        }
-                    }
-                });
-
-                return false;
-            }
-        });
-
+  /**
+   * Testimonials slider
+   */
+  new Swiper('.testimonials-slider', {
+    speed: 600,
+    loop: true,
+    autoplay: {
+      delay: 5000,
+      disableOnInteraction: false
+    },
+    slidesPerView: 'auto',
+    pagination: {
+      el: '.swiper-pagination',
+      type: 'bullets',
+      clickable: true
     }
-    /*-------------------------------------
-     Offcanvas toggle Menu activation code
-     -------------------------------------*/
-    $('#additional-menu-area').on('click', 'span.side-menu-trigger', function () {
+  });
 
-        var $this = $(this),
-            wraper = $(this).parents('body').find('>.wraper');
-        if ($this.hasClass('open')) {
-            document.getElementById('mySidenav').style.width = '0';
-            $this.removeClass('open').find('i.fa').removeClass('fa-bars').addClass('fa-bars');
-            wraper.removeClass('open');
-        } else {
-            wraper.addClass('open');
-            $this.addClass('open').find('i.fa').removeClass('fa-bars').addClass('fa-bars');
-            document.getElementById('mySidenav').style.width = '280px';
-        }
+  /**
+   * Animation on scroll
+   */
+  window.addEventListener('load', () => {
+    AOS.init({
+      duration: 1000,
+      easing: 'ease-in-out',
+      once: true,
+      mirror: false
+    })
+  });
 
-    });
-
-    $('#mySidenav').on('click', '.closebtn', function (e) {
-        e.preventDefault();
-        var $this = $(this),
-            wraper = $(this).parents('body').find('>.wraper');
-        wraper.removeClass('open');
-        document.getElementById('mySidenav').style.width = '0';
-        $('#additional-menu-area span.side-menu-trigger').removeClass('open').find('i.fa').removeClass('fa-times').addClass('fa-bars');
-
-    });
-
-    /*-------------------------------------
-     Window onLoad and onResize event trigger
-     -------------------------------------*/
-    $(window).on('load resize', function () {
-
-        //Define the maximum height for mobile menu
-        var wHeight = $(window).height();
-        wHeight = wHeight - 52;
-        $('.mean-nav > ul').css('height', wHeight + 'px');
-
-    });
-
-
-    /*-------------------------------------
-     Window load function
-     -------------------------------------*/
-    $(window).on('load', function () {
-
-        // Page Preloader
-        $('#preloader').fadeOut('slow', function () {
-            $(this).remove();
-        });
-
-        //jQuery for Isotope initialization
-        var $container = $('#inner-isotope');
-        if ($container.length > 0) {
-            var $isotope = $container.find('.featuredContainer').isotope({
-                filter: '*',
-                animationOptions: {
-                    duration: 750,
-                    easing: 'linear',
-                    queue: false
-                }
-            });
-
-            $container.find('.isotop-classes-tab').on('click', 'a', function () {
-                var $this = $(this);
-                $this.parent('.isotop-classes-tab').find('a').removeClass('current');
-                $this.addClass('current');
-                var selector = $this.attr('data-filter');
-                $isotope.isotope({
-                    filter: selector,
-                    animationOptions: {
-                        duration: 750,
-                        easing: 'linear',
-                        queue: false
-                    }
-                });
-                return false;
-            });
-        }
-    });// end window load function
-
-
-})(jQuery);
+})()
