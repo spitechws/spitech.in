@@ -6,40 +6,12 @@ include_once('header.php');
   <header id="header" class="fixed-top d-flex align-items-center">
     <div class="container d-flex justify-content-between">
 
-      <div class="logo">
-        <!-- Uncomment below if you prefer to use an text logo -->
-        <!-- <h1><a href="index.html">NewBiz</a></h1> -->
-        <a href="index.html"><img src="assets/img/logo.png" alt="" class="img-fluid"></a>
+      <div class="logo">      
+          <h1><a href="index.html">SPITECH&trade;</a></h1>
+<!--        <a href="index.html"><img src="<?php site_assets()?>img/logo.png" alt="" class="img-fluid"></a>-->
       </div>
 
-      <nav id="navbar" class="navbar">
-        <ul>
-          <li><a class="nav-link scrollto active" href="#hero">Home</a></li>
-          <li><a class="nav-link scrollto" href="#about">About</a></li>
-          <li><a class="nav-link scrollto" href="#services">Services</a></li>
-          <li><a class="nav-link scrollto " href="#portfolio">Portfolio</a></li>
-          <li><a class="nav-link scrollto" href="#team">Team</a></li>
-          <li class="dropdown"><a href="#"><span>Drop Down</span> <i class="bi bi-chevron-down"></i></a>
-            <ul>
-              <li><a href="#">Drop Down 1</a></li>
-              <li class="dropdown"><a href="#"><span>Deep Drop Down</span> <i class="bi bi-chevron-right"></i></a>
-                <ul>
-                  <li><a href="#">Deep Drop Down 1</a></li>
-                  <li><a href="#">Deep Drop Down 2</a></li>
-                  <li><a href="#">Deep Drop Down 3</a></li>
-                  <li><a href="#">Deep Drop Down 4</a></li>
-                  <li><a href="#">Deep Drop Down 5</a></li>
-                </ul>
-              </li>
-              <li><a href="#">Drop Down 2</a></li>
-              <li><a href="#">Drop Down 3</a></li>
-              <li><a href="#">Drop Down 4</a></li>
-            </ul>
-          </li>
-          <li><a class="nav-link scrollto" href="#contact">Contact</a></li>
-        </ul>
-        <i class="bi bi-list mobile-nav-toggle"></i>
-      </nav><!-- .navbar -->
+     <?php include_once 'menu.php';?>
 
     </div>
   </header><!-- #header -->
@@ -49,7 +21,7 @@ include_once('header.php');
     <div class="container" data-aos="fade-up">
 
       <div class="hero-img" data-aos="zoom-out" data-aos-delay="200">
-        <img src="assets/img/hero-img.svg" alt="" class="img-fluid">
+        <img src="<?php site_assets()?>img/hero-img.svg" alt="" class="img-fluid">
       </div>
 
       <div class="hero-info" data-aos="zoom-in" data-aos-delay="100">
@@ -102,13 +74,13 @@ include_once('header.php');
           </div>
 
           <div class="col-lg-6 background order-lg-2" data-aos="zoom-in">
-            <img src="assets/img/about-img.svg" class="img-fluid" alt="">
+            <img src="<?php site_assets()?>img/about-img.svg" class="img-fluid" alt="">
           </div>
         </div>
 
         <div class="row about-extra">
           <div class="col-lg-6" data-aos="fade-right">
-            <img src="assets/img/about-extra-1.svg" class="img-fluid" alt="">
+            <img src="<?php site_assets()?>img/about-extra-1.svg" class="img-fluid" alt="">
           </div>
           <div class="col-lg-6 pt-5 pt-lg-0" data-aos="fade-left">
             <h4>Voluptatem dignissimos provident quasi corporis voluptates sit assumenda.</h4>
@@ -123,7 +95,7 @@ include_once('header.php');
 
         <div class="row about-extra">
           <div class="col-lg-6 order-1 order-lg-2" data-aos="fade-left">
-            <img src="assets/img/about-extra-2.svg" class="img-fluid" alt="">
+            <img src="<?php site_assets()?>img/about-extra-2.svg" class="img-fluid" alt="">
           </div>
 
           <div class="col-lg-6 pt-4 pt-lg-0 order-2 order-lg-1" data-aos="fade-right">
@@ -300,7 +272,7 @@ include_once('header.php');
 
           <div class="col-lg-4 col-md-6 portfolio-item filter-app">
             <div class="portfolio-wrap">
-              <img src="assets/img/portfolio/app1.jpg" class="img-fluid" alt="">
+              <img src="<?php site_assets()?>img/portfolio/app1.jpg" class="img-fluid" alt="">
               <div class="portfolio-info">
                 <h4><a href="portfolio-details.html">App 1</a></h4>
                 <p>App</p>
@@ -314,7 +286,7 @@ include_once('header.php');
 
           <div class="col-lg-4 col-md-6 portfolio-item filter-web">
             <div class="portfolio-wrap">
-              <img src="assets/img/portfolio/web3.jpg" class="img-fluid" alt="">
+              <img src="<?php site_assets()?>img/portfolio/web3.jpg" class="img-fluid" alt="">
               <div class="portfolio-info">
                 <h4><a href="portfolio-details.html">Web 3</a></h4>
                 <p>Web</p>
@@ -328,7 +300,7 @@ include_once('header.php');
 
           <div class="col-lg-4 col-md-6 portfolio-item filter-app">
             <div class="portfolio-wrap">
-              <img src="assets/img/portfolio/app2.jpg" class="img-fluid" alt="">
+              <img src="<?php site_assets()?>img/portfolio/app2.jpg" class="img-fluid" alt="">
               <div class="portfolio-info">
                 <h4><a href="portfolio-details.html">App 2</a></h4>
                 <p>App</p>
@@ -342,7 +314,7 @@ include_once('header.php');
 
           <div class="col-lg-4 col-md-6 portfolio-item filter-card">
             <div class="portfolio-wrap">
-              <img src="assets/img/portfolio/card2.jpg" class="img-fluid" alt="">
+              <img src="<?php site_assets()?>img/portfolio/card2.jpg" class="img-fluid" alt="">
               <div class="portfolio-info">
                 <h4><a href="portfolio-details.html">Card 2</a></h4>
                 <p>Card</p>
@@ -356,7 +328,7 @@ include_once('header.php');
 
           <div class="col-lg-4 col-md-6 portfolio-item filter-web">
             <div class="portfolio-wrap">
-              <img src="assets/img/portfolio/web2.jpg" class="img-fluid" alt="">
+              <img src="<?php site_assets()?>img/portfolio/web2.jpg" class="img-fluid" alt="">
               <div class="portfolio-info">
                 <h4><a href="portfolio-details.html">Web 2</a></h4>
                 <p>Web</p>
@@ -370,7 +342,7 @@ include_once('header.php');
 
           <div class="col-lg-4 col-md-6 portfolio-item filter-app">
             <div class="portfolio-wrap">
-              <img src="assets/img/portfolio/app3.jpg" class="img-fluid" alt="">
+              <img src="<?php site_assets()?>img/portfolio/app3.jpg" class="img-fluid" alt="">
               <div class="portfolio-info">
                 <h4><a href="portfolio-details.html">App 3</a></h4>
                 <p>App</p>
@@ -384,7 +356,7 @@ include_once('header.php');
 
           <div class="col-lg-4 col-md-6 portfolio-item filter-card">
             <div class="portfolio-wrap">
-              <img src="assets/img/portfolio/card1.jpg" class="img-fluid" alt="">
+              <img src="<?php site_assets()?>img/portfolio/card1.jpg" class="img-fluid" alt="">
               <div class="portfolio-info">
                 <h4><a href="portfolio-details.html">Card 1</a></h4>
                 <p>Card</p>
@@ -398,7 +370,7 @@ include_once('header.php');
 
           <div class="col-lg-4 col-md-6 portfolio-item filter-card">
             <div class="portfolio-wrap">
-              <img src="assets/img/portfolio/card3.jpg" class="img-fluid" alt="">
+              <img src="<?php site_assets()?>img/portfolio/card3.jpg" class="img-fluid" alt="">
               <div class="portfolio-info">
                 <h4><a href="portfolio-details.html">Card 3</a></h4>
                 <p>Card</p>
@@ -412,7 +384,7 @@ include_once('header.php');
 
           <div class="col-lg-4 col-md-6 portfolio-item filter-web">
             <div class="portfolio-wrap">
-              <img src="assets/img/portfolio/web1.jpg" class="img-fluid" alt="">
+              <img src="<?php site_assets()?>img/portfolio/web1.jpg" class="img-fluid" alt="">
               <div class="portfolio-info">
                 <h4><a href="portfolio-details.html">Web 1</a></h4>
                 <p>Web</p>
@@ -445,7 +417,7 @@ include_once('header.php');
 
                 <div class="swiper-slide">
                   <div class="testimonial-item">
-                    <img src="assets/img/testimonial-1.jpg" class="testimonial-img" alt="">
+                    <img src="<?php site_assets()?>img/testimonial-1.jpg" class="testimonial-img" alt="">
                     <h3>Saul Goodman</h3>
                     <h4>Ceo &amp; Founder</h4>
                     <p>
@@ -456,7 +428,7 @@ include_once('header.php');
 
                 <div class="swiper-slide">
                   <div class="testimonial-item">
-                    <img src="assets/img/testimonial-2.jpg" class="testimonial-img" alt="">
+                    <img src="<?php site_assets()?>img/testimonial-2.jpg" class="testimonial-img" alt="">
                     <h3>Sara Wilsson</h3>
                     <h4>Designer</h4>
                     <p>
@@ -467,7 +439,7 @@ include_once('header.php');
 
                 <div class="swiper-slide">
                   <div class="testimonial-item">
-                    <img src="assets/img/testimonial-3.jpg" class="testimonial-img" alt="">
+                    <img src="<?php site_assets()?>img/testimonial-3.jpg" class="testimonial-img" alt="">
                     <h3>Jena Karlis</h3>
                     <h4>Store Owner</h4>
                     <p>
@@ -478,7 +450,7 @@ include_once('header.php');
 
                 <div class="swiper-slide">
                   <div class="testimonial-item">
-                    <img src="assets/img/testimonial-4.jpg" class="testimonial-img" alt="">
+                    <img src="<?php site_assets()?>img/testimonial-4.jpg" class="testimonial-img" alt="">
                     <h3>Matt Brandon</h3>
                     <h4>Freelancer</h4>
                     <p>
@@ -489,7 +461,7 @@ include_once('header.php');
 
                 <div class="swiper-slide">
                   <div class="testimonial-item">
-                    <img src="assets/img/testimonial-5.jpg" class="testimonial-img" alt="">
+                    <img src="<?php site_assets()?>img/testimonial-5.jpg" class="testimonial-img" alt="">
                     <h3>John Larson</h3>
                     <h4>Entrepreneur</h4>
                     <p>
@@ -520,7 +492,7 @@ include_once('header.php');
 
           <div class="col-lg-3 col-md-6" data-aos="zoom-out" data-aos-delay="100">
             <div class="member">
-              <img src="assets/img/team-1.jpg" class="img-fluid" alt="">
+              <img src="<?php site_assets()?>img/team-1.jpg" class="img-fluid" alt="">
               <div class="member-info">
                 <div class="member-info-content">
                   <h4>Walter White</h4>
@@ -538,7 +510,7 @@ include_once('header.php');
 
           <div class="col-lg-3 col-md-6" data-aos="zoom-out" data-aos-delay="200">
             <div class="member">
-              <img src="assets/img/team-2.jpg" class="img-fluid" alt="">
+              <img src="<?php site_assets()?>img/team-2.jpg" class="img-fluid" alt="">
               <div class="member-info">
                 <div class="member-info-content">
                   <h4>Sarah Jhonson</h4>
@@ -556,7 +528,7 @@ include_once('header.php');
 
           <div class="col-lg-3 col-md-6" data-aos="zoom-out" data-aos-delay="300">
             <div class="member">
-              <img src="assets/img/team-3.jpg" class="img-fluid" alt="">
+              <img src="<?php site_assets()?>img/team-3.jpg" class="img-fluid" alt="">
               <div class="member-info">
                 <div class="member-info-content">
                   <h4>William Anderson</h4>
@@ -574,7 +546,7 @@ include_once('header.php');
 
           <div class="col-lg-3 col-md-6" data-aos="zoom-out" data-aos-delay="400">
             <div class="member">
-              <img src="assets/img/team-4.jpg" class="img-fluid" alt="">
+              <img src="<?php site_assets()?>img/team-4.jpg" class="img-fluid" alt="">
               <div class="member-info">
                 <div class="member-info-content">
                   <h4>Amanda Jepson</h4>
@@ -609,49 +581,49 @@ include_once('header.php');
 
           <div class="col-lg-3 col-md-4 col-xs-6">
             <div class="client-logo">
-              <img src="assets/img/clients/client-1.png" class="img-fluid" alt="">
+              <img src="<?php site_assets()?>img/clients/client-1.png" class="img-fluid" alt="">
             </div>
           </div>
 
           <div class="col-lg-3 col-md-4 col-xs-6">
             <div class="client-logo">
-              <img src="assets/img/clients/client-2.png" class="img-fluid" alt="">
+              <img src="<?php site_assets()?>img/clients/client-2.png" class="img-fluid" alt="">
             </div>
           </div>
 
           <div class="col-lg-3 col-md-4 col-xs-6">
             <div class="client-logo">
-              <img src="assets/img/clients/client-3.png" class="img-fluid" alt="">
+              <img src="<?php site_assets()?>img/clients/client-3.png" class="img-fluid" alt="">
             </div>
           </div>
 
           <div class="col-lg-3 col-md-4 col-xs-6">
             <div class="client-logo">
-              <img src="assets/img/clients/client-4.png" class="img-fluid" alt="">
+              <img src="<?php site_assets()?>img/clients/client-4.png" class="img-fluid" alt="">
             </div>
           </div>
 
           <div class="col-lg-3 col-md-4 col-xs-6">
             <div class="client-logo">
-              <img src="assets/img/clients/client-5.png" class="img-fluid" alt="">
+              <img src="<?php site_assets()?>img/clients/client-5.png" class="img-fluid" alt="">
             </div>
           </div>
 
           <div class="col-lg-3 col-md-4 col-xs-6">
             <div class="client-logo">
-              <img src="assets/img/clients/client-6.png" class="img-fluid" alt="">
+              <img src="<?php site_assets()?>img/clients/client-6.png" class="img-fluid" alt="">
             </div>
           </div>
 
           <div class="col-lg-3 col-md-4 col-xs-6">
             <div class="client-logo">
-              <img src="assets/img/clients/client-7.png" class="img-fluid" alt="">
+              <img src="<?php site_assets()?>img/clients/client-7.png" class="img-fluid" alt="">
             </div>
           </div>
 
           <div class="col-lg-3 col-md-4 col-xs-6">
             <div class="client-logo">
-              <img src="assets/img/clients/client-8.png" class="img-fluid" alt="">
+              <img src="<?php site_assets()?>img/clients/client-8.png" class="img-fluid" alt="">
             </div>
           </div>
 

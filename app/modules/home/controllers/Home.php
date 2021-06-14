@@ -14,15 +14,15 @@ class Home extends MY_Controller {
             'admin/Enquiry_model',
             'admin/Feedback_model',
             'admin/Quote_model',
-            'admin/Banner_model', 
-            'admin/Service_model',  
+            'admin/Banner_model',
+            'admin/Service_model',
             'admin/Client_model',
             'admin/Product_model'
         ));
     }
 
     function _remap($method) {
-        $pages = array('index', 'videos', 'curriculum','about', 'contact', 'vision-mission', 'founders-message', 'solution', 'quality-policy', 'facilities', 'directors-message', 'gallery', 'sitemap', 'facilities', 'fee-structure', 'terms-conditions', 'privacy-policy', 'faculty', 'toppers', 'disclaimer', 'download', 'course', 'enquiry', 'downloads', 'news-media', 'academic-calendar', 'faculty', 'examination', 'admission-procedure', 'code-of-conduct', 'scholarship', 'management', 'admission', 'admission-process', 'become-reseller', 'departments', 'events', 'refund-policy', 'feedback', 'imp-links', 'quote', 'videos', 'events', 'service', 'support', 'industry', 'product', 'product-details');
+        $pages = array('index', 'videos', 'curriculum', 'about', 'contact', 'vision-mission', 'founders-message', 'solution', 'quality-policy', 'facilities', 'directors-message', 'gallery', 'sitemap', 'facilities', 'fee-structure', 'terms-conditions', 'privacy-policy', 'faculty', 'toppers', 'disclaimer', 'download', 'course', 'enquiry', 'downloads', 'news-media', 'academic-calendar', 'faculty', 'examination', 'admission-procedure', 'code-of-conduct', 'scholarship', 'management', 'admission', 'admission-process', 'become-reseller', 'departments', 'events', 'refund-policy', 'feedback', 'imp-links', 'quote', 'videos', 'events', 'service', 'support', 'industry', 'product', 'product-details');
         if (config_item('is_suspended') == "1") {
             suspended();
         } else if (config_item('is_underconstruction') == "1") {
@@ -34,37 +34,27 @@ class Home extends MY_Controller {
         }
     }
 
-    function cms_page($page_name) {
-        $view_name = $page_name;             
-        $data['aProduct'] = $this->Product_model->get_list_home();
+    function load_common_data($page_name) {
+        $data['cms'] = get_row('cms', array('page_name' => $page_name));
+        $data['aProductLink'] = $this->oMainModel->product_list();        
+        return $data;
+    }
 
-        $cms_pages = array('about', 'vision-mission','founders-message', 'solution', 'facilities', 'directors-message', 'fee-structure', 'terms-conditions', 'privacy-policy', 'disclaimer', 'academic-calendar', 'examination', 'admission-procedure', 'code-of-conduct', 'scholarship', 'management', 'quality-policy', 'refund-policy', 'placement', 'departments', 'syllabus', 'imp-links', 'edu-links', 'videos');
+    function cms_page($page_name) {
+        $data = $this->load_common_data($page_name);
+        //debug($data);
+        $cms_pages = array('about', 'vision-mission', 'founders-message', 'solution', 'facilities', 'directors-message', 'fee-structure', 'terms-conditions', 'privacy-policy', 'disclaimer', 'academic-calendar', 'examination', 'admission-procedure', 'code-of-conduct', 'scholarship', 'management', 'quality-policy', 'refund-policy', 'placement', 'departments', 'syllabus', 'imp-links', 'edu-links', 'videos');
         if (in_array($page_name, $cms_pages)) {
             $view_name = 'cms';
-            //$menu='about';
+        } else {
+            $view_name = $page_name;
         }
-
-        parent::setTable('cms');
-        $cms = $this->oMainModel->getRecord('t1.*', array('page_name' => $page_name));
-
         switch ($page_name) {
-            case "index":
-                $view_name = 'index';
-
-                $str_select = 't1.image,t1.caption,t1.short_description';
-                $data['aBanner'] = $this->Banner_model->get_list_home($str_select, array("t1.status" => '1'));             
-                $data['aProductlist'] = $this->oMainModel->product_list_home(array(''), '3');
-                $data['aProduct'] = $this->Product_model->get_list_home();             
-                $data['aClient'] = $this->Client_model->get_list_home();               
+            case "index":                               
                 break;
-            
-            case "product":
-                $view_name = 'product';
-                $data['aProduct'] = $this->Product_model->get_list_home();
+            case "product":             
                 break;
-
             case "product-details":
-                $view_name = 'product-details';
                 if (isset($_GET['product'])) {
                     $product_id = base64_decode($_GET['product']);
                 }
@@ -73,8 +63,8 @@ class Home extends MY_Controller {
                     $cms->page_title = $aProductDetails->caption;
                     $data['aProductDetails'] = $aProductDetails;
                 }
-                break;   
-          
+                break;
+
             case "contact":
                 $view_name = 'contact';
                 $this->save_enquiry();

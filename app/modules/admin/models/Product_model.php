@@ -85,13 +85,6 @@ class Product_model extends MY_Model {
 	}
 
 //---------------front controller methods------------
-	function get_list_home($str_select = '*',$aWhere=array()){
-		$this->db->select($str_select);
-		$this->db->from(tbl_prefix().'product as t1');	
-		$this->db->where($aWhere);
-		$this->db->order_by("sequence_no",'asc');		
-		$aResponse=$this->db->get()->result();
-		return $aResponse;	
-	}
+	
 }
 ?>

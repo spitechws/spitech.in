@@ -9,14 +9,24 @@ class Home_model extends MY_Model {
         parent::__construct();
     }
 
-    function save_enquiry() {
+    function product_list($aWhere = array(),$str_select = "") {
+        if ($str_select == "") {
+            $str_select = 't1.caption,t1.product_id';
+        }
+        $this->db->select($str_select);
+        $this->db->from(tbl_prefix() . 'product as t1');
+        $this->db->where($aWhere);
+        $this->db->order_by("t1.sequence_no", 'asc');
+        $res = $this->db->get()->result();
+        return $res;
+    }
 
+    function save_enquiry() {
         $response = array('is_error' => '0', 'class' => 'text-success', 'msg' => '');
         $this->form_validation->set_rules('name', 'Name', 'required');
         $this->form_validation->set_rules('mobile', 'Mobile Number', 'required');
         $this->form_validation->set_rules('email', 'Email', 'required');
         $this->form_validation->set_rules('service', 'Service', 'required');
-
 
         if ($this->form_validation->run() == TRUE) {
             $name = $this->input->post('name', TRUE);
@@ -53,7 +63,6 @@ class Home_model extends MY_Model {
         $this->form_validation->set_rules('email', 'Email', 'required');
         $this->form_validation->set_rules('service', 'Service', 'required');
 
-
         if ($this->form_validation->run() == TRUE) {
             $name = $this->input->post('name', TRUE);
             $mobile = $this->input->post('mobile', TRUE);
@@ -85,8 +94,6 @@ class Home_model extends MY_Model {
         $this->form_validation->set_rules('name', 'Name', 'required');
         $this->form_validation->set_rules('mobile', 'Mobile Number', 'required');
         $this->form_validation->set_rules('email', 'Email', 'required');
-
-
 
         if ($this->form_validation->run() == TRUE) {
             $name = $this->input->post('name', TRUE);

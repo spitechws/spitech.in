@@ -12,8 +12,8 @@ function is_localhost() {
 define('SMS_SERVICE', 1);
 
 if (is_localhost()) {
-    $config['base_url'] = 'http://localhost/spitech/inhouse/spitech.in/';
-    $config['root_path'] = 'E:/wamp64/www/spitech/inhouse/spitech.in/';
+    $config['base_url'] = 'http://localhost/inhouse/spitech/spitech.in/';
+    $config['root_path'] = "D:\\wamp64\www\inhouse\spitech\spitech.in\\";
 } else {
     $config['base_url'] = 'https://spitech.in/';
     $config['root_path'] = '/home/u103431999/domains/spitech.in/public_html/';

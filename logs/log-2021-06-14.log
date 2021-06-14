@@ -1,0 +1,58 @@
+ERROR - 2021-06-14 14:21:34 --> Unable to connect to the database
+ERROR - 2021-06-14 14:26:00 --> Unable to connect to the database
+ERROR - 2021-06-14 15:21:52 --> Query error: Unknown column 't2.caption' in 'field list' - Invalid query: SELECT `t2`.`caption`, `t2`.`product_id`
+FROM `product` as `t1`
+ORDER BY `t1`.`sequence_no` ASC
+ERROR - 2021-06-14 15:22:08 --> Severity: error --> Exception: Call to undefined method Product_model::get_list_home() D:\wamp64\www\inhouse\spitech\spitech.in\app\modules\home\controllers\Home.php 57
+ERROR - 2021-06-14 15:42:44 --> Query error: Unknown column 'user' in 'field list' - Invalid query: SELECT `user`
+FROM `user` as `t1`
+ERROR - 2021-06-14 15:43:02 --> Query error: Unknown column 'permission_setting' in 'order clause' - Invalid query: SELECT *
+FROM `user`
+WHERE `user_id` != '1'
+ORDER BY `permission_setting` DESC
+ LIMIT 100
+ERROR - 2021-06-14 15:43:03 --> Query error: Unknown column 'permission_setting' in 'order clause' - Invalid query: SELECT *
+FROM `user`
+WHERE `user_id` != '1'
+ORDER BY `permission_setting` DESC
+ LIMIT 100, 100
+ERROR - 2021-06-14 15:43:04 --> Query error: Unknown column 'permission_setting' in 'order clause' - Invalid query: SELECT *
+FROM `user`
+WHERE `user_id` != '1'
+ORDER BY `permission_setting` DESC
+ LIMIT 100
+ERROR - 2021-06-14 15:43:05 --> Query error: Unknown column 'permission_setting' in 'order clause' - Invalid query: SELECT *
+FROM `user`
+WHERE `user_id` != '1'
+ORDER BY `permission_setting` DESC
+ LIMIT 100, 100
+ERROR - 2021-06-14 15:43:05 --> Query error: Unknown column 'permission_setting' in 'order clause' - Invalid query: SELECT *
+FROM `user`
+WHERE `user_id` != '1'
+ORDER BY `permission_setting` DESC
+ LIMIT 200, 100
+ERROR - 2021-06-14 15:43:06 --> Query error: Unknown column 'permission_setting' in 'order clause' - Invalid query: SELECT *
+FROM `user`
+WHERE `user_id` != '1'
+ORDER BY `permission_setting` DESC
+ LIMIT 300, 100
+ERROR - 2021-06-14 15:43:06 --> Query error: Unknown column 'permission_setting' in 'order clause' - Invalid query: SELECT *
+FROM `user`
+WHERE `user_id` != '1'
+ORDER BY `permission_setting` DESC
+ LIMIT 400, 100
+ERROR - 2021-06-14 15:43:06 --> Query error: Unknown column 'permission_setting' in 'order clause' - Invalid query: SELECT *
+FROM `user`
+WHERE `user_id` != '1'
+ORDER BY `permission_setting` DESC
+ LIMIT 500, 100
+ERROR - 2021-06-14 15:43:06 --> Query error: Unknown column 'permission_setting' in 'order clause' - Invalid query: SELECT *
+FROM `user`
+WHERE `user_id` != '1'
+ORDER BY `permission_setting` DESC
+ LIMIT 400, 100
+ERROR - 2021-06-14 15:43:07 --> Query error: Unknown column 'permission_setting' in 'order clause' - Invalid query: SELECT *
+FROM `user`
+WHERE `user_id` != '1'
+ORDER BY `permission_setting` DESC
+ LIMIT 300, 100
