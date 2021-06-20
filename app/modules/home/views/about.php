@@ -3,7 +3,7 @@
 
         <header class="section-header">
             <h3>About Us</h3>
-            <p>SpiTech Web Services Pvt. Ltd. is a Software Product & IT Solution Provider Company.</p>
+            <p>SpiTech is a Software Product & IT Solution Provider Company</p>
         </header>
 
         <div class="row about-container">

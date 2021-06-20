@@ -5,12 +5,12 @@
             <div class="row">
 
                 <div class="col-lg-4 col-md-6 footer-info">
-                    <h3>SPITECH</h3>
-                    <p>SpiTech Web Services Pvt. Ltd. is a Software Product & IT Solution Provider Company that specializes in providing a complete range of Software Services & Solutions. <a href="<?php echo base_url()?>#about">Read more..</a></p>
+                    <h3>SPITECH&trade;</h3>
+                    <p>SpiTech is a Software Product & IT Solution Provider Company that specializes in providing a complete range of Software Services & Solutions. <a href="<?php echo base_url()?>#about">Read more..</a></p>
                 </div>
 
                 <div class="col-lg-2 col-md-6 footer-links">
-                    <h4>Useful Links</h4>
+                    <h4>Quick Links</h4>
                     <ul>
                         <li><a href="<?php echo base_url()?>">Home</a></li>
                         <li><a href="<?php echo base_url()?>#about">About us</a></li>
@@ -53,7 +53,7 @@
 
     <div class="container">
         <div class="copyright">
-            &copy; Copyright <strong>SpiTech Web Services Pvt. Ltd.</strong>. All Rights Reserved
+            &copy; Copyright <strong>SpiTech Web Services Pvt. Ltd.</strong> All Rights Reserved
         </div>     
     </div>
 </footer><!-- End Footer -->
