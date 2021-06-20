@@ -34,14 +34,14 @@ class Home extends MY_Controller {
         }
     }
 
-    function load_common_data($page_name) {        
+    function load_common_data($page_name) {
         $data['cms'] = get_row('cms', array('page_name' => $page_name));
-        $data['aProductLink'] = $this->oMainModel->product_list();        
+        $data['aProductLink'] = $this->oMainModel->product_list();
         return $data;
     }
 
     function cms_page($page_name) {
-        $data = $this->load_common_data($page_name);      
+        $data = $this->load_common_data($page_name);
         $cms_pages = array('about', 'vision-mission', 'founders-message', 'solution', 'facilities', 'directors-message', 'fee-structure', 'terms-conditions', 'privacy-policy', 'disclaimer', 'academic-calendar', 'examination', 'admission-procedure', 'code-of-conduct', 'scholarship', 'management', 'quality-policy', 'refund-policy', 'placement', 'departments', 'syllabus', 'imp-links', 'edu-links', 'videos');
         if (in_array($page_name, $cms_pages)) {
             $view_name = 'cms';
@@ -49,18 +49,20 @@ class Home extends MY_Controller {
             $view_name = $page_name;
         }
         switch ($page_name) {
-            case "index":                               
+            case "index":
                 break;
-            case "product":             
+            case "product":
                 break;
             case "product-details":
-                if (isset($_GET['product'])) {
-                    $product_id = base64_decode($_GET['product']);
+                $product_id = 0;
+                if (isset($_GET['product_id'])) {
+                    $product_id = $_GET['product_id'];
                 }
                 $aProductDetails = get_row('product', array("product_id" => $product_id));
                 if (isset($aProductDetails->caption)) {
-                    $cms->page_title = $aProductDetails->caption;
+                    $data["cms"]->page_title = $aProductDetails->caption;
                     $data['aProductDetails'] = $aProductDetails;
+                    $data["breadcrumb"] = array("home"=>"Home","product-details?product_id=$product_id"=>"Product Details",""=>$aProductDetails->caption);
                 }
                 break;
 

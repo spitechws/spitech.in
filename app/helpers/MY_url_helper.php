@@ -39,9 +39,9 @@ if (!function_exists('site_assets')) {
 
 if (!function_exists('module_path')) {
     function module_path($module_name, $module_directory = 'views') {
-        $path=config_item('root_path') . 'application/modules/' . $module_name . '/';
+        $path=config_item('root_path') . 'app/modules/' . $module_name . '/';
         if ($module_directory != '') {
-            $path=config_item('root_path') . 'application/modules/' . $module_name . '/' . $module_directory . '/';
+            $path=config_item('root_path') . 'app/modules/' . $module_name . '/' . $module_directory . '/';
         }       
         return $path;
     }

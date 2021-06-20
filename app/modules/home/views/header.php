@@ -14,7 +14,21 @@
         <link href="<?php site_assets() ?>vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
         <link href="<?php site_assets() ?>vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
         <link href="<?php site_assets() ?>vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
-        <link href="<?php site_assets() ?>css/style.css" rel="stylesheet">      
+        <link href="<?php site_assets() ?>css/style.css" rel="stylesheet"> 
+        <!--Start of Tawk.to Script-->
+        <script type="text/javascript">
+            var Tawk_API = Tawk_API || {}, Tawk_LoadStart = new Date();
+            (function () {
+                var s1 = document.createElement("script"), s0 = document.getElementsByTagName("script")[0];
+                s1.async = true;
+                s1.src = 'https://embed.tawk.to/573ac2ffbf3b0fde536a1026/default';
+                s1.charset = 'UTF-8';
+                s1.setAttribute('crossorigin', '*');
+                s0.parentNode.insertBefore(s1, s0);
+            })();
+        </script>
+        <!--End of Tawk.to Script-->
+        <?php google_analytics();?>
     </head>
 
     <body>
@@ -22,7 +36,7 @@
             <div class="container d-flex justify-content-between">
 
                 <div class="logo">      
-                    <h1><a href="<?php echo base_url();?>">SPITECH&trade;</a></h1>
+                    <h1><a href="<?php echo base_url(); ?>">SPITECH&trade;</a></h1>
           <!--        <a href="index.html"><img src="<?php site_assets() ?>img/logo.png" alt="" class="img-fluid"></a>-->
                 </div>
 

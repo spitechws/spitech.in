@@ -27,7 +27,7 @@
                 <div class="col-md-6 col-lg-5" data-aos="zoom-in" data-aos-delay="100">
                     <div class="box">
                         <div class="icon"><i class="bi bi-app" style="color: #3fcdc7;"></i></div>
-                        <h4 class="title"><a href="">Android and iOS App development</a></h4>
+                        <h4 class="title"><a href="">Android & iOS App Development</a></h4>
                         <p class="description">We are delivering scalable and interactive mobile applications across the world with 100% efficient services.</p>
                     </div>
                 </div>

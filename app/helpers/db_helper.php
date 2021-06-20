@@ -32,7 +32,6 @@ function get_count($tbl_name, $aWhere = array()) {
 }
 
 function get_row($tbl_name, $aWhere = array()) {
-
     $ci = & get_instance();
     $ci->db->select('*');
     $ci->db->from(tbl_prefix() . $tbl_name);

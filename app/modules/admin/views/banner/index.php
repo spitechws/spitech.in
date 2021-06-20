@@ -1,4 +1,4 @@
-<?php include_once('partials/header-admin.php'); ?>
+<?php include_once(module_path('admin') . 'partials/header-admin.php'); ?>
 
 <div class="col-sm-9 col-sm-offset-3 col-lg-10 col-lg-offset-2 main">			
 	<?php get_breadcrumb($breadcrumb)?>
@@ -9,42 +9,41 @@
 				<div class="panel-heading"><?php echo $title;?> : <?php echo lang('Listing')?></div>
 				<div class="panel-body">
 					<?php show_message();?>					
-					<?php get_search_form('',$moduleUrl,'Search By Product Name');?>				
+					<?php get_search_form('',$moduleUrl,'Search By Caption');?>				
 					<!--GRID START-->
 					<div class="table-container">
-						<table class="table table-bordered table-responsive row-sorting">
+						<table class="table table-bordered table-responsive">
 							<thead>
 								<tr>								
 									<th width="5%"><?php echo lang('SN');?></th>
-									<th width="8%"><?php echo lang('Image');?></th>
-									<th width="10%"><?php echo lang('Product Name');?></th>
-									<th width="8%"><?php echo lang('Price');?></th>
-									<th width="15%"><?php echo lang('Note');?></th>
-									<th width="*"><?php echo lang('Description');?></th>	
-									<th width="8%"><?php echo lang('Status');?></th>	
+									<th width="10%"><?php echo lang('Image');?></th>									
+									<th width="20%"><?php echo lang('Caption');?></th>
+									<th width="20%"><?php echo lang('Sub Title');?></th>
+									<th width="50%"><?php echo lang('Short Description');?></th>
+									<th width="10%"><?php echo lang('Status');?></th>	
 									<th width="5%"><?php echo lang('Action');?></th>
 								</tr>
 							</thead>
 							<tbody>
 								<?php 	
-								$columns=9;											
+								$columns=7;											
 								if(isset($aGrid->rows) && is_array($aGrid->rows) && !empty($aGrid->rows)){
 									$i=get_grid_sn();								
 									foreach ($aGrid->rows as $row) {	
 										$status=status()[$row->status];
 										?>
-										<tr id='sequences_<?php echo $row->product_id; ?>'>
+										<tr>
 											<td><?php echo $i++?></td>
 											<td><?php	
 											show_image($row->image,array("width"=>"80","height"=>"80"));
 											?></td>
-											<td><?php echo $row->caption?></td>
-											<td><?php echo $row->price?></td>
-											<td><?php echo $row->note?></td>
-											<td><div style="height:150px;overflow:scroll;overflow-x:hidden;"><?php echo $row->description ?></div></td>
+											<td><?php echo $row->caption?></td>	
+											<td><?php echo $row->subtitle; ?></td>
+									
+											<td><?php echo $row->short_description?></td>
 											<td><?php echo $status?></td>
 											<td class="text-center">
-												<a href="<?php echo $moduleUrl;?>add/<?php echo $row->product_id?>"><i class="glyphicon glyphicon-pencil" title="<?php echo lang('Edit')?>"><?php echo lang('Edit')?></i></a>
+												<a href="<?php echo $moduleUrl;?>add/<?php echo $row->banner_id?>"><i class="glyphicon glyphicon-pencil" title="<?php echo lang('Edit')?>"><?php echo lang('Edit')?></i></a>
 											</td>
 										</tr>
 										<?php
@@ -66,5 +65,5 @@
 	</div><!--/.row-->
 </div><!--/.main-->
 
-<?php include_once('partials/footer-js.php');?>
-<?php include_once('partials/footer-admin.php');?>
+<?php include_once(module_path('admin') . 'partials/footer-js.php');?>
+<?php include_once(module_path('admin') . 'partials/footer-admin.php');?>

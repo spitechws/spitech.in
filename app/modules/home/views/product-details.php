@@ -1,43 +1,55 @@
-<?php include_once 'header.php'; ?>
-
-<!-- ======= Header ======= -->
-<header id="header" class="fixed-top d-flex align-items-center">
-    <div class="container d-flex justify-content-between">
-
-        <div class="logo">         
-            <a href="index.html"><img src="<?php site_assets() ?>img/logo.png" alt="" class="img-fluid"></a>
-        </div>
-
-        <?php include_once 'menu.php'; ?>
-
-    </div>
-</header><!-- #header -->
-
-<main id="main">
-
-    <!-- ======= Breadcrumbs Section ======= -->
-    <section class="breadcrumbs">
+<?php include_once('header.php') ?>
+<?php include_once('breadcrumbs.php') ?>
+<?php if (isset($aProductDetails->product_id)) { ?>
+    <section id="portfolio-details" class="portfolio-details">
         <div class="container">
+            <div class="row gy-4">
+                <div class="col-lg-8">
+                    <div class="portfolio-details-slider swiper-container">
+                        <div class="swiper-wrapper align-items-center">
+                            <div class="swiper-slide">
+                                <img src="<?php echo base_url(); ?>media/<?php echo $aProductDetails->image ?>" alt="">
+                            </div>
+                            <div class="swiper-slide">
+                                <img src="<?php echo base_url(); ?>media/<?php echo $aProductDetails->image ?>" alt="">
+                            </div>
+                            <div class="swiper-slide">
+                                <img src="<?php echo base_url(); ?>media/<?php echo $aProductDetails->image ?>" alt="">
+                            </div>
+                        </div>
+                        <div class="swiper-pagination"></div>
+                    </div>
+                    <div class="portfolio-description">
+                        <h2>Description:</h2>
+                        <?php echo $aProductDetails->description; ?>
+                    </div>
+                </div>
 
-            <div class="d-flex justify-content-between align-items-center">
-                <h2>Inner Page</h2>
-                <ol>
-                    <li><a href="index.html">Home</a></li>
-                    <li>Inner Page</li>
-                </ol>
+                <div class="col-lg-4">
+                    <div class="portfolio-info">
+                        <h3><?php echo $aProductDetails->caption; ?></h3>
+                        <ul>
+                            <li><strong>Category</strong>: Online Software</li>                            
+                            <li><strong>Price </strong>: Rs. <?php echo $aProductDetails->price; ?></li>
+                            <?php
+                            if ($aProductDetails->demo_url != "") {
+                                $url = $aProductDetails->demo_url;
+                                ?>
+                                <li><strong>Demo URL</strong>: <a href="<?php echo $url; ?>" target="_blank"><?php echo $url; ?></a></li>
+                            <?php } ?>         
+                            <?php if ($aProductDetails->note != "") { ?>
+                                <li><strong>Note</strong>: <?php echo $aProductDetails->note; ?></li>
+                            <?php } ?>
+                        </ul>
+                    </div>
+
+                </div>
+
             </div>
 
         </div>
-    </section><!-- End Breadcrumbs Section -->
-
-    <section class="inner-page pt-4">
-        <div class="container">
-            <p>
-                Example inner page template
-            </p>
-        </div>
     </section>
+<?php } else { ?>
 
-</main><!-- End #main -->
-
-<?php include_once 'footer.php'; ?>
+<?php } ?>
+<?php include_once('footer.php') ?>

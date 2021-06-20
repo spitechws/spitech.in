@@ -34,14 +34,19 @@
                     <form  method="post" role="form" class="php-email-form">
                         <div class="row">
                             <div class="form-group col-lg-6">
-                                <input type="text" name="name" class="form-control" id="name" placeholder="Your Name" required>
+                                <input type="text" name="first_name" class="form-control" id="first_name" placeholder="First Name" required>
                             </div>
                             <div class="form-group col-lg-6 mt-3 mt-lg-0">
-                                <input type="email" class="form-control" name="email" id="email" placeholder="Your Email" required>
+                                <input type="text" class="form-control" name="last_name" id="last_name" placeholder="Last Name" required>
                             </div>
                         </div>
-                        <div class="form-group mt-3">
-                            <input type="text" class="form-control" name="subject" id="subject" placeholder="Subject" required>
+                        <div class="row mt-3">
+                            <div class="form-group col-lg-6">
+                                <input type="text" name="contact_no" class="form-control" id="contact_no" placeholder="Contact No" required>
+                            </div>
+                            <div class="form-group col-lg-6 mt-3 mt-lg-0">
+                                <input type="email" class="form-control" name="email" id="email" placeholder="Email Id" required>
+                            </div>
                         </div>
                         <div class="form-group mt-3">
                             <textarea class="form-control" name="message" rows="5" placeholder="Message" required></textarea>
