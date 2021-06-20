@@ -2,7 +2,7 @@
     <div class="container-fluid" data-aos="fade-up">
 
         <div class="section-header">
-            <h3>Contact Us</h3>
+            <h3>Contact Us</h3>            
         </div>
 
         <div class="row">
@@ -31,7 +31,9 @@
                 </div>
 
                 <div class="form">
-                    <form  method="post" role="form" class="php-email-form">
+                    <p>Please fill this form so that our team can assist you.</p>
+                    <form name="form1" id="form1" method="post" role="form" class="php-email-form">
+                        <div id="form1_message"></div>
                         <div class="row">
                             <div class="form-group col-lg-6">
                                 <input type="text" name="first_name" class="form-control" id="first_name" placeholder="First Name" required>
@@ -49,14 +51,14 @@
                             </div>
                         </div>
                         <div class="form-group mt-3">
-                            <textarea class="form-control" name="message" rows="5" placeholder="Message" required></textarea>
+                            <textarea class="form-control" id="message" name="message" rows="5" placeholder="Message" required></textarea>
                         </div>
                         <div class="my-3">
                             <div class="loading">Loading</div>
                             <div class="error-message"></div>
                             <div class="sent-message">Your message has been sent. Thank you!</div>
                         </div>
-                        <div class="text-center"><button type="submit" title="Send Message">Send Message</button></div>
+                        <div class="text-center"><button type="button" class="btn btn-primary" onclick="saveEnquiry('form1')" title="Send Message">Send Message</button></div>
                     </form>
                 </div>
             </div>

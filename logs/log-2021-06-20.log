@@ -1,3 +1,44 @@
 ERROR - 2021-06-20 08:44:14 --> Severity: Warning --> Creating default object from empty value D:\wamp64\www\inhouse\spitech\spitech.in\app\modules\home\controllers\Home.php 63
 ERROR - 2021-06-20 08:45:17 --> Severity: Warning --> Creating default object from empty value D:\wamp64\www\inhouse\spitech\spitech.in\app\modules\home\controllers\Home.php 63
 ERROR - 2021-06-20 08:45:48 --> Severity: 8192 --> idn_to_ascii(): INTL_IDNA_VARIANT_2003 is deprecated D:\wamp64\www\inhouse\spitech\spitech.in\app_system\libraries\Form_validation.php 1234
+ERROR - 2021-06-20 12:34:15 --> Severity: error --> Exception: Unable to locate the model you have specified: HomeModel D:\wamp64\www\inhouse\spitech\spitech.in\app_system\core\Loader.php 344
+ERROR - 2021-06-20 12:43:18 --> Severity: 8192 --> idn_to_ascii(): INTL_IDNA_VARIANT_2003 is deprecated D:\wamp64\www\inhouse\spitech\spitech.in\app_system\libraries\Form_validation.php 1234
+ERROR - 2021-06-20 12:43:24 --> Severity: 8192 --> idn_to_ascii(): INTL_IDNA_VARIANT_2003 is deprecated D:\wamp64\www\inhouse\spitech\spitech.in\app_system\libraries\Form_validation.php 1234
+ERROR - 2021-06-20 12:43:33 --> Severity: 8192 --> idn_to_ascii(): INTL_IDNA_VARIANT_2003 is deprecated D:\wamp64\www\inhouse\spitech\spitech.in\app_system\libraries\Form_validation.php 1234
+ERROR - 2021-06-20 12:45:02 --> Severity: 8192 --> idn_to_ascii(): INTL_IDNA_VARIANT_2003 is deprecated D:\wamp64\www\inhouse\spitech\spitech.in\app_system\libraries\Form_validation.php 1234
+ERROR - 2021-06-20 12:45:02 --> Query error: Column 'created_by' cannot be null - Invalid query: INSERT INTO `enquiry` (`first_name`, `last_name`, `mobile`, `email`, `message`, `status`, `created_date`, `created_by`) VALUES ('spsoni', 'soni', '7828796979', 'spsoni.acc@gmail.com', 'sdsdsds', 'Open', '2021-06-20 12:45:02', NULL)
+ERROR - 2021-06-20 12:45:23 --> Severity: 8192 --> idn_to_ascii(): INTL_IDNA_VARIANT_2003 is deprecated D:\wamp64\www\inhouse\spitech\spitech.in\app_system\libraries\Form_validation.php 1234
+ERROR - 2021-06-20 12:45:23 --> Query error: Column 'created_by' cannot be null - Invalid query: INSERT INTO `enquiry` (`first_name`, `last_name`, `mobile`, `email`, `message`, `status`, `created_date`, `created_by`) VALUES ('spsoni', 'soni', '7828796979', 'spsoni.acc@gmail.com', 'sdsdsds', 'Open', '2021-06-20 12:45:23', NULL)
+ERROR - 2021-06-20 12:47:38 --> Severity: 8192 --> idn_to_ascii(): INTL_IDNA_VARIANT_2003 is deprecated D:\wamp64\www\inhouse\spitech\spitech.in\app_system\libraries\Form_validation.php 1234
+ERROR - 2021-06-20 12:48:34 --> Severity: 8192 --> idn_to_ascii(): INTL_IDNA_VARIANT_2003 is deprecated D:\wamp64\www\inhouse\spitech\spitech.in\app_system\libraries\Form_validation.php 1234
+ERROR - 2021-06-20 12:48:38 --> Severity: 8192 --> idn_to_ascii(): INTL_IDNA_VARIANT_2003 is deprecated D:\wamp64\www\inhouse\spitech\spitech.in\app_system\libraries\Form_validation.php 1234
+ERROR - 2021-06-20 12:48:42 --> Severity: 8192 --> idn_to_ascii(): INTL_IDNA_VARIANT_2003 is deprecated D:\wamp64\www\inhouse\spitech\spitech.in\app_system\libraries\Form_validation.php 1234
+ERROR - 2021-06-20 12:50:00 --> Severity: 8192 --> idn_to_ascii(): INTL_IDNA_VARIANT_2003 is deprecated D:\wamp64\www\inhouse\spitech\spitech.in\app_system\libraries\Form_validation.php 1234
+ERROR - 2021-06-20 12:50:30 --> Severity: 8192 --> idn_to_ascii(): INTL_IDNA_VARIANT_2003 is deprecated D:\wamp64\www\inhouse\spitech\spitech.in\app_system\libraries\Form_validation.php 1234
+ERROR - 2021-06-20 12:50:34 --> Severity: 8192 --> idn_to_ascii(): INTL_IDNA_VARIANT_2003 is deprecated D:\wamp64\www\inhouse\spitech\spitech.in\app_system\libraries\Form_validation.php 1234
+ERROR - 2021-06-20 12:50:34 --> Severity: 8192 --> idn_to_ascii(): INTL_IDNA_VARIANT_2003 is deprecated D:\wamp64\www\inhouse\spitech\spitech.in\app_system\libraries\Form_validation.php 1234
+ERROR - 2021-06-20 12:50:55 --> Severity: 8192 --> idn_to_ascii(): INTL_IDNA_VARIANT_2003 is deprecated D:\wamp64\www\inhouse\spitech\spitech.in\app_system\libraries\Form_validation.php 1234
+ERROR - 2021-06-20 12:50:56 --> Severity: 8192 --> idn_to_ascii(): INTL_IDNA_VARIANT_2003 is deprecated D:\wamp64\www\inhouse\spitech\spitech.in\app_system\libraries\Form_validation.php 1234
+ERROR - 2021-06-20 12:50:57 --> Severity: 8192 --> idn_to_ascii(): INTL_IDNA_VARIANT_2003 is deprecated D:\wamp64\www\inhouse\spitech\spitech.in\app_system\libraries\Form_validation.php 1234
+ERROR - 2021-06-20 12:50:57 --> Severity: 8192 --> idn_to_ascii(): INTL_IDNA_VARIANT_2003 is deprecated D:\wamp64\www\inhouse\spitech\spitech.in\app_system\libraries\Form_validation.php 1234
+ERROR - 2021-06-20 12:50:57 --> Severity: 8192 --> idn_to_ascii(): INTL_IDNA_VARIANT_2003 is deprecated D:\wamp64\www\inhouse\spitech\spitech.in\app_system\libraries\Form_validation.php 1234
+ERROR - 2021-06-20 12:50:58 --> Severity: 8192 --> idn_to_ascii(): INTL_IDNA_VARIANT_2003 is deprecated D:\wamp64\www\inhouse\spitech\spitech.in\app_system\libraries\Form_validation.php 1234
+ERROR - 2021-06-20 12:50:58 --> Severity: 8192 --> idn_to_ascii(): INTL_IDNA_VARIANT_2003 is deprecated D:\wamp64\www\inhouse\spitech\spitech.in\app_system\libraries\Form_validation.php 1234
+ERROR - 2021-06-20 12:52:20 --> Severity: 8192 --> idn_to_ascii(): INTL_IDNA_VARIANT_2003 is deprecated D:\wamp64\www\inhouse\spitech\spitech.in\app_system\libraries\Form_validation.php 1234
+ERROR - 2021-06-20 12:52:21 --> Severity: 8192 --> idn_to_ascii(): INTL_IDNA_VARIANT_2003 is deprecated D:\wamp64\www\inhouse\spitech\spitech.in\app_system\libraries\Form_validation.php 1234
+ERROR - 2021-06-20 12:52:27 --> Severity: 8192 --> idn_to_ascii(): INTL_IDNA_VARIANT_2003 is deprecated D:\wamp64\www\inhouse\spitech\spitech.in\app_system\libraries\Form_validation.php 1234
+ERROR - 2021-06-20 12:52:27 --> Severity: 8192 --> idn_to_ascii(): INTL_IDNA_VARIANT_2003 is deprecated D:\wamp64\www\inhouse\spitech\spitech.in\app_system\libraries\Form_validation.php 1234
+ERROR - 2021-06-20 12:52:38 --> Severity: 8192 --> idn_to_ascii(): INTL_IDNA_VARIANT_2003 is deprecated D:\wamp64\www\inhouse\spitech\spitech.in\app_system\libraries\Form_validation.php 1234
+ERROR - 2021-06-20 12:52:41 --> Severity: 8192 --> idn_to_ascii(): INTL_IDNA_VARIANT_2003 is deprecated D:\wamp64\www\inhouse\spitech\spitech.in\app_system\libraries\Form_validation.php 1234
+ERROR - 2021-06-20 12:52:42 --> Severity: 8192 --> idn_to_ascii(): INTL_IDNA_VARIANT_2003 is deprecated D:\wamp64\www\inhouse\spitech\spitech.in\app_system\libraries\Form_validation.php 1234
+ERROR - 2021-06-20 12:52:43 --> Severity: 8192 --> idn_to_ascii(): INTL_IDNA_VARIANT_2003 is deprecated D:\wamp64\www\inhouse\spitech\spitech.in\app_system\libraries\Form_validation.php 1234
+ERROR - 2021-06-20 12:56:53 --> Severity: 8192 --> idn_to_ascii(): INTL_IDNA_VARIANT_2003 is deprecated D:\wamp64\www\inhouse\spitech\spitech.in\app_system\libraries\Form_validation.php 1234
+ERROR - 2021-06-20 12:56:55 --> Severity: 8192 --> idn_to_ascii(): INTL_IDNA_VARIANT_2003 is deprecated D:\wamp64\www\inhouse\spitech\spitech.in\app_system\libraries\Form_validation.php 1234
+ERROR - 2021-06-20 12:56:55 --> Severity: 8192 --> idn_to_ascii(): INTL_IDNA_VARIANT_2003 is deprecated D:\wamp64\www\inhouse\spitech\spitech.in\app_system\libraries\Form_validation.php 1234
+ERROR - 2021-06-20 12:57:02 --> Severity: 8192 --> idn_to_ascii(): INTL_IDNA_VARIANT_2003 is deprecated D:\wamp64\www\inhouse\spitech\spitech.in\app_system\libraries\Form_validation.php 1234
+ERROR - 2021-06-20 12:57:58 --> Severity: 8192 --> idn_to_ascii(): INTL_IDNA_VARIANT_2003 is deprecated D:\wamp64\www\inhouse\spitech\spitech.in\app_system\libraries\Form_validation.php 1234
+ERROR - 2021-06-20 12:57:59 --> Severity: 8192 --> idn_to_ascii(): INTL_IDNA_VARIANT_2003 is deprecated D:\wamp64\www\inhouse\spitech\spitech.in\app_system\libraries\Form_validation.php 1234
+ERROR - 2021-06-20 12:57:59 --> Severity: 8192 --> idn_to_ascii(): INTL_IDNA_VARIANT_2003 is deprecated D:\wamp64\www\inhouse\spitech\spitech.in\app_system\libraries\Form_validation.php 1234
+ERROR - 2021-06-20 13:00:39 --> Severity: 8192 --> idn_to_ascii(): INTL_IDNA_VARIANT_2003 is deprecated D:\wamp64\www\inhouse\spitech\spitech.in\app_system\libraries\Form_validation.php 1234
+ERROR - 2021-06-20 13:00:57 --> Severity: 8192 --> idn_to_ascii(): INTL_IDNA_VARIANT_2003 is deprecated D:\wamp64\www\inhouse\spitech\spitech.in\app_system\libraries\Form_validation.php 1234
+ERROR - 2021-06-20 13:02:47 --> Severity: 8192 --> idn_to_ascii(): INTL_IDNA_VARIANT_2003 is deprecated D:\wamp64\www\inhouse\spitech\spitech.in\app_system\libraries\Form_validation.php 1234

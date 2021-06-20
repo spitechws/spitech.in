@@ -14,7 +14,7 @@
         <link href="<?php site_assets() ?>vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
         <link href="<?php site_assets() ?>vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
         <link href="<?php site_assets() ?>vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
-        <link href="<?php site_assets() ?>css/style.css" rel="stylesheet"> 
+        <link href="<?php site_assets() ?>css/style.css" rel="stylesheet">         
         <!--Start of Tawk.to Script-->
         <script type="text/javascript">
             var Tawk_API = Tawk_API || {}, Tawk_LoadStart = new Date();
@@ -28,7 +28,16 @@
             })();
         </script>
         <!--End of Tawk.to Script-->
-        <?php google_analytics();?>
+        <?php google_analytics(); ?>  
+        <script type="text/javascript">
+            var BASE_URL = '<?php echo base_url() ?>';
+        </script>
+        <script src="<?php site_assets() ?>framework/js/jquery-3.6.0.min.js"></script>
+        <script type="text/javascript" src="<?php site_assets() ?>framework/js/app.js"></script>
+        <script type="text/javascript" src="<?php site_assets() ?>framework/js/functions.js"></script>
+        <script type="text/javascript" src="<?php site_assets() ?>framework/js/validations.js"></script>
+
+
     </head>
 
     <body>

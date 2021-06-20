@@ -19,13 +19,17 @@ class Global_api extends MY_Controller {
             $to = $this->input->post('to', TRUE);
             $subject = $this->input->post('subject', TRUE);
             $message = $this->input->post('message', TRUE);
+            $from = $this->input->post('from', TRUE);
             $arrParam = array(
                 'to' => $to,
                 'subject' => $subject,
                 'message' => $message
-            );            
-            $res = send_mailgun_mail($arrParam);
-            $response['msg'] = $res;
+            );
+            if (isset($from) && $from != "") {
+                $arrParam['from'] = $from;
+            }
+            send_mailgun_mail($arrParam);
+            $response['msg'] = "success";
         } else {
             $response['is_error'] = 1;
             $response['msg'] = validation_errors();

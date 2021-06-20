@@ -228,8 +228,7 @@ class MY_Model extends CI_Model {
         $response = '';
         $this->db->trans_start();
         if (isset($_POST['rowId']) && $_POST['rowId'] > 0) {
-            //----update record--------		
-           
+            //----update record--------
             $aData['edited_date'] = date('Y-m-d h:i:s');
             $aData['edited_by'] = $_SESSION['aUser']->user_id;
             $this->db->update(tbl_prefix() . $tbl_name, $aData, array($pk => $_POST['rowId']));

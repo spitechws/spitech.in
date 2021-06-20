@@ -6,17 +6,17 @@
 
                 <div class="col-lg-4 col-md-6 footer-info">
                     <h3>SPITECH&trade;</h3>
-                    <p>SpiTech is a Software Product & IT Solution Provider Company that specializes in providing a complete range of Software Services & Solutions. <a href="<?php echo base_url()?>#about">Read more..</a></p>
+                    <p>SpiTech is a Software Product & IT Solution Provider Company that specializes in providing a complete range of Software Services & Solutions. <a href="<?php echo base_url() ?>#about">Read more..</a></p>
                 </div>
 
                 <div class="col-lg-2 col-md-6 footer-links">
                     <h4>Quick Links</h4>
                     <ul>
-                        <li><a href="<?php echo base_url()?>">Home</a></li>
-                        <li><a href="<?php echo base_url()?>#about">About us</a></li>
-                        <li><a href="<?php echo base_url()?>#services">Services</a></li>
-                        <li><a href="<?php echo base_url()?>terms-of-service">Terms of service</a></li>
-                        <li><a href="<?php echo base_url()?>privacy-policy">Privacy policy</a></li>
+                        <li><a href="<?php echo base_url() ?>">Home</a></li>
+                        <li><a href="<?php echo base_url() ?>#about">About us</a></li>
+                        <li><a href="<?php echo base_url() ?>#services">Services</a></li>
+                        <li><a href="<?php echo base_url() ?>terms-of-service">Terms of service</a></li>
+                        <li><a href="<?php echo base_url() ?>privacy-policy">Privacy policy</a></li>
                     </ul>
                 </div>
 
@@ -31,10 +31,10 @@
                     </p>
 
                     <div class="social-links">
-                        <a href="<?php echo config_item('twitter');?>" target="_blank" class="twitter"><i class="bi bi-twitter"></i></a>
-                        <a href="<?php echo config_item('facebook');?>" target="_blank" class="facebook"><i class="bi bi-facebook"></i></a>
-                        <a href="<?php echo config_item('instagram');?>" target="_blank" class="instagram"><i class="bi bi-instagram"></i></a>                        
-                        <a href="<?php echo config_item('linkdin');?>" target="_blank" class="linkedin"><i class="bi bi-linkedin"></i></a>
+                        <a href="<?php echo config_item('twitter'); ?>" target="_blank" class="twitter"><i class="bi bi-twitter"></i></a>
+                        <a href="<?php echo config_item('facebook'); ?>" target="_blank" class="facebook"><i class="bi bi-facebook"></i></a>
+                        <a href="<?php echo config_item('instagram'); ?>" target="_blank" class="instagram"><i class="bi bi-instagram"></i></a>                        
+                        <a href="<?php echo config_item('linkdin'); ?>" target="_blank" class="linkedin"><i class="bi bi-linkedin"></i></a>
                     </div>
 
                 </div>

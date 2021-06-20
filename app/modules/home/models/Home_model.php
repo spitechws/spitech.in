@@ -9,7 +9,7 @@ class Home_model extends MY_Model {
         parent::__construct();
     }
 
-    function product_list($aWhere = array(),$str_select = "") {
+    function product_list($aWhere = array(), $str_select = "") {
         if ($str_select == "") {
             $str_select = 't1.caption,t1.product_id';
         }
@@ -23,31 +23,41 @@ class Home_model extends MY_Model {
 
     function save_enquiry() {
         $response = array('is_error' => '0', 'class' => 'text-success', 'msg' => '');
-        $this->form_validation->set_rules('name', 'Name', 'required');
-        $this->form_validation->set_rules('mobile', 'Mobile Number', 'required');
-        $this->form_validation->set_rules('email', 'Email', 'required');
-        $this->form_validation->set_rules('service', 'Service', 'required');
-
+        $this->form_validation->set_rules('first_name', 'First Name', 'required');
+        $this->form_validation->set_rules('contact_no', 'Mobile Number', 'required|valid_mobile');
+        $this->form_validation->set_rules('email', 'Email', 'required|valid_email');
+        $this->form_validation->set_rules('message', 'Message', 'required');
         if ($this->form_validation->run() == TRUE) {
-            $name = $this->input->post('name', TRUE);
-            $mobile = $this->input->post('mobile', TRUE);
+            $first_name = $this->input->post('first_name', TRUE);
+            $last_name = $this->input->post('last_name', TRUE);
+            $mobile = $this->input->post('contact_no', TRUE);
             $email = $this->input->post('email', TRUE);
-            $service = $this->input->post('service', TRUE);
-            $subject = $this->input->post('subject', TRUE);
             $message = $this->input->post('message', TRUE);
-
             $aInput = array(
-                //"subject"=>$subject,
-                "name" => filterValue($name),
+                "first_name" => filterValue($first_name),
+                "last_name" => filterValue($last_name),
                 "mobile" => filterValue($mobile),
                 "email" => filterValue($email),
-                "service" => filterValue($service),
-                "subject" => filterValue($subject),
                 "message" => filterValue($message),
-                'created_date' => date('Y-m-d H:i:s')
+                "status" => "Open",
+                "created_date" => date('Y-m-d h:i:s'),
+                "created_by" => "0"
             );
-            $this->db->insert(tbl_prefix() . 'enquiry', $aInput);
-            $response['msg'] = $this->db->insert_id();
+            $this->db->insert('enquiry', $aInput);
+            $response['msg'] = "Your enquiry message sent successfully";
+
+            $html_message = '<div>';
+            $html_message .= '<p><b>Name : </b>' . $first_name . ' ' . $last_name . '</p>';
+            $html_message .= '<p><b>Mobile : </b>' . $mobile . '</p>';
+            $html_message .= '<p><b>Email : </b>' . $email . '</p>';
+            $html_message .= '<p><b>Message : </b>' . $message . '</p>';
+            $html_message .= '</div>';
+            $arrParam = array(
+                "to" => "info@spitech.in",
+                "subject" => "Service Enquiry From spitech.in Enquiry Form",
+                "message" => $html_message
+            );
+            send_mailgun_mail($arrParam);
         } else {
             $response['is_error'] = 1;
             $response['msg'] = validation_errors();

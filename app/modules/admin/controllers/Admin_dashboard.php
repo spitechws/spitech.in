@@ -14,6 +14,7 @@ class Admin_dashboard extends MY_Controller {
     }
 
     function index() {
+        $data['counter'] = $this->oMainModel->dashboard_counter();
         $data['title'] = "Dashboard";
         $data['menu'] = 'dashboard';
         $this->load->view('dashboard', $data);

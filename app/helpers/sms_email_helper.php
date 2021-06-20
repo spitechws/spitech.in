@@ -4,12 +4,17 @@ $arrParam = array(
     "to" => "",
     "subject" => "",
     "message" => "",
+    "from" => "",
     "attachment" => ""
 );
 
 function send_mailgun_mail($arrParam = array()) {
     $mail = new MailgunMail();
-    $response = $mail->sendMail($arrParam['to'], $arrParam['subject'], $arrParam['message']);
+    if (isset($arrParam['from']) && $arrParam['from'] != "") {
+        $response = $mail->sendMail($arrParam['to'], $arrParam['subject'], $arrParam['message']);
+    } else {
+        $response = $mail->sendMail($arrParam['to'], $arrParam['subject'], $arrParam['message']);
+    }
     return $response;
 }
 
