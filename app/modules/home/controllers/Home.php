@@ -34,15 +34,14 @@ class Home extends MY_Controller {
         }
     }
 
-    function load_common_data($page_name) {
+    function load_common_data($page_name) {        
         $data['cms'] = get_row('cms', array('page_name' => $page_name));
         $data['aProductLink'] = $this->oMainModel->product_list();        
         return $data;
     }
 
     function cms_page($page_name) {
-        $data = $this->load_common_data($page_name);
-        //debug($data);
+        $data = $this->load_common_data($page_name);      
         $cms_pages = array('about', 'vision-mission', 'founders-message', 'solution', 'facilities', 'directors-message', 'fee-structure', 'terms-conditions', 'privacy-policy', 'disclaimer', 'academic-calendar', 'examination', 'admission-procedure', 'code-of-conduct', 'scholarship', 'management', 'quality-policy', 'refund-policy', 'placement', 'departments', 'syllabus', 'imp-links', 'edu-links', 'videos');
         if (in_array($page_name, $cms_pages)) {
             $view_name = 'cms';
@@ -90,9 +89,7 @@ class Home extends MY_Controller {
                 $this->save_feedback();
                 break;
         }
-
-        $data['cms'] = $cms;
-        $data['menu'] = $cms->menu;
+        $data['menu'] = $data['cms']->menu;
         $this->load->view($view_name, $data);
     }
 

@@ -34,9 +34,10 @@ foreach ($aSupport as $controller) {
 $route["home_ajax/(:any)"] = "home/home_ajax/$1";
 $route["home_ajax"] = "home/home_ajax/index/";
 
-$route["global_api/(:any)"] = "home/global_api/$1";
-$route["global_api"] = "home/global_api/index/";
 
+//----API----
+$route["global_api/(:any)"] = "api/global_api/$1";
+$route["global_api"] = "api/global_api/index/";
 
 $route["sales_api/(:any)"] = "api/Sales_api/$1";
 $route["sales_api"] = "api/Sales_api/index/";

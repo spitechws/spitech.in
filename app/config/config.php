@@ -5,8 +5,8 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 $config['api_key'] = 'a6d1ff65b2dc55f9129cf144383cd737';
 
 function is_localhost() {
-    //return $_SERVER['REMOTE_ADDR'] == '::1' || $_SERVER['REMOTE_ADDR'] == '127.0.0.1';
-    return 1;
+    return $_SERVER['REMOTE_ADDR'] == '::1' || $_SERVER['REMOTE_ADDR'] == '127.0.0.1';
+    //return 1;
 }
 
 define('SMS_SERVICE', 1);

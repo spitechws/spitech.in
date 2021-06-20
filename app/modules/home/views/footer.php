@@ -6,17 +6,17 @@
 
                 <div class="col-lg-4 col-md-6 footer-info">
                     <h3>SPITECH</h3>
-                    <p>Cras fermentum odio eu feugiat lide par naso tierra. Justo eget nada terra videa magna derita valies darta donna mare fermentum iaculis eu non diam phasellus. Scelerisque felis imperdiet proin fermentum leo. Amet volutpat consequat mauris nunc congue.</p>
+                    <p>SpiTech Web Services Pvt. Ltd. is a Software Product & IT Solution Provider Company that specializes in providing a complete range of Software Services & Solutions. <a href="<?php echo base_url()?>#about">Read more..</a></p>
                 </div>
 
                 <div class="col-lg-2 col-md-6 footer-links">
                     <h4>Useful Links</h4>
                     <ul>
-                        <li><a href="#">Home</a></li>
-                        <li><a href="#">About us</a></li>
-                        <li><a href="#">Services</a></li>
-                        <li><a href="#">Terms of service</a></li>
-                        <li><a href="#">Privacy policy</a></li>
+                        <li><a href="<?php echo base_url()?>">Home</a></li>
+                        <li><a href="<?php echo base_url()?>#about">About us</a></li>
+                        <li><a href="<?php echo base_url()?>#services">Services</a></li>
+                        <li><a href="<?php echo base_url()?>terms-of-service">Terms of service</a></li>
+                        <li><a href="<?php echo base_url()?>privacy-policy">Privacy policy</a></li>
                     </ul>
                 </div>
 
@@ -24,19 +24,17 @@
                     <h4>Contact Us</h4>
                     <p>
                         14/178, Samanvaya Bhawan<br>
-                        Vidya Nagar, Bilaspur-495001<br> 
-                        Bilaspur-495001<br>
+                        Vidya Nagar, Bilaspur-495001<br>                         
                         Chhattisgarh, India <br>
                         <strong>Phone:</strong> 07752-413572<br>
                         <strong>Email:</strong> info@spitech.in<br>
                     </p>
 
                     <div class="social-links">
-                        <a href="#" class="twitter"><i class="bi bi-twitter"></i></a>
-                        <a href="#" class="facebook"><i class="bi bi-facebook"></i></a>
-                        <a href="#" class="instagram"><i class="bi bi-instagram"></i></a>
-                        <a href="#" class="instagram"><i class="bi bi-instagram"></i></a>
-                        <a href="#" class="linkedin"><i class="bi bi-linkedin"></i></a>
+                        <a href="<?php echo config_item('twitter');?>" target="_blank" class="twitter"><i class="bi bi-twitter"></i></a>
+                        <a href="<?php echo config_item('facebook');?>" target="_blank" class="facebook"><i class="bi bi-facebook"></i></a>
+                        <a href="<?php echo config_item('instagram');?>" target="_blank" class="instagram"><i class="bi bi-instagram"></i></a>                        
+                        <a href="<?php echo config_item('linkdin');?>" target="_blank" class="linkedin"><i class="bi bi-linkedin"></i></a>
                     </div>
 
                 </div>

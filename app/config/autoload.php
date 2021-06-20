@@ -11,7 +11,11 @@ $autoload['libraries'] = array(
 
 $autoload['drivers'] = array();
 
-$autoload['helper'] = array('url', 'app', 'html', 'db', 'form', 'app_export', 'common', 'sendgrid', 'ckeditor', 'dropzone', 'api', 'module', 'language', 'file', 'dataset', 'setting');
+$autoload['helper'] = array(
+    'url', 'app', 'html', 'db', 'form', 'app_export', 'common',
+    'ckeditor', 'dropzone', 'api', 'module', 'language',
+    'file', 'dataset', 'setting', 'sms_email'
+);
 
 $autoload['config'] = array();
 

@@ -250,7 +250,7 @@ class Superadmin_model extends MY_Model {
 			"version" =>$_POST['version'],
 			"facebook" =>$_POST['facebook'], 
 			"twitter" =>$_POST['twitter'], 
-			"google_plus" =>$_POST['google_plus'], 
+			"instagram" =>$_POST['instagram'], 
 			"linkdin" =>$_POST['linkdin'], 
 			"youtube" =>$_POST['youtube'],
 			"is_underconstruction" =>$_POST['is_underconstruction'],
