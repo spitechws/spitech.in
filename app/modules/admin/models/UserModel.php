@@ -53,30 +53,25 @@ class UserModel extends MY_Model {
         $this->form_validation->set_rules('email', 'Email Id', 'required|valid_email');
         if ($this->form_validation->run() == TRUE) {
             $email = $this->input->post('email', true);
-            $row = parent::getRecord('user', '*', array("email" => filterValue($email)));
+            $row = get_row('user', array("email" => filterValue($email)));
             if (isset($row) && is_object($row) && !empty($row)) {
-                $password = getRandom(6);
+                $password = random_string();
                 $aInput = array(
                     "password" => md5($password)
                 );
                 $_POST['rowId'] = $row->user_id;
                 $lastId = parent::save($this->tbl_name, $aInput, 'user_id');
                 //---------sending mail------------				
-                $msg = '<p>Please find your new password for ' . APPLICATION_NAME . ' Login</p>';
+                $msg = '<p>Please find your new password for ' . config_item('site_name') . ' Login</p>';
                 $msg .= '<p><b>Email : </b>' . $row->email . '</p>';
                 $msg .= '<p><b>Password : </b>' . $password . '</p>';
                 $msg .= '<p><b>Login Url : </b>' . base_url() . '</p>';
                 $arrParam = array(
-                    'to' => $email,
+                    'to' => $row->email,
                     'subject' => 'Password recovery successfull',
-                    'html' => $msg,
-                    'from' => FROM_EMAIL
+                    'message' => $msg
                 );
-                sendSendgridEmail($arrParam);
-                //--------sending sms-----------
-                $mobile = $row->mobile;
-                $msg = 'Please find new password : ' . $password . ' for ' . APPLICATION_NAME . '. Login Here :' . base_url();
-                sendSMS($mobile, $msg);
+                send_mailgun_mail($arrParam);
             } else {
                 $lastId = "This email id is not registered with us.";
             }
@@ -163,7 +158,6 @@ class UserModel extends MY_Model {
         }
         $searchKey = $_GET['searchKey'];
 
-
         $this->db->from(tbl_prefix() . $this->tbl_name);
         $this->db->where('user_id !=', $_SESSION['aUser']->user_id);
         if ($searchKey != "") {
@@ -172,7 +166,6 @@ class UserModel extends MY_Model {
             $this->db->or_like('email', $searchKey);
         }
         $total = $this->db->count_all_results();
-
 
         $this->db->select($str_select);
         $this->db->from(tbl_prefix() . $this->tbl_name);

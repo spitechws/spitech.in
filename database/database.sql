@@ -1,14 +1,13 @@
 -- phpMyAdmin SQL Dump
--- version 4.9.5
+-- version 5.0.2
 -- https://www.phpmyadmin.net/
 --
--- Host: 127.0.0.1
--- Generation Time: Feb 09, 2021 at 12:14 PM
--- Server version: 10.4.15-MariaDB
--- PHP Version: 7.2.34
+-- Host: 127.0.0.1:3306
+-- Generation Time: Jun 20, 2021 at 02:39 PM
+-- Server version: 5.7.31
+-- PHP Version: 7.3.21
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
-SET AUTOCOMMIT = 0;
 START TRANSACTION;
 SET time_zone = "+00:00";
 
@@ -19,7 +18,7 @@ SET time_zone = "+00:00";
 /*!40101 SET NAMES utf8mb4 */;
 
 --
--- Database: `u103431999_spitechcms`
+-- Database: `spitech_cms`
 --
 
 -- --------------------------------------------------------
@@ -28,19 +27,21 @@ SET time_zone = "+00:00";
 -- Table structure for table `banner`
 --
 
-CREATE TABLE `banner` (
-  `banner_id` int(11) NOT NULL,
-  `image` text DEFAULT NULL,
+DROP TABLE IF EXISTS `banner`;
+CREATE TABLE IF NOT EXISTS `banner` (
+  `banner_id` int(11) NOT NULL AUTO_INCREMENT,
+  `image` mediumtext,
   `caption` varchar(300) DEFAULT NULL,
   `subtitle` varchar(300) DEFAULT NULL,
-  `short_description` text DEFAULT NULL,
-  `status` int(11) NOT NULL DEFAULT 1 COMMENT '0=Inactive,1=Active',
+  `short_description` mediumtext,
+  `status` int(11) NOT NULL DEFAULT '1' COMMENT '0=Inactive,1=Active',
   `edited_date` datetime NOT NULL,
   `created_date` datetime NOT NULL,
-  `sequence_no` int(11) NOT NULL DEFAULT 1,
+  `sequence_no` int(11) NOT NULL DEFAULT '1',
   `created_by` int(11) DEFAULT NULL,
-  `edited_by` datetime DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='Framework Table';
+  `edited_by` datetime DEFAULT NULL,
+  PRIMARY KEY (`banner_id`)
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COMMENT='Framework Table';
 
 --
 -- Dumping data for table `banner`
@@ -56,15 +57,17 @@ INSERT INTO `banner` (`banner_id`, `image`, `caption`, `subtitle`, `short_descri
 -- Table structure for table `category`
 --
 
-CREATE TABLE `category` (
-  `category_id` int(11) NOT NULL,
+DROP TABLE IF EXISTS `category`;
+CREATE TABLE IF NOT EXISTS `category` (
+  `category_id` int(11) NOT NULL AUTO_INCREMENT,
   `title` varchar(200) DEFAULT NULL,
   `edited_date` datetime NOT NULL,
   `created_date` datetime NOT NULL,
-  `sequence_no` int(11) NOT NULL DEFAULT 1,
+  `sequence_no` int(11) NOT NULL DEFAULT '1',
   `created_by` int(11) DEFAULT NULL,
-  `edited_by` datetime DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='Framework Table';
+  `edited_by` datetime DEFAULT NULL,
+  PRIMARY KEY (`category_id`)
+) ENGINE=InnoDB AUTO_INCREMENT=8 DEFAULT CHARSET=utf8mb4 COMMENT='Framework Table';
 
 --
 -- Dumping data for table `category`
@@ -85,16 +88,22 @@ INSERT INTO `category` (`category_id`, `title`, `edited_date`, `created_date`, `
 -- Table structure for table `city`
 --
 
-CREATE TABLE `city` (
-  `city_id` bigint(20) UNSIGNED NOT NULL,
-  `state_id` bigint(20) UNSIGNED NOT NULL DEFAULT 0,
-  `country_id` bigint(20) UNSIGNED NOT NULL DEFAULT 0,
-  `city_name` varchar(250) CHARACTER SET utf8 NOT NULL,
-  `latitude` float NOT NULL DEFAULT 0,
-  `longitude` float NOT NULL DEFAULT 0,
+DROP TABLE IF EXISTS `city`;
+CREATE TABLE IF NOT EXISTS `city` (
+  `city_id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,
+  `state_id` bigint(20) UNSIGNED NOT NULL DEFAULT '0',
+  `country_id` bigint(20) UNSIGNED NOT NULL DEFAULT '0',
+  `city_name` varchar(250) NOT NULL,
+  `latitude` float NOT NULL DEFAULT '0',
+  `longitude` float NOT NULL DEFAULT '0',
   `status` enum('1','0') NOT NULL DEFAULT '1',
-  `lad` varchar(100) NOT NULL DEFAULT ' '
-) ENGINE=MyISAM DEFAULT CHARSET=latin1 COMMENT='Framework Table';
+  `lad` varchar(100) NOT NULL DEFAULT ' ',
+  PRIMARY KEY (`city_id`),
+  KEY `sta_id` (`state_id`),
+  KEY `con_id` (`country_id`),
+  KEY `city_id` (`city_id`),
+  KEY `city_name` (`city_name`)
+) ENGINE=MyISAM AUTO_INCREMENT=148721 DEFAULT CHARSET=utf8mb4 COMMENT='Framework Table';
 
 --
 -- Dumping data for table `city`
@@ -148988,19 +148997,21 @@ INSERT INTO `city` (`city_id`, `state_id`, `country_id`, `city_name`, `latitude`
 -- Table structure for table `client`
 --
 
-CREATE TABLE `client` (
-  `client_id` int(11) NOT NULL,
-  `image` text DEFAULT NULL,
+DROP TABLE IF EXISTS `client`;
+CREATE TABLE IF NOT EXISTS `client` (
+  `client_id` int(11) NOT NULL AUTO_INCREMENT,
+  `image` mediumtext,
   `caption` varchar(300) DEFAULT NULL,
-  `link` text DEFAULT NULL,
-  `short_description` text DEFAULT NULL,
-  `status` int(11) NOT NULL DEFAULT 1 COMMENT '0=Inactive,1=Active',
+  `link` mediumtext,
+  `short_description` mediumtext,
+  `status` int(11) NOT NULL DEFAULT '1' COMMENT '0=Inactive,1=Active',
   `edited_date` datetime NOT NULL,
   `created_date` datetime NOT NULL,
-  `sequence_no` int(11) NOT NULL DEFAULT 1,
+  `sequence_no` int(11) NOT NULL DEFAULT '1',
   `created_by` int(11) DEFAULT NULL,
-  `edited_by` datetime DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='Framework Table';
+  `edited_by` datetime DEFAULT NULL,
+  PRIMARY KEY (`client_id`)
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COMMENT='Framework Table';
 
 --
 -- Dumping data for table `client`
@@ -149018,22 +149029,24 @@ INSERT INTO `client` (`client_id`, `image`, `caption`, `link`, `short_descriptio
 -- Table structure for table `cms`
 --
 
-CREATE TABLE `cms` (
-  `cms_id` int(11) NOT NULL,
-  `page_name` varchar(100) CHARACTER SET utf8 DEFAULT NULL,
-  `page_title` text CHARACTER SET utf8 DEFAULT NULL,
-  `page_content` text CHARACTER SET utf8 DEFAULT NULL,
+DROP TABLE IF EXISTS `cms`;
+CREATE TABLE IF NOT EXISTS `cms` (
+  `cms_id` int(11) NOT NULL AUTO_INCREMENT,
+  `page_name` varchar(100) DEFAULT NULL,
+  `page_title` mediumtext,
+  `page_content` mediumtext,
   `created_date` datetime NOT NULL,
   `edited_date` datetime NOT NULL,
   `created_by` int(11) NOT NULL,
   `edited_by` datetime DEFAULT NULL,
-  `meta_keywords` text DEFAULT NULL,
-  `meta_description` text DEFAULT NULL,
+  `meta_keywords` mediumtext,
+  `meta_description` mediumtext,
   `meta_robots` varchar(100) NOT NULL DEFAULT 'index,follow',
-  `sequence_no` int(11) NOT NULL DEFAULT 1,
+  `sequence_no` int(11) NOT NULL DEFAULT '1',
   `status` enum('0','1') NOT NULL DEFAULT '1',
-  `menu` varchar(100) DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=latin1 COMMENT='Framework Table';
+  `menu` varchar(100) DEFAULT NULL,
+  PRIMARY KEY (`cms_id`)
+) ENGINE=InnoDB AUTO_INCREMENT=59 DEFAULT CHARSET=utf8mb4 COMMENT='Framework Table';
 
 --
 -- Dumping data for table `cms`
@@ -149049,7 +149062,8 @@ INSERT INTO `cms` (`cms_id`, `page_name`, `page_title`, `page_content`, `created
 (54, 'become-reseller', 'Become Reseller', '', '2020-11-17 05:57:44', '0000-00-00 00:00:00', 1, NULL, '', '', '', 29, '1', 'become_reseller'),
 (55, 'product', 'Our Products', '', '2020-11-17 05:58:08', '0000-00-00 00:00:00', 1, NULL, '', '', '', 30, '1', 'product'),
 (56, 'contact', 'Contact Us', '', '2020-11-17 05:58:28', '0000-00-00 00:00:00', 1, NULL, '', '', '', 31, '1', 'contact'),
-(57, 'support', 'Support', '', '2020-11-17 05:58:47', '0000-00-00 00:00:00', 1, NULL, '', '', '', 32, '1', 'support');
+(57, 'support', 'Support', '', '2020-11-17 05:58:47', '0000-00-00 00:00:00', 1, NULL, '', '', '', 32, '1', 'support'),
+(58, 'product-details', 'Product Details', '', '2021-06-20 08:46:11', '0000-00-00 00:00:00', 1, NULL, '', '', '', 33, '1', 'product-details');
 
 -- --------------------------------------------------------
 
@@ -149057,11 +149071,14 @@ INSERT INTO `cms` (`cms_id`, `page_name`, `page_title`, `page_content`, `created
 -- Table structure for table `config`
 --
 
-CREATE TABLE `config` (
-  `id` int(11) NOT NULL,
+DROP TABLE IF EXISTS `config`;
+CREATE TABLE IF NOT EXISTS `config` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
   `name` varchar(300) NOT NULL,
-  `value` text DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=latin1 COMMENT='Framework Table';
+  `value` mediumtext,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `name` (`name`)
+) ENGINE=InnoDB AUTO_INCREMENT=50 DEFAULT CHARSET=utf8mb4 COMMENT='Framework Table';
 
 --
 -- Dumping data for table `config`
@@ -149077,7 +149094,7 @@ INSERT INTO `config` (`id`, `name`, `value`) VALUES
 (7, 'date_format', 'd-M-Y'),
 (8, 'site_logo', 'logo.png'),
 (9, 'site_favicon', 'favicon.png'),
-(10, 'google_analytics_code', ''),
+(10, 'google_analytics_code', '<!-- Global site tag (gtag.js) - Google Analytics -->\r\n<script async src=\"https://www.googletagmanager.com/gtag/js?id=G-5C8BRQZ6TV\"></script>\r\n<script>\r\n  window.dataLayer = window.dataLayer || [];\r\n  function gtag(){dataLayer.push(arguments);}\r\n  gtag(\'js\', new Date());\r\n\r\n  gtag(\'config\', \'G-5C8BRQZ6TV\');\r\n</script>'),
 (11, 'bulk_sms_url', ''),
 (12, 'bulk_sms_sender_id', ''),
 (13, 'bulk_sms_username', ''),
@@ -149098,7 +149115,7 @@ INSERT INTO `config` (`id`, `name`, `value`) VALUES
 (28, 'language', 'english'),
 (29, 'facebook', 'https://www.facebook.com/spitechws'),
 (30, 'twitter', 'https://twitter.com/spitechws'),
-(31, 'google_plus', 'https://plus.google.com/105732015660042359282'),
+(31, 'instagram', 'https://www.instagram.com/spitechwebservices/'),
 (32, 'linkdin', 'https://www.linkedin.com/in/spitechws'),
 (33, 'youtube', 'https://www.youtube.com/channel/UCMMd4f6_Ll9buVBu9aJPMbg'),
 (34, 'smtp_server', 'mail.spitech.in'),
@@ -149124,10 +149141,13 @@ INSERT INTO `config` (`id`, `name`, `value`) VALUES
 -- Table structure for table `config_payment_mode`
 --
 
-CREATE TABLE `config_payment_mode` (
-  `id` int(11) NOT NULL,
-  `mode` varchar(200) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='Framework Table';
+DROP TABLE IF EXISTS `config_payment_mode`;
+CREATE TABLE IF NOT EXISTS `config_payment_mode` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `mode` varchar(200) NOT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `mode` (`mode`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='Framework Table';
 
 -- --------------------------------------------------------
 
@@ -149135,13 +149155,17 @@ CREATE TABLE `config_payment_mode` (
 -- Table structure for table `country`
 --
 
-CREATE TABLE `country` (
-  `country_id` bigint(20) UNSIGNED NOT NULL,
+DROP TABLE IF EXISTS `country`;
+CREATE TABLE IF NOT EXISTS `country` (
+  `country_id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,
   `continent_name` varchar(255) NOT NULL,
   `country_name` varchar(250) NOT NULL,
   `status` enum('1','0') NOT NULL DEFAULT '1',
-  `lad` varchar(100) NOT NULL DEFAULT ' '
-) ENGINE=MyISAM DEFAULT CHARSET=utf8 COMMENT='Framework Table';
+  `lad` varchar(100) NOT NULL DEFAULT ' ',
+  PRIMARY KEY (`country_id`),
+  KEY `continent_name` (`continent_name`(250)),
+  KEY `country_name` (`country_name`)
+) ENGINE=MyISAM AUTO_INCREMENT=241 DEFAULT CHARSET=utf8mb4 COMMENT='Framework Table';
 
 --
 -- Dumping data for table `country`
@@ -149390,30 +149414,30 @@ INSERT INTO `country` (`country_id`, `continent_name`, `country_name`, `status`,
 -- Table structure for table `enquiry`
 --
 
-CREATE TABLE `enquiry` (
-  `enquiry_id` int(11) NOT NULL,
-  `name` varchar(100) NOT NULL,
+DROP TABLE IF EXISTS `enquiry`;
+CREATE TABLE IF NOT EXISTS `enquiry` (
+  `enquiry_id` int(11) NOT NULL AUTO_INCREMENT,
+  `first_name` varchar(100) NOT NULL,
+  `last_name` varchar(100) NOT NULL DEFAULT '',
   `mobile` varchar(100) NOT NULL,
   `email` varchar(300) NOT NULL,
-  `service` varchar(200) NOT NULL,
-  `subject` varchar(200) DEFAULT NULL,
-  `message` text NOT NULL,
+  `status` enum('Open','Close') NOT NULL,
+  `message` mediumtext NOT NULL,
   `created_date` datetime DEFAULT NULL,
   `edited_date` datetime DEFAULT NULL,
-  `sequence_no` int(11) DEFAULT 1,
+  `sequence_no` int(11) DEFAULT '1',
   `created_by` int(11) NOT NULL,
   `edited_by` datetime DEFAULT NULL,
-  `service_name` text DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=latin1 COMMENT='Framework Table';
+  PRIMARY KEY (`enquiry_id`)
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COMMENT='Framework Table';
 
 --
 -- Dumping data for table `enquiry`
 --
 
-INSERT INTO `enquiry` (`enquiry_id`, `name`, `mobile`, `email`, `service`, `subject`, `message`, `created_date`, `edited_date`, `sequence_no`, `created_by`, `edited_by`, `service_name`) VALUES
-(16, 'John', '8269424219', 'john@gmail.com', 'Online Examination System', 'Testing', 'This is a testing', '2020-01-30 19:51:35', NULL, 1, 0, NULL, NULL),
-(17, 'ANAND DUBEY', '9300000616', 'adubey269@gmail.com', 'Online Examination System', 'demo', 'sdsfsf', '2020-11-01 13:38:25', NULL, 1, 0, NULL, NULL),
-(18, 'spsoni', '8888538591', 'spsoni.acc@gmail.com', 'Online Academy App', '', 'demo needed', '2020-11-08 05:33:29', NULL, 1, 0, NULL, NULL);
+INSERT INTO `enquiry` (`enquiry_id`, `first_name`, `last_name`, `mobile`, `email`, `status`, `message`, `created_date`, `edited_date`, `sequence_no`, `created_by`, `edited_by`) VALUES
+(1, 'spsoni', 'soni', '7828796979', 'demo@gmail.com', 'Open', 'deasasasa', '2021-06-20 13:16:06', NULL, 1, 0, NULL),
+(2, 'spsoni', 'soni', '7828796979', 'spsoni.acc@gmail.com', 'Open', 'demo message', '2021-06-20 13:18:46', NULL, 1, 0, NULL);
 
 -- --------------------------------------------------------
 
@@ -149421,15 +149445,18 @@ INSERT INTO `enquiry` (`enquiry_id`, `name`, `mobile`, `email`, `service`, `subj
 -- Table structure for table `label`
 --
 
-CREATE TABLE `label` (
-  `label_id` int(11) NOT NULL,
+DROP TABLE IF EXISTS `label`;
+CREATE TABLE IF NOT EXISTS `label` (
+  `label_id` int(11) NOT NULL AUTO_INCREMENT,
   `label` varchar(200) NOT NULL,
   `created_date` datetime DEFAULT NULL,
   `edited_date` datetime DEFAULT NULL,
   `created_by` int(11) NOT NULL,
   `edited_by` datetime DEFAULT NULL,
-  `sequence_no` int(11) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='Framework Table';
+  `sequence_no` int(11) NOT NULL,
+  PRIMARY KEY (`label_id`),
+  UNIQUE KEY `label` (`label`)
+) ENGINE=InnoDB AUTO_INCREMENT=158 DEFAULT CHARSET=utf8mb4 COMMENT='Framework Table';
 
 --
 -- Dumping data for table `label`
@@ -149572,12 +149599,14 @@ INSERT INTO `label` (`label_id`, `label`, `created_date`, `edited_date`, `create
 -- Table structure for table `label_value`
 --
 
-CREATE TABLE `label_value` (
-  `id` int(11) NOT NULL,
+DROP TABLE IF EXISTS `label_value`;
+CREATE TABLE IF NOT EXISTS `label_value` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
   `language_id` int(11) NOT NULL,
   `label_id` int(11) NOT NULL,
-  `value` text NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+  `value` mediumtext NOT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=272 DEFAULT CHARSET=utf8mb4;
 
 --
 -- Dumping data for table `label_value`
@@ -149846,12 +149875,15 @@ INSERT INTO `label_value` (`id`, `language_id`, `label_id`, `value`) VALUES
 -- Table structure for table `language`
 --
 
-CREATE TABLE `language` (
-  `language_id` int(11) NOT NULL,
+DROP TABLE IF EXISTS `language`;
+CREATE TABLE IF NOT EXISTS `language` (
+  `language_id` int(11) NOT NULL AUTO_INCREMENT,
   `language` varchar(100) NOT NULL,
   `status` enum('0','1') NOT NULL DEFAULT '1',
-  `is_default` enum('0','1') NOT NULL DEFAULT '0'
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='Framework Table';
+  `is_default` enum('0','1') NOT NULL DEFAULT '0',
+  PRIMARY KEY (`language_id`),
+  UNIQUE KEY `language` (`language`)
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COMMENT='Framework Table';
 
 --
 -- Dumping data for table `language`
@@ -149867,17 +149899,19 @@ INSERT INTO `language` (`language_id`, `language`, `status`, `is_default`) VALUE
 -- Table structure for table `media_image`
 --
 
-CREATE TABLE `media_image` (
-  `image_id` int(11) NOT NULL,
+DROP TABLE IF EXISTS `media_image`;
+CREATE TABLE IF NOT EXISTS `media_image` (
+  `image_id` int(11) NOT NULL AUTO_INCREMENT,
   `media_id` int(11) NOT NULL,
-  `image` text NOT NULL,
+  `image` mediumtext NOT NULL,
   `sequence_no` int(11) DEFAULT NULL,
   `created_date` date DEFAULT NULL,
   `created_by` int(11) DEFAULT NULL,
   `edited_by` datetime DEFAULT NULL,
   `edited_date` date DEFAULT NULL,
-  `title` text DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=latin1 COMMENT='Framework Table';
+  `title` mediumtext,
+  PRIMARY KEY (`image_id`)
+) ENGINE=InnoDB AUTO_INCREMENT=20 DEFAULT CHARSET=utf8mb4 COMMENT='Framework Table';
 
 --
 -- Dumping data for table `media_image`
@@ -149907,22 +149941,24 @@ INSERT INTO `media_image` (`image_id`, `media_id`, `image`, `sequence_no`, `crea
 -- Table structure for table `message_templates`
 --
 
-CREATE TABLE `message_templates` (
-  `id` int(11) NOT NULL,
+DROP TABLE IF EXISTS `message_templates`;
+CREATE TABLE IF NOT EXISTS `message_templates` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
   `template` varchar(300) NOT NULL,
-  `subject` text NOT NULL,
+  `subject` mediumtext NOT NULL,
   `from_name` varchar(300) NOT NULL,
   `from_email` varchar(100) NOT NULL,
   `bcc` varchar(100) NOT NULL,
   `cc` varchar(100) NOT NULL,
-  `message` text NOT NULL,
+  `message` mediumtext NOT NULL,
   `type` enum('sms','email') NOT NULL DEFAULT 'sms',
   `sequence_id` int(11) DEFAULT NULL,
   `created_by` int(11) DEFAULT NULL,
   `created_date` date DEFAULT NULL,
   `edited_date` datetime DEFAULT NULL,
-  `edited_by` int(11) DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=latin1 COMMENT='Framework Table';
+  `edited_by` int(11) DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=8 DEFAULT CHARSET=utf8mb4 COMMENT='Framework Table';
 
 --
 -- Dumping data for table `message_templates`
@@ -149943,10 +149979,11 @@ INSERT INTO `message_templates` (`id`, `template`, `subject`, `from_name`, `from
 -- Table structure for table `modules`
 --
 
-CREATE TABLE `modules` (
-  `module_id` int(11) NOT NULL,
+DROP TABLE IF EXISTS `modules`;
+CREATE TABLE IF NOT EXISTS `modules` (
+  `module_id` int(11) NOT NULL AUTO_INCREMENT,
   `group_id` int(11) NOT NULL,
-  `sequence_no` int(11) NOT NULL DEFAULT 0,
+  `sequence_no` int(11) NOT NULL DEFAULT '0',
   `title` varchar(200) NOT NULL,
   `url` text NOT NULL,
   `icon` varchar(200) NOT NULL,
@@ -149956,8 +149993,9 @@ CREATE TABLE `modules` (
   `created_by` int(11) DEFAULT NULL,
   `edited_by` int(11) DEFAULT NULL,
   `module_table` varchar(250) DEFAULT NULL,
-  `module_table_pk` varchar(250) DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='Framework Table';
+  `module_table_pk` varchar(250) DEFAULT NULL,
+  PRIMARY KEY (`module_id`)
+) ENGINE=InnoDB AUTO_INCREMENT=31 DEFAULT CHARSET=utf8mb4 COMMENT='Framework Table';
 
 --
 -- Dumping data for table `modules`
@@ -149975,7 +150013,7 @@ INSERT INTO `modules` (`module_id`, `group_id`, `sequence_no`, `title`, `url`, `
 (11, 8, 2, 'Testimonials', 'admin_testimonial', 'glyphicon glyphicon-th', '0', '2017-12-02', NULL, 1, 1, NULL, NULL),
 (14, 3, 1, 'Members', 'admin_customer', 'glyphicon glyphicon-th', '0', '2017-12-01', NULL, 1, NULL, NULL, NULL),
 (15, 3, 1, 'Booking', 'admin_booking', 'glyphicon glyphicon-th', '0', '2017-11-30', NULL, 1, NULL, NULL, NULL),
-(16, 5, 1, 'Room Plan', 'admin_room_plan', 'glyphicon glyphicon-th', '0', '2017-11-30', NULL, 1, NULL, NULL, NULL),
+(16, 9, 1, 'CRM', 'admin_crm', 'glyphicon glyphicon-th', '1', '2021-02-26', NULL, 1, 1, NULL, NULL),
 (17, 8, 1, 'Notice Board', 'admin_news', 'glyphicon glyphicon-th', '0', '2020-01-22', '2017-11-30', 1, 1, NULL, NULL),
 (18, 8, 1, 'Recipe', 'admin_recipe', 'glyphicon glyphicon-th', '0', '2018-04-25', NULL, 1, 1, 'recipe', 'recipe_id'),
 (19, 8, 1, 'Category', 'admin_category', 'glyphicon glyphicon-th', '0', '2018-04-25', NULL, 1, 1, 'category', 'category_id'),
@@ -149997,24 +150035,27 @@ INSERT INTO `modules` (`module_id`, `group_id`, `sequence_no`, `title`, `url`, `
 -- Table structure for table `module_group`
 --
 
-CREATE TABLE `module_group` (
-  `group_id` int(11) NOT NULL,
+DROP TABLE IF EXISTS `module_group`;
+CREATE TABLE IF NOT EXISTS `module_group` (
+  `group_id` int(11) NOT NULL AUTO_INCREMENT,
   `title` varchar(100) NOT NULL,
   `selected_id` varchar(100) NOT NULL,
   `icon` varchar(100) NOT NULL,
-  `sequence_no` int(11) NOT NULL DEFAULT 1,
+  `sequence_no` int(11) NOT NULL DEFAULT '1',
   `created_date` datetime DEFAULT NULL,
   `created_by` int(11) DEFAULT NULL,
   `edited_date` datetime DEFAULT NULL,
-  `edited_by` int(11) DEFAULT NULL
-) ENGINE=MyISAM DEFAULT CHARSET=latin1 COMMENT='Framework Table';
+  `edited_by` int(11) DEFAULT NULL,
+  PRIMARY KEY (`group_id`)
+) ENGINE=MyISAM AUTO_INCREMENT=10 DEFAULT CHARSET=utf8mb4 COMMENT='Framework Table';
 
 --
 -- Dumping data for table `module_group`
 --
 
 INSERT INTO `module_group` (`group_id`, `title`, `selected_id`, `icon`, `sequence_no`, `created_date`, `created_by`, `edited_date`, `edited_by`) VALUES
-(8, 'Website', 'modules', 'glyphicon glyphicon-dashboard', 4, NULL, NULL, NULL, NULL);
+(8, 'Website', 'modules', 'glyphicon glyphicon-dashboard', 4, NULL, NULL, NULL, NULL),
+(9, 'CRM', 'crm', 'glyphicon glyphicon-dashboard', 4, NULL, NULL, NULL, NULL);
 
 -- --------------------------------------------------------
 
@@ -150022,30 +150063,33 @@ INSERT INTO `module_group` (`group_id`, `title`, `selected_id`, `icon`, `sequenc
 -- Table structure for table `product`
 --
 
-CREATE TABLE `product` (
-  `product_id` int(11) NOT NULL,
-  `image` text DEFAULT NULL,
+DROP TABLE IF EXISTS `product`;
+CREATE TABLE IF NOT EXISTS `product` (
+  `product_id` int(11) NOT NULL AUTO_INCREMENT,
+  `image` mediumtext,
   `caption` varchar(300) DEFAULT NULL,
   `note` varchar(300) NOT NULL,
   `price` double NOT NULL,
-  `description` text DEFAULT NULL,
-  `status` int(11) NOT NULL DEFAULT 1 COMMENT '0=Inactive,1=Active',
+  `demo_url` varchar(250) NOT NULL DEFAULT '',
+  `description` mediumtext,
+  `status` int(11) NOT NULL DEFAULT '1' COMMENT '0=Inactive,1=Active',
   `edited_date` datetime NOT NULL,
   `created_date` datetime NOT NULL,
-  `sequence_no` int(11) NOT NULL DEFAULT 1,
+  `sequence_no` int(11) NOT NULL DEFAULT '1',
   `created_by` int(11) DEFAULT NULL,
-  `edited_by` datetime DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='Framework Table';
+  `edited_by` datetime DEFAULT NULL,
+  PRIMARY KEY (`product_id`)
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COMMENT='Framework Table';
 
 --
 -- Dumping data for table `product`
 --
 
-INSERT INTO `product` (`product_id`, `image`, `caption`, `note`, `price`, `description`, `status`, `edited_date`, `created_date`, `sequence_no`, `created_by`, `edited_by`) VALUES
-(1, 'IMG-20200811-WA0002.jpg', 'Online Academy App', 'Online Education App', 10000, '<p>Single app for all : Teachers, Students & Parents</p>\r\n\r\n<p>Complete Solution for the School, Parents & Students. Keep your class & school activities at your finger tips.</p>\r\n\r\n<p>Teachers can upload study materials, students can view study materials, parents can view student progress report, admins can send messages & announcements etc. using the First Education&#39;s app.</p>', 1, '2020-11-02 07:02:19', '2020-01-30 12:30:41', 1, 1, '0000-00-00 00:00:00'),
-(2, 'spitech-real-estate.jpg', 'Real Estate Management Software (REMS)', '', 25000, '<p><strong>Real Estate software</strong>, known as <strong>Real Estate Management Software</strong> (RMS). This <strong>software for Real Estate</strong> is an integration of Property Management features with CRM, which helps real estate agent or property builder like you to capture genuine leads and convert them into successful business deals.</p>\r\n\r\n<p><strong>Property Management</strong></p>\r\n\r\n<p>This part of our <strong>Real Estate software solution</strong> defines entire property lifecycle from its listing to sale. The Property Management part of RMS helps you efficiently manage property or real estate project through following features:</p>\r\n\r\n<ul>\r\n <li><strong>Property Posting</strong> - You can create, describe and post various properties to sell or put them on rent </li>\r\n <li><strong>Project Management</strong> - Post real estate properties under one project  and track  its entire lifecycle</li>\r\n <li><strong>Document Management</strong> - This feature of our  <strong>Real Estate software</strong>  allows you to link up legal documents, receipts, property pictures and description with respective properties and projects</li>\r\n <li><strong>Data Security and Authorisation Control</strong> - Our <strong>software for Real Estate</strong> allows sharing of property information in controlled manner.</li>\r\n <li><strong>Special Features</strong> - The properties can be tagged as “Hot” through tagging facility. You  benefit from other features like Google maps integration and property listings</li>\r\n</ul>\r\n<strong>Customer Relationship Management (CRM)</strong>\r\n\r\n<p>The CRM part of RMS works as your e-marketing manager and takes care of all the sales activities, right from lead generation to deal closure, though following modules and sub-modules:</p>\r\n\r\n<ul>\r\n <li><strong>Lead Management</strong> - Tracks, captures and stores incoming leads for later follow up</li>\r\n <li><strong>Enquiry Management</strong> - This sub-module captures and matches all your clients enquiries with  respective property listings as an initial part of sales cycle </li>\r\n <li><strong>Opportunity Management</strong> - This feature helps you pursue captured leads by following  standard sales channel practice</li>\r\n <li><strong>Campaign Management</strong> - Manages your broader customer segment through mass email and  SMS  campaigns, with client- response tracking  or feedback mechanism</li>\r\n <li><strong>Contact Management</strong> - This module captures and stores names, addresses, email Ids, telephone numbers and other contact information accumulated from leads and enquirers for later follow-up</li>\r\n <li><strong>Account Management</strong> - Manages accounts of your different clients</li>\r\n <li><strong>Deal Management</strong> - Captures finalised deals against property enquiry. Manages deal cycle enquiries , negotiations, payments/transactions, document management  and closure</li>\r\n <li><strong>Activity Management</strong> - This sub-module keeps track of all the activities, like customer enquiries, property listings accessed, leads development, staff monitoring, to and fro flow of information in form or email, alerts, reminders, enquiries, etc.</li>\r\n <li><strong>MIS Reports</strong> - Provides comprehensive reporting solutions to your staff, which includes summary to detailed reports on your employees’ performance, marketing campaigns and customer deals.</li>\r\n</ul>', 1, '2020-11-01 10:37:48', '2020-01-30 15:56:44', 2, 1, '0000-00-00 00:00:00'),
-(3, 'erp.jpg', 'Dall Mill Processing System', '', 22000, 'Highlights of Dataman ERP Solution Application. Dataman ERP brings all functional departments of your business on one platform. It works on hierarchy bases, it provided notifications, reminders, system generated emails and sms facility. It brings ease in communication and helps managing your business by effecting reporting system.<br>\r\n<br>\r\n<strong>Some out of the world features:</strong><br>\r\n• State of the art sales & purchase modules.<br>\r\n• User friendly production module<br>\r\n• Export module loaded with cutting edge technology.<br>\r\n• Super accurate accounting and finance Module. <br>\r\n• Analytical centric reporting system.<br>\r\n• Fully updated taxation module.<br>\r\n• Multiple site handling capability from one location<br>\r\n• No complication pay roll module.', 1, '0000-00-00 00:00:00', '2020-11-01 11:21:12', 3, 1, NULL),
-(4, 'opd.jpg', 'Online Hospital OPD Management Software', '', 11000, '<b>Patient Management Software</b>\r\n<ul contenteditable=\"false\" data-bold=\"inherit\" data-gramm=\"false\">\r\n <li><b>Manage your Appointments</b></li>\r\n <li><b>Manage your Billing & Payments</b></li>\r\n <li><b>Manage your Patients Records</b></li>\r\n</ul>\r\n<br>\r\n<b>Appointments</b><br>\r\nSetup your timings, and make patients book appointments by IVR, App or Online. Manage waiting room and queues!<br>\r\n<br>\r\n<b>Billing</b><br>\r\nCreate bills and recording payments and ensure you get what you deserve!Look good, by providing printed receipts with your clinic branding!<br>\r\n<br>\r\n<b>Patient Records</b><br>\r\nBuild your practice, Create a digital trail of all patient visits, their histories, and diagnosis, improve care, provide printed prescriptions on your letterhead!', 1, '2020-11-02 07:20:38', '2020-11-02 07:19:50', 4, 1, '0000-00-00 00:00:00');
+INSERT INTO `product` (`product_id`, `image`, `caption`, `note`, `price`, `demo_url`, `description`, `status`, `edited_date`, `created_date`, `sequence_no`, `created_by`, `edited_by`) VALUES
+(1, 'IMG-20200811-WA0002.jpg', 'Online Academy App', 'Online Education App', 10000, '', '<p>Single app for all : Teachers, Students & Parents</p>\r\n\r\n<p>Complete Solution for the School, Parents & Students. Keep your class & school activities at your finger tips.</p>\r\n\r\n<p>Teachers can upload study materials, students can view study materials, parents can view student progress report, admins can send messages & announcements etc. using the First Education&#39;s app.</p>', 1, '2020-11-02 07:02:19', '2020-01-30 12:30:41', 1, 1, '0000-00-00 00:00:00'),
+(2, 'spitech-real-estate.jpg', 'Real Estate Management Software (REMS)', '', 25000, '', '<p><strong>Real Estate software</strong>, known as <strong>Real Estate Management Software</strong> (RMS). This <strong>software for Real Estate</strong> is an integration of Property Management features with CRM, which helps real estate agent or property builder like you to capture genuine leads and convert them into successful business deals.</p>\r\n\r\n<p><strong>Property Management</strong></p>\r\n\r\n<p>This part of our <strong>Real Estate software solution</strong> defines entire property lifecycle from its listing to sale. The Property Management part of RMS helps you efficiently manage property or real estate project through following features:</p>\r\n\r\n<ul>\r\n <li><strong>Property Posting</strong> - You can create, describe and post various properties to sell or put them on rent </li>\r\n <li><strong>Project Management</strong> - Post real estate properties under one project  and track  its entire lifecycle</li>\r\n <li><strong>Document Management</strong> - This feature of our  <strong>Real Estate software</strong>  allows you to link up legal documents, receipts, property pictures and description with respective properties and projects</li>\r\n <li><strong>Data Security and Authorisation Control</strong> - Our <strong>software for Real Estate</strong> allows sharing of property information in controlled manner.</li>\r\n <li><strong>Special Features</strong> - The properties can be tagged as “Hot” through tagging facility. You  benefit from other features like Google maps integration and property listings</li>\r\n</ul>\r\n<strong>Customer Relationship Management (CRM)</strong>\r\n\r\n<p>The CRM part of RMS works as your e-marketing manager and takes care of all the sales activities, right from lead generation to deal closure, though following modules and sub-modules:</p>\r\n\r\n<ul>\r\n <li><strong>Lead Management</strong> - Tracks, captures and stores incoming leads for later follow up</li>\r\n <li><strong>Enquiry Management</strong> - This sub-module captures and matches all your clients enquiries with  respective property listings as an initial part of sales cycle </li>\r\n <li><strong>Opportunity Management</strong> - This feature helps you pursue captured leads by following  standard sales channel practice</li>\r\n <li><strong>Campaign Management</strong> - Manages your broader customer segment through mass email and  SMS  campaigns, with client- response tracking  or feedback mechanism</li>\r\n <li><strong>Contact Management</strong> - This module captures and stores names, addresses, email Ids, telephone numbers and other contact information accumulated from leads and enquirers for later follow-up</li>\r\n <li><strong>Account Management</strong> - Manages accounts of your different clients</li>\r\n <li><strong>Deal Management</strong> - Captures finalised deals against property enquiry. Manages deal cycle enquiries , negotiations, payments/transactions, document management  and closure</li>\r\n <li><strong>Activity Management</strong> - This sub-module keeps track of all the activities, like customer enquiries, property listings accessed, leads development, staff monitoring, to and fro flow of information in form or email, alerts, reminders, enquiries, etc.</li>\r\n <li><strong>MIS Reports</strong> - Provides comprehensive reporting solutions to your staff, which includes summary to detailed reports on your employees’ performance, marketing campaigns and customer deals.</li>\r\n</ul>', 1, '2020-11-01 10:37:48', '2020-01-30 15:56:44', 2, 1, '0000-00-00 00:00:00'),
+(3, 'erp.jpg', 'Dall Mill Processing System', '', 22000, '', 'Highlights of Dataman ERP Solution Application. Dataman ERP brings all functional departments of your business on one platform. It works on hierarchy bases, it provided notifications, reminders, system generated emails and sms facility. It brings ease in communication and helps managing your business by effecting reporting system.<br>\r\n<br>\r\n<strong>Some out of the world features:</strong><br>\r\n• State of the art sales & purchase modules.<br>\r\n• User friendly production module<br>\r\n• Export module loaded with cutting edge technology.<br>\r\n• Super accurate accounting and finance Module. <br>\r\n• Analytical centric reporting system.<br>\r\n• Fully updated taxation module.<br>\r\n• Multiple site handling capability from one location<br>\r\n• No complication pay roll module.', 1, '0000-00-00 00:00:00', '2020-11-01 11:21:12', 3, 1, NULL),
+(4, 'opd.jpg', 'Online Hospital OPD Management Software', '', 11000, '', '<b>Patient Management Software</b>\r\n<ul contenteditable=\"false\" data-bold=\"inherit\" data-gramm=\"false\">\r\n <li><b>Manage your Appointments</b></li>\r\n <li><b>Manage your Billing & Payments</b></li>\r\n <li><b>Manage your Patients Records</b></li>\r\n</ul>\r\n<br>\r\n<b>Appointments</b><br>\r\nSetup your timings, and make patients book appointments by IVR, App or Online. Manage waiting room and queues!<br>\r\n<br>\r\n<b>Billing</b><br>\r\nCreate bills and recording payments and ensure you get what you deserve!Look good, by providing printed receipts with your clinic branding!<br>\r\n<br>\r\n<b>Patient Records</b><br>\r\nBuild your practice, Create a digital trail of all patient visits, their histories, and diagnosis, improve care, provide printed prescriptions on your letterhead!', 1, '2020-11-02 07:20:38', '2020-11-02 07:19:50', 4, 1, '0000-00-00 00:00:00');
 
 -- --------------------------------------------------------
 
@@ -150053,57 +150097,45 @@ INSERT INTO `product` (`product_id`, `image`, `caption`, `note`, `price`, `descr
 -- Table structure for table `quote`
 --
 
-CREATE TABLE `quote` (
-  `quote_id` int(11) NOT NULL,
+DROP TABLE IF EXISTS `quote`;
+CREATE TABLE IF NOT EXISTS `quote` (
+  `quote_id` int(11) NOT NULL AUTO_INCREMENT,
   `name` varchar(100) NOT NULL,
   `mobile` varchar(100) NOT NULL,
   `email` varchar(300) NOT NULL,
   `service` varchar(200) NOT NULL,
   `subject` varchar(200) DEFAULT NULL,
-  `message` text NOT NULL,
+  `message` mediumtext NOT NULL,
   `created_date` datetime DEFAULT NULL,
   `edited_date` datetime DEFAULT NULL,
-  `sequence_no` int(11) DEFAULT 1,
+  `sequence_no` int(11) DEFAULT '1',
   `created_by` int(11) NOT NULL,
   `edited_by` datetime DEFAULT NULL,
-  `service_name` text DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=latin1 COMMENT='Framework Table';
+  `service_name` mediumtext,
+  PRIMARY KEY (`quote_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='Framework Table';
 
 -- --------------------------------------------------------
 
 --
--- Table structure for table `service`
+-- Table structure for table `services`
 --
 
-CREATE TABLE `service` (
-  `service_id` int(11) NOT NULL,
-  `image` text DEFAULT NULL,
-  `caption` varchar(300) DEFAULT NULL,
-  `short_description` text DEFAULT NULL,
-  `status` int(11) NOT NULL DEFAULT 1 COMMENT '0=Inactive,1=Active',
-  `edited_date` datetime NOT NULL,
-  `created_date` datetime NOT NULL,
-  `sequence_no` int(11) NOT NULL DEFAULT 1,
-  `created_by` int(11) DEFAULT NULL,
-  `edited_by` datetime DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='Framework Table';
+DROP TABLE IF EXISTS `services`;
+CREATE TABLE IF NOT EXISTS `services` (
+  `service_id` int(11) NOT NULL AUTO_INCREMENT,
+  `name` varchar(100) NOT NULL,
+  `amount` varchar(20) NOT NULL,
+  PRIMARY KEY (`service_id`)
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4;
 
 --
--- Dumping data for table `service`
+-- Dumping data for table `services`
 --
 
-INSERT INTO `service` (`service_id`, `image`, `caption`, `short_description`, `status`, `edited_date`, `created_date`, `sequence_no`, `created_by`, `edited_by`) VALUES
-(1, 'amc.jpg', 'AMC (Annual Maintenance Contract)', '<p>We are the leading organization in the industry to provide our clients the best quality Annual Maintenance Contract. This service is widely appreciated by our valuable clients owing to its perfect execution and cost-effectiveness features. The offered service is performed by our highly experienced professionals using the best grade tools and advanced technology. Provided service is carried out in an excellent manner. Moreover, this service can be availed by our clients at most reasonable price.</p>\r\n<p>Keeping in mind the ever-evolving requirements of our precious clients, we are offering an exclusive AMC Service. Under this service our professionals provide maintenance of various devices as per the needs of our clients. The offered service is performed by our experienced professionals using the qualitative tools and advanced techniques. The provided service is executed in the best possible manner within the stipulated time-frame. This service is highly demanded by our valuable clients owing to its cost-effectiveness and promptness features.</p>', 1, '0000-00-00 00:00:00', '2020-01-20 12:10:56', 2, 1, NULL),
-(2, 'network-solutions.jpg', 'Networking Solutions', '<p>We are offering Networking Solutions Service to our clients in maximizing the value of current network infrastructure by identifying risks and opportunities, analyzing network approaches and recommending network services to optimize their network. Further, our proactive monitoring and capacity planning methodologies help our clients further decrease the operational costs while increasing the productivity.</p>\r\n<p>Our rich industrial experience supports us in offering a wide assortment of Wired Networking Services. Our networking services are executed by our professionals & capable workers by making use of advanced techniques accordingly with the customer’s requirements. These services are highly reliable & consistent that makes them more demanding.</p>', 1, '0000-00-00 00:00:00', '2020-01-20 12:12:21', 3, 1, NULL),
-(3, 'nap.jpg', 'Network Architecture Planning', '<p>Network Architecture Planning is an iterative process, encompassing topological design, network-synthesis, and network-realization, and is aimed at ensuring that a new network or service meets the needs of the subscriber and operator. The process can be tailored according to each new network or service. Backed by a team of highly skilled and experienced designers, we are engaged in rendering Network Planning Service. In this service, professionals make accurate models for the network infrastructure. Our network planning effectively meets the goals of our patrons in an efficient manner. For the purpose of executing this service within the promised time frame, our experts use the latest technology. Owing to its timely execution and promptness, this service is widely admired among the clients.</p>\r\n<p>Network Architecture Planning services deliver value by designing the most economical network with high quality of service to support the current and future technology and capacity requirements of the operators.</p>', 1, '0000-00-00 00:00:00', '2020-01-20 12:13:26', 4, 1, NULL),
-(4, 'remote-networking-services.jpg', 'Remote Networking', '<p>Remote Networking capabilities are especially helpful for companies who have a small team stationed in one spot but are responsible for managing the entire network. With remote network access, if a device goes down, you don’t have to travel to that location to troubleshoot. This saves Information Technology administrators time, increases your productivity, and enables you to rest easy knowing the whole network is under your surveillance. </p>\r\n<p>We have the experience and exposer to design, implement, and maintain your Information Technology Infrastructure which will meet your business needs. Whether you are implementing or upgrading your existing infrastructure or migrating from legacy system to a more efficient technology and architecture, we can provide a complete solution and services to achieve optimized infrastructure which will help in your growth.</p>', 1, '0000-00-00 00:00:00', '2020-01-20 12:14:35', 5, 1, NULL),
-(5, 'network-analysis.jpg', 'Enterprise Network Analysis', '<p>Our organization is top rated in offering Network Analysis, Planning and Implementation to our clients. The experts are well versed in the planning process and because of their knowledge and expertise; networks and devices can work in a proper manner. The experts are driven by client satisfaction goal. They listen to experts from time to time and improve these services. These Network Planning Services are offered at a competitive price.</p>\r\n<p>Our team focuses on providing streamline production process and timely delivery schedules. They are well aware of the prevailing external competition and deploy diversified work among themselves in a well-coordinated manner. Working of the team is inspected on regular basis to remove any miscommunication. To increase the productivity and profitability of the firm, our team makes the best use of the available resources and ensures no wastage is done. We also provide technical support by leveraging a seamless combination of rich project experience and mature industry solutions. Adhering to the philosophy of customer focus and excellence by innovation.</p>', 1, '0000-00-00 00:00:00', '2020-01-20 12:16:07', 6, 1, NULL),
-(6, 'internet.jpg', 'Internet & Intranet Services', '<p>We are ranked amongst the renowned organizations, engaged in providing the best quality Internet and Intranet Services. The offered service is rendered by us to commercial and domestic places as needed by the clients. Our personnel install complete system using optimum quality routers and other related devices to offer this service. This service is highly applauded by our clients owing to its high browsing and downloading speed. Customers can avail this service from us at the nominal prices. </p>\r\n<p>With the help of our knowledgeable professionals, we are indulged in executing optimum quality array of Internet Access Service. Our dedicated professionals render these services after understanding the precise requirements of our honored customers by employing upgraded techniques and modish equipments. Our values clients can obtain the offered services from us at pocket friendly prices.</p>', 1, '0000-00-00 00:00:00', '2020-01-20 12:17:03', 7, 1, NULL),
-(7, 'bipmetric-1.jpg', 'Biometrics & CCTV Services', '<p>With the continuous support of our team of professionals, we are meeting the diverse requirements of clients by offering Biometrics & CCTV services. These services involve high-performance Biometric Identification Device and a software application to understand the results of the Biometric device. Our software is designed to facilitate several kinds of calculated reporting. We offer these services in tune with the global set standards. Reliability, client-centric approach, reasonable rates and timeliness are some of the well-known features of our provided services. The biometric device is a security identification and authentication device. Such devices use automated methods of verifying or recognising the identity of a living person based on a physiological or behavioural characteristic. These characteristics include fingerprints, facial images, Iris prints and voice recognition.</p>\r\n<p>We are also engaged in offering a wide range of CCTV & IP Camera. High quality, durability and flawless finishing make our products highly popular and demanded in the market. This CCTV is developed under the strict supervision of experience team-members at the well-equipped processing unit. Our offered range of products excellently finished during the whole processing. This product provides optimum performance to the user without creating any trouble.</p>\r\n<p>Our products are high in demand due to their premium quality, seamless finish, different patterns and affordable prices. Furthermore, We ensure to timely deliver these products to our clients, through this We have gained a huge clients base in the market</p>', 1, '0000-00-00 00:00:00', '2020-01-20 12:17:53', 8, 1, NULL),
-(8, 'reparing-services.jpg', 'On Site Repairing Services', '<p>Our on-site repairing service makes getting your computer fixed easy! No need to disconnect all those computer cables, load it into the car, and drop it off at a repair shop. One of our friendly technicians will come right to your home or business and repair your computer on the spot. We provide Onsite Services in all over Bilaspur Chhattisgarh.</p>\r\n<p>Our skilled team of professionals are present to provide you with round the clock technical support whenever required.<br>\r\n    We are just a phone call away, moreover, we believe in speedy delivery of our services. With the least turnaround time, we will be present to serve you. If the technical support team is not able to troubleshoot the issue, our technicians will reach the site promptly to provide repair if necessary replace the spare parts without any fuss whatsoever. We offer frequent virus and spyware removal services to keep your computer squeaky clean. We strive to keep your computer up-to-date with timely hardware and software installations. Prevention is always better than cure, we take all the preventive measures to have 100', 1, '0000-00-00 00:00:00', '2020-01-20 12:18:53', 9, 1, NULL),
-(9, 'hardware-software.png', 'Hardware & Software Selection', '<p>Selecting hardware and software for implementing information system in an organization is a serious and time-consuming process that passes through several phases. </p>\r\n<p>The decision to acquire the computer hardware or software must be handled in the same way as any other business decision. The variety of sized & types of computing resources available puts a burden on the analyst who must select suitable hardware, software services & advice to top management accordingly.</p>\r\n<p>The Information Technology market is packed with a massive array of software, hardware and services that are accessible to most businesses today. However, most business managers do not have the expertise, knowledge, experience and time in analyzing systems features, pros and cons, alternative tools and cost effective solution for Information Technology and business technology advancement.  In fact, most of the time, new technology is adopted into an organization using indirect and non qualifying means. For example, someone goes to a trade show, a vendor persuades the client about their services or the business has global or industry appeal. The purchases they make are never evaluated using essential benchmarks and at the end of the day, it does not really address the question if the product or solution is actually the best option for the company’s budget and overall success.</p>\r\n<p>It does not have to end up with more costs and disillusionment. Hardware should be reliable and capable of supporting existing software and adapt to the business requirements for light to heavy usage. It should also last more than the next planning interval, often lasting up to 3 years. The hardware should also be compatible to planned and existing networks. The term hardware covers a large number of different devices and components, such as a computer, monitor, printer, presentation and other equipment.</p>\r\n<p>Through our hardware and software selection service, we are sure that your business will save money and become more productive.</p>', 1, '0000-00-00 00:00:00', '2020-01-20 12:19:49', 10, 1, NULL),
-(10, 'data-recovery-1.jpg', 'Data Recovery', '<p>We specialize in data recovery from all kinds of internal and external hard disk. We have recovered up to 100% lost data from electromechanical disks and SSD.</p>\r\n<p>We provide patrons with the premium quality of Data Recovery Service. For the purpose of effective recovery of important files and folders from the hard disk, the services of data recovery can be availed from us. Our value-based customer service, prompt response and effective management enable us to focus on each client’s demand and fulfil it in the most effective and cost-efficient manner.</p>', 1, '0000-00-00 00:00:00', '2020-01-20 15:59:28', 11, 1, NULL),
-(11, 'services-1.png', 'Website Designing & Development', '<p>Global India Infotech offers world-class interactive website design services to give your business a significant boost and help you forge ahead in a highly competitive world. Our expert programmers use diverse open source as well as closed source technologies to create agile, responsive, feature-rich, interactive websites that become a platform for interaction with customers, buyers and between staff, helping you boost efficiencies and increase productivity as well as enhance your image.</p>\r\n<p>We own a dedicated and proficient team of designers and developers who are experienced enough in creating and developing top quality SEO based websites and that too at much affordable cost. We are the leading affordable website design agency that adheres to deliver top-notch solutions pertaining to website designing, development and complete online marketing solutions. Our attractive web design solutions always lead to give your online venture a successful web presence thereby imparting a decent value to the brand name that built-in trusts and confidence among the customers in terms of genuine products and services.</p>', 1, '0000-00-00 00:00:00', '2020-01-20 16:26:03', 12, 1, NULL);
+INSERT INTO `services` (`service_id`, `name`, `amount`) VALUES
+(1, 'Static Website Development', '10000'),
+(2, 'Dynamic Website Development', '15000');
 
 -- --------------------------------------------------------
 
@@ -150111,12 +150143,14 @@ INSERT INTO `service` (`service_id`, `image`, `caption`, `short_description`, `s
 -- Table structure for table `staff`
 --
 
-CREATE TABLE `staff` (
-  `staff_id` int(11) NOT NULL,
+DROP TABLE IF EXISTS `staff`;
+CREATE TABLE IF NOT EXISTS `staff` (
+  `staff_id` int(11) NOT NULL AUTO_INCREMENT,
   `master_staff_id` int(11) NOT NULL,
   `device_imei` varchar(100) NOT NULL,
-  `staff_name` varchar(100) NOT NULL
-) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4;
+  `staff_name` varchar(100) NOT NULL,
+  PRIMARY KEY (`staff_id`)
+) ENGINE=MyISAM AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4;
 
 --
 -- Dumping data for table `staff`
@@ -150125,8 +150159,9 @@ CREATE TABLE `staff` (
 INSERT INTO `staff` (`staff_id`, `master_staff_id`, `device_imei`, `staff_name`) VALUES
 (1, 1, '61279089e1b30a38', 'Manish Anandani'),
 (2, 2, '1b55a42b1db2e20d', 'Anand Dubey'),
-(3, 3, '351678092068095', 'SPSONI'),
-(4, 4, '4fa8d56685984f71', 'TARUN');
+(3, 3, '868018049141636', 'SPSONI'),
+(4, 4, '4fa8d56685984f71', 'TARUN'),
+(5, 5, '866c83d9b5679d97', 'Aanand Dubey');
 
 -- --------------------------------------------------------
 
@@ -150134,13 +150169,17 @@ INSERT INTO `staff` (`staff_id`, `master_staff_id`, `device_imei`, `staff_name`)
 -- Table structure for table `state`
 --
 
-CREATE TABLE `state` (
-  `state_id` int(11) NOT NULL,
+DROP TABLE IF EXISTS `state`;
+CREATE TABLE IF NOT EXISTS `state` (
+  `state_id` int(11) NOT NULL AUTO_INCREMENT,
   `country_id` int(11) NOT NULL,
-  `state_name` varchar(255) CHARACTER SET utf8 NOT NULL,
-  `status` int(11) NOT NULL DEFAULT 1,
-  `lad` varchar(100) NOT NULL DEFAULT ' '
-) ENGINE=InnoDB DEFAULT CHARSET=latin1 COMMENT='Framework Table';
+  `state_name` varchar(255) NOT NULL,
+  `status` int(11) NOT NULL DEFAULT '1',
+  `lad` varchar(100) NOT NULL DEFAULT ' ',
+  PRIMARY KEY (`state_id`),
+  KEY `state_name` (`state_name`),
+  KEY `country_id` (`country_id`)
+) ENGINE=InnoDB AUTO_INCREMENT=3586 DEFAULT CHARSET=utf8mb4 COMMENT='Framework Table';
 
 --
 -- Dumping data for table `state`
@@ -153739,19 +153778,21 @@ INSERT INTO `state` (`state_id`, `country_id`, `state_name`, `status`, `lad`) VA
 -- Table structure for table `support`
 --
 
-CREATE TABLE `support` (
-  `support_id` int(11) NOT NULL,
-  `image` text DEFAULT NULL,
-  `thumbnail` text DEFAULT NULL,
+DROP TABLE IF EXISTS `support`;
+CREATE TABLE IF NOT EXISTS `support` (
+  `support_id` int(11) NOT NULL AUTO_INCREMENT,
+  `image` mediumtext,
+  `thumbnail` mediumtext,
   `caption` varchar(300) DEFAULT NULL,
-  `short_description` text DEFAULT NULL,
-  `status` int(11) NOT NULL DEFAULT 1 COMMENT '0=Inactive,1=Active',
+  `short_description` mediumtext,
+  `status` int(11) NOT NULL DEFAULT '1' COMMENT '0=Inactive,1=Active',
   `edited_date` datetime NOT NULL,
   `created_date` datetime NOT NULL,
-  `sequence_no` int(11) NOT NULL DEFAULT 1,
+  `sequence_no` int(11) NOT NULL DEFAULT '1',
   `created_by` int(11) DEFAULT NULL,
-  `edited_by` datetime DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='Framework Table';
+  `edited_by` datetime DEFAULT NULL,
+  PRIMARY KEY (`support_id`)
+) ENGINE=InnoDB AUTO_INCREMENT=9 DEFAULT CHARSET=utf8mb4 COMMENT='Framework Table';
 
 --
 -- Dumping data for table `support`
@@ -153773,27 +153814,29 @@ INSERT INTO `support` (`support_id`, `image`, `thumbnail`, `caption`, `short_des
 -- Table structure for table `user`
 --
 
-CREATE TABLE `user` (
-  `user_id` int(11) NOT NULL,
+DROP TABLE IF EXISTS `user`;
+CREATE TABLE IF NOT EXISTS `user` (
+  `user_id` int(11) NOT NULL AUTO_INCREMENT,
   `role_id` int(11) NOT NULL COMMENT 'User role id',
   `name` varchar(300) NOT NULL,
   `mobile` varchar(20) NOT NULL,
   `email` varchar(300) NOT NULL,
   `password` varchar(100) NOT NULL,
-  `status` int(11) NOT NULL DEFAULT 1,
+  `status` int(11) NOT NULL DEFAULT '1',
   `created_date` date DEFAULT NULL,
   `edited_date` date DEFAULT NULL,
   `created_by` int(11) NOT NULL,
   `edited_by` datetime DEFAULT NULL,
-  `sequence_no` int(11) NOT NULL DEFAULT 1
-) ENGINE=InnoDB DEFAULT CHARSET=latin1 COMMENT='Framework Table';
+  `sequence_no` int(11) NOT NULL DEFAULT '1',
+  PRIMARY KEY (`user_id`)
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COMMENT='Framework Table';
 
 --
 -- Dumping data for table `user`
 --
 
 INSERT INTO `user` (`user_id`, `role_id`, `name`, `mobile`, `email`, `password`, `status`, `created_date`, `edited_date`, `created_by`, `edited_by`, `sequence_no`) VALUES
-(1, 1, 'SuperAdmin', '7828796979', 'spitechsoft@gmail.com', '1ab7bc8a726cd0f7137d190e474cdde7', 1, '0000-00-00', '2020-01-20', 1, '0000-00-00 00:00:00', 1);
+(1, 1, 'SuperAdmin', '7828796979', 'contact@spitech.in', '1ab7bc8a726cd0f7137d190e474cdde7', 1, '0000-00-00', '2020-01-20', 1, '0000-00-00 00:00:00', 1);
 
 -- --------------------------------------------------------
 
@@ -153801,17 +153844,19 @@ INSERT INTO `user` (`user_id`, `role_id`, `name`, `mobile`, `email`, `password`,
 -- Table structure for table `user_permission`
 --
 
-CREATE TABLE `user_permission` (
-  `id` int(11) NOT NULL,
+DROP TABLE IF EXISTS `user_permission`;
+CREATE TABLE IF NOT EXISTS `user_permission` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
   `user_id` int(11) NOT NULL,
   `module_id` int(11) NOT NULL,
-  `add_permission` int(11) NOT NULL DEFAULT 0,
-  `edit_permission` int(11) NOT NULL DEFAULT 0,
-  `delete_permission` int(11) NOT NULL DEFAULT 0,
-  `company_id` int(11) NOT NULL DEFAULT 1,
-  `view_permission` int(11) NOT NULL DEFAULT 0,
-  `export_permission` int(11) NOT NULL DEFAULT 0
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='Framework Table';
+  `add_permission` int(11) NOT NULL DEFAULT '0',
+  `edit_permission` int(11) NOT NULL DEFAULT '0',
+  `delete_permission` int(11) NOT NULL DEFAULT '0',
+  `company_id` int(11) NOT NULL DEFAULT '1',
+  `view_permission` int(11) NOT NULL DEFAULT '0',
+  `export_permission` int(11) NOT NULL DEFAULT '0',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=65 DEFAULT CHARSET=utf8mb4 COMMENT='Framework Table';
 
 --
 -- Dumping data for table `user_permission`
@@ -153869,14 +153914,16 @@ INSERT INTO `user_permission` (`id`, `user_id`, `module_id`, `add_permission`, `
 -- Table structure for table `user_role`
 --
 
-CREATE TABLE `user_role` (
-  `role_id` int(11) NOT NULL,
+DROP TABLE IF EXISTS `user_role`;
+CREATE TABLE IF NOT EXISTS `user_role` (
+  `role_id` int(11) NOT NULL AUTO_INCREMENT,
   `role` varchar(100) NOT NULL,
   `created_date` datetime DEFAULT NULL,
   `edited_date` datetime DEFAULT NULL,
-  `created_by` int(11) NOT NULL DEFAULT 0,
-  `edited_by` datetime DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='Framework Table';
+  `created_by` int(11) NOT NULL DEFAULT '0',
+  `edited_by` datetime DEFAULT NULL,
+  PRIMARY KEY (`role_id`)
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COMMENT='Framework Table';
 
 --
 -- Dumping data for table `user_role`
@@ -153890,11 +153937,12 @@ INSERT INTO `user_role` (`role_id`, `role`, `created_date`, `edited_date`, `crea
 -- --------------------------------------------------------
 
 --
--- Table structure for table `visit`
+-- Table structure for table `visit_company`
 --
 
-CREATE TABLE `visit` (
-  `company_id` int(11) NOT NULL,
+DROP TABLE IF EXISTS `visit_company`;
+CREATE TABLE IF NOT EXISTS `visit_company` (
+  `company_id` int(11) NOT NULL AUTO_INCREMENT,
   `company_name` varchar(150) NOT NULL,
   `contact_person` varchar(50) NOT NULL,
   `contact_no` varchar(50) NOT NULL,
@@ -153902,389 +153950,56 @@ CREATE TABLE `visit` (
   `address` text NOT NULL,
   `staff_id` int(11) NOT NULL,
   `date` date NOT NULL,
-  `whatsapp` varchar(50) NOT NULL
-) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4;
+  `whatsapp` varchar(50) NOT NULL,
+  PRIMARY KEY (`company_id`)
+) ENGINE=MyISAM AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4;
 
 --
--- Dumping data for table `visit`
+-- Dumping data for table `visit_company`
 --
 
-INSERT INTO `visit` (`company_id`, `company_name`, `contact_person`, `contact_no`, `email`, `address`, `staff_id`, `date`, `whatsapp`) VALUES
-(6, 'Spitech Demo', 'asasa', '1234567890', 'spsoni.acc@gmail.com', 'bsp', 1, '2021-01-29', ''),
-(7, 'aassdc', 'bvbbb', '9669666699', 'as@gmaiL.com', ' 20gggbh', 2, '2020-11-21', ''),
-(8, 'Salah Services', 'M. Shiva', '8646958569', 'salah@gmail.com', 'kashi chamber ,bilaspur', 2, '2020-11-21', ''),
-(9, 'Manu Electrical', 'Manu ', '8963214569', 'manuele@gmail.com', 'jsjjs', 2, '2020-11-21', ''),
-(10, 'ANAND COMPANY', 'anand dubey', '9300000616', 'adubey269@gmail.com', 'bilaspur', 0, '2020-11-22', '9300000616'),
-(11, 'hi', 'dff', '1234567821', 'sdd@sss.com', 'eeed', 3, '2020-11-22', '1234567890'),
-(12, 'gvff', 'rfggg', '2555555585', 'xdd@gmail.com', 'fgvgv', 2, '2020-11-22', '8889658888'),
-(13, '4tyu', 'tyy', '5666655568', 'spitechsoft@gmail.com', 'gbgf', 3, '2020-12-02', '1234567890'),
-(14, 'SpiTech', 'Dubey sir', '7000501752', 'arunsmart56@gmail.com', 'bilaspur', 0, '2021-01-29', '9907790415');
+INSERT INTO `visit_company` (`company_id`, `company_name`, `contact_person`, `contact_no`, `email`, `address`, `staff_id`, `date`, `whatsapp`) VALUES
+(1, 'Spitech Demo ', 'asasa', '1234567890', 'spsoni.ac@gmail.com', 'bsp', 1, '2021-03-26', ''),
+(2, 'Demo1', 'abcd', '5464343464', 'tarun.sahu@spitech.in', 'Bilaspur', 4, '2021-03-26', '0987654321'),
+(3, 'Company 1', 'Person1', '9907790415', 'tarun.sahu@spitech.in', 'Bilaspur', 4, '2021-03-26', '9907790415'),
+(4, 'Zakir Auto Part', 'Zakir Hussain', '8982288786', 'zakir@gmail.com', '', 5, '2021-03-26', ''),
+(5, 'demo1234', 'spsoni', '1234567891', 'ssdd@gmail.com', 'demo', 3, '2021-03-26', '1234568790');
 
 -- --------------------------------------------------------
 
 --
--- Table structure for table `visit_details`
+-- Table structure for table `visit_follow_up`
 --
 
-CREATE TABLE `visit_details` (
-  `visit_id` int(11) NOT NULL,
+DROP TABLE IF EXISTS `visit_follow_up`;
+CREATE TABLE IF NOT EXISTS `visit_follow_up` (
+  `follow_up_id` int(11) NOT NULL AUTO_INCREMENT,
   `staff_id` int(11) NOT NULL,
   `company_id` int(11) NOT NULL,
+  `lead_id` int(11) NOT NULL,
   `discussion_summary` text NOT NULL,
   `datetime` datetime NOT NULL,
-  `next_date` date DEFAULT NULL
+  `next_date` date DEFAULT NULL,
+  `response` int(11) NOT NULL DEFAULT '1',
+  `status` int(11) NOT NULL DEFAULT '1',
+  PRIMARY KEY (`follow_up_id`)
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4;
 
---
--- Dumping data for table `visit_details`
---
-
-INSERT INTO `visit_details` (`visit_id`, `staff_id`, `company_id`, `discussion_summary`, `datetime`, `next_date`) VALUES
-(1, 3, 1, 'asasasasa', '2020-11-21 00:00:00', '0000-00-00');
+-- --------------------------------------------------------
 
 --
--- Indexes for dumped tables
+-- Table structure for table `visit_lead`
 --
 
---
--- Indexes for table `banner`
---
-ALTER TABLE `banner`
-  ADD PRIMARY KEY (`banner_id`);
-
---
--- Indexes for table `category`
---
-ALTER TABLE `category`
-  ADD PRIMARY KEY (`category_id`);
-
---
--- Indexes for table `city`
---
-ALTER TABLE `city`
-  ADD PRIMARY KEY (`city_id`),
-  ADD KEY `sta_id` (`state_id`),
-  ADD KEY `con_id` (`country_id`),
-  ADD KEY `city_id` (`city_id`),
-  ADD KEY `city_name` (`city_name`);
-
---
--- Indexes for table `client`
---
-ALTER TABLE `client`
-  ADD PRIMARY KEY (`client_id`);
-
---
--- Indexes for table `cms`
---
-ALTER TABLE `cms`
-  ADD PRIMARY KEY (`cms_id`);
-
---
--- Indexes for table `config`
---
-ALTER TABLE `config`
-  ADD PRIMARY KEY (`id`),
-  ADD UNIQUE KEY `name` (`name`);
-
---
--- Indexes for table `config_payment_mode`
---
-ALTER TABLE `config_payment_mode`
-  ADD PRIMARY KEY (`id`),
-  ADD UNIQUE KEY `mode` (`mode`);
-
---
--- Indexes for table `country`
---
-ALTER TABLE `country`
-  ADD PRIMARY KEY (`country_id`),
-  ADD KEY `continent_name` (`continent_name`),
-  ADD KEY `country_name` (`country_name`);
-
---
--- Indexes for table `enquiry`
---
-ALTER TABLE `enquiry`
-  ADD PRIMARY KEY (`enquiry_id`);
-
---
--- Indexes for table `label`
---
-ALTER TABLE `label`
-  ADD PRIMARY KEY (`label_id`),
-  ADD UNIQUE KEY `label` (`label`);
-
---
--- Indexes for table `label_value`
---
-ALTER TABLE `label_value`
-  ADD PRIMARY KEY (`id`);
-
---
--- Indexes for table `language`
---
-ALTER TABLE `language`
-  ADD PRIMARY KEY (`language_id`),
-  ADD UNIQUE KEY `language` (`language`);
-
---
--- Indexes for table `media_image`
---
-ALTER TABLE `media_image`
-  ADD PRIMARY KEY (`image_id`);
-
---
--- Indexes for table `message_templates`
---
-ALTER TABLE `message_templates`
-  ADD PRIMARY KEY (`id`);
-
---
--- Indexes for table `modules`
---
-ALTER TABLE `modules`
-  ADD PRIMARY KEY (`module_id`);
-
---
--- Indexes for table `module_group`
---
-ALTER TABLE `module_group`
-  ADD PRIMARY KEY (`group_id`);
-
---
--- Indexes for table `product`
---
-ALTER TABLE `product`
-  ADD PRIMARY KEY (`product_id`);
-
---
--- Indexes for table `quote`
---
-ALTER TABLE `quote`
-  ADD PRIMARY KEY (`quote_id`);
-
---
--- Indexes for table `service`
---
-ALTER TABLE `service`
-  ADD PRIMARY KEY (`service_id`);
-
---
--- Indexes for table `staff`
---
-ALTER TABLE `staff`
-  ADD PRIMARY KEY (`staff_id`);
-
---
--- Indexes for table `state`
---
-ALTER TABLE `state`
-  ADD PRIMARY KEY (`state_id`),
-  ADD KEY `state_name` (`state_name`),
-  ADD KEY `country_id` (`country_id`);
-
---
--- Indexes for table `support`
---
-ALTER TABLE `support`
-  ADD PRIMARY KEY (`support_id`);
-
---
--- Indexes for table `user`
---
-ALTER TABLE `user`
-  ADD PRIMARY KEY (`user_id`);
-
---
--- Indexes for table `user_permission`
---
-ALTER TABLE `user_permission`
-  ADD PRIMARY KEY (`id`);
-
---
--- Indexes for table `user_role`
---
-ALTER TABLE `user_role`
-  ADD PRIMARY KEY (`role_id`);
-
---
--- Indexes for table `visit`
---
-ALTER TABLE `visit`
-  ADD PRIMARY KEY (`company_id`);
-
---
--- Indexes for table `visit_details`
---
-ALTER TABLE `visit_details`
-  ADD PRIMARY KEY (`visit_id`);
-
---
--- AUTO_INCREMENT for dumped tables
---
-
---
--- AUTO_INCREMENT for table `banner`
---
-ALTER TABLE `banner`
-  MODIFY `banner_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
-
---
--- AUTO_INCREMENT for table `category`
---
-ALTER TABLE `category`
-  MODIFY `category_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
-
---
--- AUTO_INCREMENT for table `city`
---
-ALTER TABLE `city`
-  MODIFY `city_id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=148721;
-
---
--- AUTO_INCREMENT for table `client`
---
-ALTER TABLE `client`
-  MODIFY `client_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
-
---
--- AUTO_INCREMENT for table `cms`
---
-ALTER TABLE `cms`
-  MODIFY `cms_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=58;
-
---
--- AUTO_INCREMENT for table `config`
---
-ALTER TABLE `config`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=50;
-
---
--- AUTO_INCREMENT for table `config_payment_mode`
---
-ALTER TABLE `config_payment_mode`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
-
---
--- AUTO_INCREMENT for table `country`
---
-ALTER TABLE `country`
-  MODIFY `country_id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=241;
-
---
--- AUTO_INCREMENT for table `enquiry`
---
-ALTER TABLE `enquiry`
-  MODIFY `enquiry_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=19;
-
---
--- AUTO_INCREMENT for table `label`
---
-ALTER TABLE `label`
-  MODIFY `label_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=158;
-
---
--- AUTO_INCREMENT for table `label_value`
---
-ALTER TABLE `label_value`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=272;
-
---
--- AUTO_INCREMENT for table `language`
---
-ALTER TABLE `language`
-  MODIFY `language_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
-
---
--- AUTO_INCREMENT for table `media_image`
---
-ALTER TABLE `media_image`
-  MODIFY `image_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=20;
-
---
--- AUTO_INCREMENT for table `message_templates`
---
-ALTER TABLE `message_templates`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
-
---
--- AUTO_INCREMENT for table `modules`
---
-ALTER TABLE `modules`
-  MODIFY `module_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=31;
-
---
--- AUTO_INCREMENT for table `module_group`
---
-ALTER TABLE `module_group`
-  MODIFY `group_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
-
---
--- AUTO_INCREMENT for table `product`
---
-ALTER TABLE `product`
-  MODIFY `product_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
-
---
--- AUTO_INCREMENT for table `quote`
---
-ALTER TABLE `quote`
-  MODIFY `quote_id` int(11) NOT NULL AUTO_INCREMENT;
-
---
--- AUTO_INCREMENT for table `service`
---
-ALTER TABLE `service`
-  MODIFY `service_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=12;
-
---
--- AUTO_INCREMENT for table `staff`
---
-ALTER TABLE `staff`
-  MODIFY `staff_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
-
---
--- AUTO_INCREMENT for table `state`
---
-ALTER TABLE `state`
-  MODIFY `state_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3586;
-
---
--- AUTO_INCREMENT for table `support`
---
-ALTER TABLE `support`
-  MODIFY `support_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
-
---
--- AUTO_INCREMENT for table `user`
---
-ALTER TABLE `user`
-  MODIFY `user_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
-
---
--- AUTO_INCREMENT for table `user_permission`
---
-ALTER TABLE `user_permission`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=65;
-
---
--- AUTO_INCREMENT for table `user_role`
---
-ALTER TABLE `user_role`
-  MODIFY `role_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
-
---
--- AUTO_INCREMENT for table `visit`
---
-ALTER TABLE `visit`
-  MODIFY `company_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=15;
-
---
--- AUTO_INCREMENT for table `visit_details`
---
-ALTER TABLE `visit_details`
-  MODIFY `visit_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+DROP TABLE IF EXISTS `visit_lead`;
+CREATE TABLE IF NOT EXISTS `visit_lead` (
+  `lead_id` int(11) NOT NULL AUTO_INCREMENT,
+  `staff_id` int(11) NOT NULL,
+  `company_id` int(11) NOT NULL,
+  `service_id` int(11) NOT NULL,
+  `cost_estimate` varchar(50) NOT NULL,
+  PRIMARY KEY (`lead_id`)
+) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
