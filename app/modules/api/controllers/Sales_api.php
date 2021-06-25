@@ -3,9 +3,7 @@
 if (!defined('BASEPATH'))
     exit('No direct script access allowed');
 
-class Sales_api extends MY_Controller {
-
-     private $response = array("status" => "-1", "message" => "Invalid API Key");
+class Sales_api extends MY_Controller {    
 
     function __construct() {
         parent::__construct();

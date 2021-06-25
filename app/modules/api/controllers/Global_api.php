@@ -11,7 +11,6 @@ class Global_api extends MY_Controller {
     }
 
     function send_email() {
-        $response = array('is_error' => '0', 'msg' => '');
         $this->form_validation->set_rules('to', 'to', 'required|valid_email');
         $this->form_validation->set_rules('subject', 'subject', 'required');
         $this->form_validation->set_rules('message', 'message', 'required');
@@ -23,7 +22,7 @@ class Global_api extends MY_Controller {
                 'to' => $to,
                 'subject' => $subject,
                 'message' => $message
-            );            
+            );
             //---attachmetn------------
             if (isset($_FILES['file']['tmp_name'])) {
                 $file_name = time() . '_' . $_FILES['file']['name'];
@@ -32,12 +31,12 @@ class Global_api extends MY_Controller {
                 $arrParam['attachment'] = $upload_path;
             }
             send_mailgun_mail($arrParam);
-            $response['msg'] = "success";
+            $this->response['status'] = 1;
+            $this->response['message'] = "success";
         } else {
-            $response['is_error'] = 1;
-            $response['msg'] = validation_errors();
+            $this->response['message'] = validation_errors();
         }
-        echo json_encode($response);
+        send_response($this->response);
     }
 
 }
