@@ -21,6 +21,7 @@ if (is_localhost()) {
 $config['media_url'] = $config['base_url'] . 'media/';
 $config['media_path'] = $config['root_path'] . 'media/';
 $config['assets'] = $config['base_url'] . 'assets/';
+$config['mail_api_attachments'] = $config['root_path'] . 'mail_api_attachments/';
 
 $config['tbl_prefix'] = '';
 

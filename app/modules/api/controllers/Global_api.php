@@ -19,14 +19,17 @@ class Global_api extends MY_Controller {
             $to = $this->input->post('to', TRUE);
             $subject = $this->input->post('subject', TRUE);
             $message = $this->input->post('message', TRUE);
-            $from = $this->input->post('from', TRUE);
             $arrParam = array(
                 'to' => $to,
                 'subject' => $subject,
                 'message' => $message
-            );
-            if (isset($from) && $from != "") {
-                $arrParam['from'] = $from;
+            );            
+            //---attachmetn------------
+            if (isset($_FILES['file']['tmp_name'])) {
+                $file_name = time() . '_' . $_FILES['file']['name'];
+                $upload_path = config_item('mail_api_attachments') . $file_name;
+                move_uploaded_file($_FILES['file']['tmp_name'], $upload_path);
+                $arrParam['attachment'] = $upload_path;
             }
             send_mailgun_mail($arrParam);
             $response['msg'] = "success";

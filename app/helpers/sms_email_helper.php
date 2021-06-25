@@ -1,20 +1,17 @@
 <?php
 
-$arrParam = array(
-    "to" => "",
-    "subject" => "",
-    "message" => "",
-    "from" => "",
-    "attachment" => ""
-);
-
+//$arrParam = array(
+//    "to" => "",   // Email address of the recipient(s). Example: "Bob <bob@host.com>". You can use commas to separate multiple recipients.
+//    "subject" => "",
+//    "message" => "",    
+//    "cc" => "",
+//    "bcc" => "",
+//    "attachment" => ""  // physical path of file
+//);
+// param help : https://documentation.mailgun.com/en/latest/api-sending.html#sending
 function send_mailgun_mail($arrParam = array()) {
     $mail = new MailgunMail();
-    if (isset($arrParam['from']) && $arrParam['from'] != "") {
-        $response = $mail->sendMail($arrParam['to'], $arrParam['subject'], $arrParam['message']);
-    } else {
-        $response = $mail->sendMail($arrParam['to'], $arrParam['subject'], $arrParam['message']);
-    }
+    $response = $mail->sendMail($arrParam);
     return $response;
 }
 
