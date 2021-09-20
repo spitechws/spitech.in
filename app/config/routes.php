@@ -23,6 +23,13 @@ foreach ($aAdmin as $controller) {
 }
 
 
+$aHome = array("terms-of-service", "privacy-policy");
+
+foreach ($aHome as $controller) {
+    $route["(:any)"] = "home/home/index/$1";
+}
+
+
 $aSupport = array("support", "support_dashboard");
 
 foreach ($aSupport as $controller) {
