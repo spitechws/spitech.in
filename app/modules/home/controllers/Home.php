@@ -42,7 +42,15 @@ class Home extends MY_Controller {
 
     function cms_page($page_name) {
         $data = $this->load_common_data($page_name);
-        $cms_pages = array('about', 'vision-mission', 'founders-message', 'solution', 'facilities', 'directors-message', 'fee-structure', 'terms-conditions', 'privacy-policy', 'disclaimer', 'academic-calendar', 'examination', 'admission-procedure', 'code-of-conduct', 'scholarship', 'management', 'quality-policy', 'refund-policy', 'placement', 'departments', 'syllabus', 'imp-links', 'edu-links', 'videos');
+        $cms_pages = array(
+            'about', 'vision-mission', 'founders-message',
+            'solution', 'facilities', 'directors-message',
+            'fee-structure', 'terms-of-service',
+            'privacy-policy', 'disclaimer', 'academic-calendar',
+            'examination', 'admission-procedure', 'code-of-conduct',
+            'scholarship', 'management', 'quality-policy', 'refund-policy',
+            'placement', 'departments', 'syllabus', 'imp-links', 'edu-links', 'videos'
+        );
         if (in_array($page_name, $cms_pages)) {
             $view_name = 'cms';
         } else {
@@ -50,6 +58,10 @@ class Home extends MY_Controller {
         }
         switch ($page_name) {
             case "index":
+                break;
+            case "privacy-policy":
+                break;
+            case "terms-of-service":
                 break;
             case "product":
                 break;
@@ -62,7 +74,7 @@ class Home extends MY_Controller {
                 if (isset($aProductDetails->caption)) {
                     $data["cms"]->page_title = $aProductDetails->caption;
                     $data['aProductDetails'] = $aProductDetails;
-                    $data["breadcrumb"] = array("home"=>"Home","product-details?product_id=$product_id"=>"Product Details",""=>$aProductDetails->caption);
+                    $data["breadcrumb"] = array("home" => "Home", "product-details?product_id=$product_id" => "Product Details", "" => $aProductDetails->caption);
                 }
                 break;
 

@@ -54,7 +54,7 @@ function my_menu($user_id = 0) {
     foreach ($results as $key => $value) {
         $ci->db->select('first.*,second.*');
         $ci->db->from(tbl_prefix() . 'user_permission as first');
-        $ci->db->join(tbl_prefix() . 'modules as second', 'first.module_id=second.module_id');
+        $ci->db->join(tbl_prefix() . 'modules as second', 'first.module_id=second.module_id and second.module_id>1');
         if ($user_id > 0) {
             $ci->db->where('user_id', $user_id);
         }

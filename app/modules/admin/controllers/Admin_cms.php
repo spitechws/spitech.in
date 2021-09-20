@@ -17,7 +17,7 @@ class Admin_cms extends MY_Controller {
     $data['title']=lang("CMS");
     $data['menu']='modules';
     $data['breadcrumb']=array(''=>'CMS');
-    $this->load->view('cms-index',$data);
+    $this->load->view('cms/index',$data);
     hide_message();
   }
 
@@ -37,7 +37,7 @@ class Admin_cms extends MY_Controller {
   $data['title']=lang("CMS");
   $data['menu']='modules';
   $data['breadcrumb']=array(''=>'CMS');
-  $this->load->view('cms-form',$data);
+  $this->load->view('cms/form',$data);
 } 
 
 function delete($delete_id=0){

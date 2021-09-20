@@ -1,33 +1,29 @@
+/**
+ * @license Copyright (c) 2003-2021, CKSource - Frederico Knabben. All rights reserved.
+ * For licensing, see https://ckeditor.com/legal/ckeditor-oss-license
+ */
 
-CKEDITOR.editorConfig = function( config ) {
-	// Define changes to default configuration here. For example:
-	// config.language = 'fr';
-	// config.uiColor = '#AADC6E';
-	CKEDITOR.config.format_tags = 'p;h2;h3;h4;h5;h6;pre;address;div';
-	config.extraPlugins = 'moxiemanager,specialchar';
-	config.toolbar_Full = [
-        ['Source','Paste','PasteText','PasteFromWord','-','Undo','Redo','Spell Check As You Type'],
-        ['Bold','Italic','Underline','Strike','Subscript','Superscript','RemoveFormat'],
-        ['NumberedList','BulletedList','Blockquote','-','JustifyLeft','JustifyCenter','JustifyRight','JustifyBlock'],
-		 ['Link','Unlink','Anchor'],
-        ['Image','Table','PageBreak','SpecialChar','Iframe','Smiley'],		
-        ['Styles','Format','Font','FontSize','ShowBlocks'],
-		['TextColor','BGColor'],
-		['About']
-        ] ;
-		
-		 config.toolbar_Basic = [
-        ['Source','Paste','PasteText','PasteFromWord'],
-        ['Bold','Italic','Underline'],      
-		['Link','Unlink'],
-        ['SpecialChar'],		
-		['About']
-        ] ;
-	//config.contentsCss = BASEURL+'ckeditor/css/editor.css';
-			
-    config.removeDialogTabs = 'link:upload;image:Upload';
-    CKEDITOR.config.allowedContent = true;   
-   CKEDITOR.env.isCompatible = true;
+CKEDITOR.editorConfig = function (config) {
+    config.language = 'en';
+    config.format_tags = 'p;h2;h3;h4;h5;h6;pre;address;div';
+    config.extraPlugins = 'specialchar';
+    config.toolbar_Full = [
+        ['Source', 'Paste', 'PasteText', 'PasteFromWord', '-', 'Undo', 'Redo', 'Spell Check As You Type'],
+        ['Bold', 'Italic', 'Underline', 'Strike', 'Subscript', 'Superscript', 'RemoveFormat'],
+        ['NumberedList', 'BulletedList', 'Blockquote', '-', 'JustifyLeft', 'JustifyCenter', 'JustifyRight', 'JustifyBlock'],
+        ['Link', 'Unlink', 'Anchor'],
+        ['Image', 'Table', 'PageBreak', 'SpecialChar', 'Iframe', 'Smiley'],
+        ['Styles', 'Format', 'Font', 'FontSize', 'ShowBlocks'],
+        ['TextColor', 'BGColor'],
+        ['About']
+    ];
+    config.toolbar_Basic = [
+        ['Source', 'Paste', 'PasteText', 'PasteFromWord'],
+        ['Bold', 'Italic', 'Underline'],
+        ['Link', 'Unlink'],
+        ['SpecialChar'],
+        ['About']
+    ];
 };
 
 CKEDITOR.on('instanceReady', function (ev) {
@@ -72,3 +68,4 @@ ev.editor.dataProcessor.htmlFilter.addRules(
         }
     });
 });
+

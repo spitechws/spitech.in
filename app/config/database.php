@@ -2,7 +2,6 @@
 
 defined('BASEPATH') OR exit('No direct script access allowed');
 
-
 $active_group = 'default';
 $query_builder = TRUE;
 $db['default'] = array(
@@ -23,15 +22,9 @@ $db['default'] = array(
     'save_queries' => TRUE
 );
 
-if (is_localhost()) {
-    $db['default']['hostname'] = 'localhost';
-    $db['default']['username'] = 'root';
-    $db['default']['password'] = '';
-    $db['default']['database'] = 'spitech_cms';
-} else {
-    $db['default']['hostname'] = 'localhost';
-    $db['default']['username'] = 'u103431999_spitechcms';
-    $db['default']['password'] = 'Mb%$3d4pbVOGs';
-    $db['default']['database'] = 'u103431999_spitechcms';
-}
+$db['default']['hostname'] = APP_DB_HOST;
+$db['default']['username'] = APP_DB_USER;
+$db['default']['password'] = APP_DB_PASS;
+$db['default']['database'] = APP_DB_NAME;
+
 	

@@ -4,20 +4,10 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 
 $config['api_key'] = 'a6d1ff65b2dc55f9129cf144383cd737';
 
-function is_localhost() {
-    return $_SERVER['REMOTE_ADDR'] == '::1' || $_SERVER['REMOTE_ADDR'] == '127.0.0.1';
-    //return 1;
-}
-
 define('SMS_SERVICE', 1);
 
-if (is_localhost()) {
-    $config['base_url'] = 'http://localhost/inhouse/spitech/spitech.in/';
-    $config['root_path'] = "D:\\wamp64\www\inhouse\spitech\spitech.in\\";
-} else {
-    $config['base_url'] = 'https://spitech.in/';
-    $config['root_path'] = '/home/u103431999/domains/spitech.in/public_html/';
-}
+$config['base_url'] = APP_BASEURL;
+$config['root_path'] = APP_ROOT;
 $config['media_url'] = $config['base_url'] . 'media/';
 $config['media_path'] = $config['root_path'] . 'media/';
 $config['assets'] = $config['base_url'] . 'assets/';

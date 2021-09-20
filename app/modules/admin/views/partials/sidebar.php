@@ -1,15 +1,21 @@
 <div id="sidebar-collapse" class="col-sm-3 col-lg-2 sidebar">	
     <ul class="nav menu">
         <li>
-            <a href="<?php echo base_url() ?>" target="_blank"><span class="glyphicon glyphicon-dashboard"></span> <?php echo lang('View Website') ?></a>
+            <a href="<?php echo base_url() ?>" target="_blank"><span class="glyphicon glyphicon-dashboard"></span>View Website</a>
         </li>
         <li class="<?php get_active("dashboard", $menu) ?>">
-            <a href="<?php echo base_url() ?>admin_dashboard/"><span class="glyphicon glyphicon-dashboard"></span> <?php echo lang('Dashboard') ?></a>
+            <a href="<?php echo base_url() ?>admin_dashboard/"><span class="glyphicon glyphicon-dashboard"></span>Dashboard</a>
+        </li>
+        <li class="<?php get_active("cms", $menu) ?>">
+            <a href="<?php echo base_url() ?>admin_cms/"><span class="glyphicon glyphicon-dashboard"></span>CMS(Pages)</a>
+        </li>
+        <li class="<?php get_active("media", $menu) ?>">
+            <a href="<?php echo base_url() ?>admin_media/"><span class="glyphicon glyphicon-dashboard"></span>Media</a>
         </li>
 
         <?php
         $aMenu = my_all_menu();
-        //debug($aMenu);
+   
         if ($_SESSION['aUser']->user_id > 1) {
             $aMenu = my_menu($_SESSION['aUser']->user_id);
         }
@@ -32,7 +38,7 @@
                         </a>					
                         <ul class="children collapse <?php echo $collapse; ?>" id="sub-item-<?php echo $data->group_id; ?>">
                             <?php
-                            foreach ($aChildMenu as $data1) {
+                            foreach ($aChildMenu as $data1) {                                
                                 ?>
                                 <li>
                                     <a href="<?php echo base_url() ?><?php echo $data1->url; ?>/"><span class="<?php echo $data1->icon; ?>"></span>&nbsp;<?php echo lang($data1->title); ?></a>

@@ -31,6 +31,7 @@ class Superadmin_model extends MY_Model {
 		$this->db->from(tbl_prefix().'modules as t1');
 		$this->db->join(tbl_prefix().'module_group as t2','t1.group_id=t2.group_id','LEFT');				
 		$this->db->where($aWhere);
+                $this->db->where('t1.module_id>',1);
 		if(isset($_GET['search'])){
 			if(isset($_GET['from_date']) && $_GET['from_date']!=''){
 				$this->db->where('DATE(t1.created_date) >=',date('Y-m-d',strtotime($_GET['from_date'])));
