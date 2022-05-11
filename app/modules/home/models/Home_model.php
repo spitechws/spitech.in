@@ -3,25 +3,27 @@
 if (!defined('BASEPATH'))
     exit('No direct script access allowed');
 
-class Home_model extends MY_Model {
+class Home_model extends MY_Model
+{
 
-    function __construct() {
+    function __construct()
+    {
         parent::__construct();
     }
 
-    function product_list($aWhere = array(), $str_select = "") {
-        if ($str_select == "") {
-            $str_select = 't1.caption,t1.product_id';
-        }
+    function product_list()
+    {
+        $str_select = 't1.caption,t1.product_id';
         $this->db->select($str_select);
         $this->db->from(tbl_prefix() . 'product as t1');
-        $this->db->where($aWhere);
-        $this->db->order_by("t1.sequence_no", 'asc');
+        $this->db->where("t1.status", '1');
+        $this->db->order_by("t1.caption", 'asc');
         $res = $this->db->get()->result();
         return $res;
     }
 
-    function save_enquiry() {
+    function save_enquiry()
+    {
         $response = array('is_error' => '0', 'class' => 'text-success', 'msg' => '');
         $this->form_validation->set_rules('first_name', 'First Name', 'required');
         $this->form_validation->set_rules('contact_no', 'Mobile Number', 'required|valid_mobile');
@@ -65,7 +67,8 @@ class Home_model extends MY_Model {
         return $response;
     }
 
-    function save_quote() {
+    function save_quote()
+    {
 
         $response = array('is_error' => '0', 'class' => 'text-success', 'msg' => '');
         $this->form_validation->set_rules('name', 'Name', 'required');
@@ -98,7 +101,8 @@ class Home_model extends MY_Model {
         return $response;
     }
 
-    function save_feedback() {
+    function save_feedback()
+    {
 
         $response = array('is_error' => '0', 'class' => 'text-success', 'msg' => '');
         $this->form_validation->set_rules('name', 'Name', 'required');
@@ -128,7 +132,8 @@ class Home_model extends MY_Model {
         return $response;
     }
 
-    function job_apply() {
+    function job_apply()
+    {
         $response = array('is_error' => '0', 'class' => 'text-success', 'msg' => '');
         $this->form_validation->set_rules('name', 'Name', 'required');
         $this->form_validation->set_rules('mobile', 'Mobile', "required");
@@ -173,7 +178,8 @@ class Home_model extends MY_Model {
         return $response;
     }
 
-    function get_location($search_text) {
+    function get_location($search_text)
+    {
         $this->db->select('t1.country_name,t2.state_name,t3.city_id,t3.city_name');
         $this->db->from(tbl_prefix() . 'country as t1');
         $this->db->from(tbl_prefix() . 'state as t2', 't1.country_id=t2.country_id');
@@ -186,7 +192,8 @@ class Home_model extends MY_Model {
         return $res;
     }
 
-    function send_message($customer_id, $booking_id) {
+    function send_message($customer_id, $booking_id)
+    {
         $aCustomer = get_row('customer', array('customer_id' => $customer_id));
         $aBooking = get_row('booking', array('booking_id' => $booking_id));
 
@@ -200,7 +207,8 @@ class Home_model extends MY_Model {
         return $aBooking->booking_code;
     }
 
-    function gallery_image_list1($aWhere = array(), $limit) {
+    function gallery_image_list1($aWhere = array(), $limit)
+    {
         $this->db->select('a.*,b.title,b.status');
         $this->db->from(tbl_prefix() . 'gallery_image as a');
         $this->db->join(tbl_prefix() . 'gallery as b', 'a.gallery_id=b.gallery_id');
@@ -210,7 +218,8 @@ class Home_model extends MY_Model {
         return $results;
     }
 
-    function product_list_home($aWhere = array(), $limit) {
+    function product_list_home($aWhere = array(), $limit)
+    {
         $this->db->select('t1.*');
         $this->db->from(tbl_prefix() . 'product as t1');
         $this->db->where('t1.status', 1);
@@ -221,7 +230,8 @@ class Home_model extends MY_Model {
         return $results;
     }
 
-    function get_recipe_of_the_day() {
+    function get_recipe_of_the_day()
+    {
         $this->db->select('t1.*');
         $this->db->from(tbl_prefix() . 'recipe as t1');
         $this->db->where('t1.recipe_type', 1);
@@ -233,7 +243,8 @@ class Home_model extends MY_Model {
         return $res;
     }
 
-    function get_recipe_random_list($limit = 4) {
+    function get_recipe_random_list($limit = 4)
+    {
         $this->db->select('t1.*');
         $this->db->from(tbl_prefix() . 'recipe as t1');
         $this->db->where('t1.status', 1);
@@ -244,7 +255,8 @@ class Home_model extends MY_Model {
     }
 
     //-----------Get All Recipe List-------------
-    function get_recipe_list($aWhere = array()) {
+    function get_recipe_list($aWhere = array())
+    {
         $this->db->select('t1.*');
         $this->db->from(tbl_prefix() . 'recipe as t1');
         $this->db->where('t1.status', 1);
@@ -255,7 +267,8 @@ class Home_model extends MY_Model {
     }
 
     //-----------Get Latest Recipe List-------------
-    function get_latest_recipe_list() {
+    function get_latest_recipe_list()
+    {
         $this->db->select('t1.*');
         $this->db->from(tbl_prefix() . 'recipe as t1');
         $this->db->where('t1.recipe_type', 0);
@@ -266,15 +279,13 @@ class Home_model extends MY_Model {
         return $res;
     }
 
-//--------------Get Category List---------------
-    function get_category_list() {
+    //--------------Get Category List---------------
+    function get_category_list()
+    {
         $this->db->select('t1.*');
         $this->db->from(tbl_prefix() . 'category as t1');
         //$this->db->where('status','1');
         $res = $this->db->get()->result();
         return $res;
     }
-
 }
-
-?>
