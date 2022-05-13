@@ -3,18 +3,23 @@
 if (!defined('BASEPATH'))
     exit('No direct script access allowed');
 
-class Product_model extends MY_Model {
+class Product_model extends MY_Model
+{
 
-    function __construct() {
+    function __construct()
+    {
         parent::__construct();
         parent::setTable('product');
     }
 
-    function add() {
+    function add()
+    {
         //debug($_FILES);
         $response = array('is_error' => '0', 'class' => 'text-success', 'msg' => '');
         $editId = $this->input->post('product_id');
         $this->form_validation->set_rules('caption', lang('Image Caption'), "required");
+        $this->form_validation->set_rules('price', 'Price', "required");
+        $this->form_validation->set_rules('demo_url', 'Demo URL', "required");
         if ($this->form_validation->run() == TRUE) {
             $caption = $this->input->post('caption', TRUE);
             $note = $this->input->post('note', TRUE);
@@ -68,7 +73,8 @@ class Product_model extends MY_Model {
         return $response;
     }
 
-    function get_list($str_select = '*', $aWhere = array()) {
+    function get_list($str_select = '*', $aWhere = array())
+    {
 
         $this->db->select($str_select);
         $this->db->from(tbl_prefix() . 'product as t1');
@@ -87,7 +93,5 @@ class Product_model extends MY_Model {
         return $res;
     }
 
-//---------------front controller methods------------
+    //---------------front controller methods------------
 }
-
-?>
