@@ -53,14 +53,15 @@
  *
  * NOTE: If you change these, also change the error_reporting() code below
  */
- function is_localhost()
+function is_localhost()
 {
     return $_SERVER['REMOTE_ADDR'] == '::1' || $_SERVER['REMOTE_ADDR'] == '127.0.0.1';
 }
+
 if(is_localhost()){
 	define('ENVIRONMENT', 'development');
 }else{
-define('ENVIRONMENT', 'production');
+	define('ENVIRONMENT', 'production');
 }
 
 /*
