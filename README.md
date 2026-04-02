@@ -1,2 +1,0 @@
-# spitech.in
-Website
