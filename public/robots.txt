@@ -1,0 +1,31 @@
+User-agent: *
+Allow: /
+Sitemap: https://spitech.in/sitemap.xml
+
+# Crawl-delay recommendations
+Crawl-delay: 1
+
+# Disallow admin and sensitive areas
+Disallow: /admin/
+Disallow: /api/
+Disallow: /storage/
+Disallow: /vendor/
+Disallow: /node_modules/
+
+# Allow important assets
+Allow: /assets/css/
+Allow: /assets/js/
+Allow: /assets/img/
+
+# Bot-specific rules
+User-agent: Googlebot
+Allow: /
+Crawl-delay: 0.5
+
+User-agent: Bingbot
+Allow: /
+Crawl-delay: 1
+
+User-agent: Slurp
+Allow: /
+Crawl-delay: 2
