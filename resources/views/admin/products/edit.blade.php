@@ -63,7 +63,7 @@
             <div class="row mb-3">
               <label class="col-sm-3 col-form-label">Full Description</label>
               <div class="col-sm-9">
-                <textarea name="description" id="description_editor" class="form-control ckeditor" rows="6">{{ old('description', $product->description) }}</textarea>
+                <textarea name="description" id="description_editor" class="form-control ckeditor" rows="6">{{ old('description', is_array($product->description) ? json_encode($product->description) : $product->description) }}</textarea>
                 <small class="text-muted">Detailed description shown on Product detail page (supports HTML & rich formatting)</small>
               </div>
             </div>
@@ -75,7 +75,7 @@
                   @if($product->features && is_array($product->features))
                     @foreach($product->features as $index => $feature)
                       <div class="feature-item mb-2 d-flex align-items-center gap-2">
-                        <input type="text" name="features[]" class="form-control feature-input" value="{{ $feature }}" placeholder="Enter feature (e.g., 24/7 Support)">
+                        <input type="text" name="features[]" class="form-control feature-input" value="{{ is_array($feature) ? json_encode($feature) : $feature }}" placeholder="Enter feature (e.g., 24/7 Support)">
                         <button type="button" class="btn btn-danger btn-sm remove-feature" title="Remove feature">
                           <i class="bi bi-trash"></i>
                         </button>
