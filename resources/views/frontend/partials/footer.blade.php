@@ -11,11 +11,8 @@
                 <!-- Company Info -->
                 <div class="col-lg-4 col-md-6">
                     <div class="widget footer-widget">
-                        <div class="footer-logo mb-4">
-                            <a href="{{ route('home') }}" style="font-size: 2rem; font-weight: 800; color: #fff; text-decoration: none;">
-                                <span style="color: var(--theme-color2);">{{ \App\Helpers\SiteSettings::get('website_name', 'Spi') }}</span>{{ \App\Helpers\SiteSettings::get('website_tagline', 'Tech') }}
-                            </a>
-                        </div>
+                        
+                         <h3 class="widget_title" style="color: var(--theme-color2); font-size: 1.2rem; font-weight: 700; margin-bottom: 25px; text-transform: uppercase;">About Us</h3>
                         <p class="footer-text" style="color: rgba(255,255,255,0.8); line-height: 1.8; margin-bottom: 25px;">
                             Leading Software Product & IT Solution Provider Company in Bilaspur, Chhattisgarh. We deliver innovative Web Development, App Development, Digital Marketing & Enterprise Solutions.
                         </p>
@@ -467,7 +464,7 @@
                 <script>
                     document.write(new Date().getFullYear())
                 </script> <a href="{{ route('home') }}">{{ \App\Helpers\SiteSettings::get('website_name', 'Spitech Web Services Pvt. Ltd.') }}</a>
-                All Rights Reserved. Designed & Developed by <a href="{{ route('contact') }}">{{ \App\Helpers\SiteSettings::get('website_name', 'Spitech Team') }}</a>
+                All Rights Reserved. </a>
             </p>
         </div>
     </div>

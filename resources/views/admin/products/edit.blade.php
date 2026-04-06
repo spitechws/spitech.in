@@ -32,14 +32,14 @@
             </div>
           @endif
           
-          <form method="POST" action="{{ route('admin.products.update', $Product->id) }}" enctype="multipart/form-data" id="ProductForm">
+          <form method="POST" action="{{ route('admin.products.update', $product->id) }}" enctype="multipart/form-data" id="ProductForm">
             @csrf
             @method('PUT')
             
             <div class="row mb-3">
               <label class="col-sm-3 col-form-label">Product Name <span class="text-danger">*</span></label>
               <div class="col-sm-9">
-                <input type="text" name="name" id="Product_name" class="form-control" value="{{ old('name', $Product->name) }}" placeholder="Enter Product name" onkeyup="generateSlug()">
+                <input type="text" name="name" id="Product_name" class="form-control" value="{{ old('name', $product->name) }}" placeholder="Enter Product name" onkeyup="generateSlug()">
                 <small class="text-muted">Product name/title</small>
               </div>
             </div>
@@ -47,15 +47,15 @@
             <div class="row mb-3">
               <label class="col-sm-3 col-form-label">Slug</label>
               <div class="col-sm-9">
-                <input type="text" name="slug" id="Product_slug" class="form-control" value="{{ old('slug', $Product->slug) }}" placeholder="Product-url-slug">
-                <small class="text-muted">URL: /Product/<span id="slug_preview">{{ $Product->slug }}</span></small>
+                <input type="text" name="slug" id="Product_slug" class="form-control" value="{{ old('slug', $product->slug) }}" placeholder="Product-url-slug">
+                <small class="text-muted">URL: /Product/<span id="slug_preview">{{ $product->slug }}</span></small>
               </div>
             </div>
             
             <div class="row mb-3">
               <label class="col-sm-3 col-form-label">Short Description</label>
               <div class="col-sm-9">
-                <textarea name="short_description" class="form-control" rows="3" placeholder="Brief description (shown on listing)">{{ old('short_description', $Product->short_description) }}</textarea>
+                <textarea name="short_description" class="form-control" rows="3" placeholder="Brief description (shown on listing)">{{ old('short_description', $product->short_description) }}</textarea>
                 <small class="text-muted">Brief description shown on Product listing</small>
               </div>
             </div>
@@ -63,7 +63,7 @@
             <div class="row mb-3">
               <label class="col-sm-3 col-form-label">Full Description</label>
               <div class="col-sm-9">
-                <textarea name="description" id="description_editor" class="form-control ckeditor" rows="6">{{ old('description', $Product->description) }}</textarea>
+                <textarea name="description" id="description_editor" class="form-control ckeditor" rows="6">{{ old('description', $product->description) }}</textarea>
                 <small class="text-muted">Detailed description shown on Product detail page (supports HTML & rich formatting)</small>
               </div>
             </div>
@@ -72,8 +72,8 @@
               <label class="col-sm-3 col-form-label">Features</label>
               <div class="col-sm-9">
                 <div id="features_container">
-                  @if($Product->features && is_array($Product->features))
-                    @foreach($Product->features as $index => $feature)
+                  @if($product->features && is_array($product->features))
+                    @foreach($product->features as $index => $feature)
                       <div class="feature-item mb-2 d-flex align-items-center gap-2">
                         <input type="text" name="features[]" class="form-control feature-input" value="{{ $feature }}" placeholder="Enter feature (e.g., 24/7 Support)">
                         <button type="button" class="btn btn-danger btn-sm remove-feature" title="Remove feature">
@@ -100,7 +100,7 @@
             <div class="row mb-3">
               <label class="col-sm-3 col-form-label">WhatsApp Number</label>
               <div class="col-sm-9">
-                <input type="text" name="whatsapp_number" class="form-control" value="{{ old('whatsapp_number', $Product->whatsapp_number) }}" placeholder="+91 1234567890">
+                <input type="text" name="whatsapp_number" class="form-control" value="{{ old('whatsapp_number', $product->whatsapp_number) }}" placeholder="+91 1234567890">
                 <small class="text-muted">WhatsApp number for inquiry (with country code, e.g., +91 1234567890)</small>
               </div>
             </div>
@@ -108,9 +108,9 @@
             <div class="row mb-3">
               <label class="col-sm-3 col-form-label">Product Image</label>
               <div class="col-sm-9">
-                @if($Product->image)
+                @if($product->image)
                   <div class="mb-2">
-                    <img src="{{ asset('storage/' . $Product->image) }}" alt="Current Image" style="max-width: 300px; max-height: 200px;" class="rounded">
+                    <img src="{{ asset('storage/' . $product->image) }}" alt="Current Image" style="max-width: 300px; max-height: 200px;" class="rounded">
                     <p class="text-muted small mt-1">Current Image</p>
                     <div class="mt-2">
                       <label class="form-check-label">
@@ -129,7 +129,7 @@
             <div class="row mb-3">
               <label class="col-sm-3 col-form-label">Meta Keywords</label>
               <div class="col-sm-9">
-                <input type="text" name="meta_keywords" class="form-control" value="{{ old('meta_keywords', $Product->meta_keywords) }}" placeholder="keyword1, keyword2, keyword3">
+                <input type="text" name="meta_keywords" class="form-control" value="{{ old('meta_keywords', $product->meta_keywords) }}" placeholder="keyword1, keyword2, keyword3">
                 <small class="text-muted">SEO keywords (comma separated)</small>
               </div>
             </div>
@@ -137,7 +137,7 @@
             <div class="row mb-3">
               <label class="col-sm-3 col-form-label">Meta Description</label>
               <div class="col-sm-9">
-                <textarea name="meta_description" class="form-control" rows="3" placeholder="Meta description for SEO">{{ old('meta_description', $Product->meta_description) }}</textarea>
+                <textarea name="meta_description" class="form-control" rows="3" placeholder="Meta description for SEO">{{ old('meta_description', $product->meta_description) }}</textarea>
                 <small class="text-muted">SEO meta description</small>
               </div>
             </div>
@@ -146,8 +146,8 @@
               <label class="col-sm-3 col-form-label">Status <span class="text-danger">*</span></label>
               <div class="col-sm-9">
                 <select name="status" class="form-select">
-                  <option value="active" {{ old('status', $Product->status) == 'active' ? 'selected' : '' }}>Active</option>
-                  <option value="inactive" {{ old('status', $Product->status) == 'inactive' ? 'selected' : '' }}>Inactive</option>
+                  <option value="active" {{ old('status', $product->status) == 'active' ? 'selected' : '' }}>Active</option>
+                  <option value="inactive" {{ old('status', $product->status) == 'inactive' ? 'selected' : '' }}>Inactive</option>
                 </select>
               </div>
             </div>
@@ -155,7 +155,7 @@
             <div class="row mb-3">
               <label class="col-sm-3 col-form-label">Order</label>
               <div class="col-sm-9">
-                <input type="number" name="order" class="form-control" value="{{ old('order', $Product->order) }}" min="0">
+                <input type="number" name="order" class="form-control" value="{{ old('order', $product->order) }}" min="0">
                 <small class="text-muted">Lower numbers appear first in listing</small>
               </div>
             </div>
