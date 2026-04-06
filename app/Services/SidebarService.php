@@ -26,6 +26,14 @@ class SidebarService
                 'active' => request()->routeIs('admin.dashboard'),
             ],
             [
+                'title' => 'Visit Website',
+                'icon' => 'bi-globe',
+                'route' => 'home',
+                'permission' => null,
+                'active' => false,
+                'target' => '_blank',
+            ],
+            [
                 'title' => 'Website Module',
                 'icon' => 'bi-window-desktop',
                 'permission' => null,

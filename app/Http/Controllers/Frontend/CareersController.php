@@ -68,6 +68,14 @@ class CareersController extends Controller
     }
     
     /**
+     * Display Our Culture page
+     */
+    public function ourCulture()
+    {
+        return view('frontend.pages.our-culture');
+    }
+    
+    /**
      * Display Internship Programs page
      */
     public function internshipPrograms()
