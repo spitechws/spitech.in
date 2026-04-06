@@ -458,6 +458,10 @@
                         <div class="product-image-card">
                             <img src="{{ asset('storage/' . $product->image) }}" alt="{{ $product->name }}" class="img-fluid">
                         </div>
+                    @else
+                        <div class="product-image-card" style="background: linear-gradient(135deg, #0e3556 0%, #1a4a6e 100%); display: flex; align-items: center; justify-content: center; min-height: 400px;">
+                            <i class="fa-solid fa-box-open" style="font-size: 8rem; color: rgba(255,255,255,0.3);"></i>
+                        </div>
                     @endif
 
                     <div class="product-detail-section">
