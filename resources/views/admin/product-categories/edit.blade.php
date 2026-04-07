@@ -9,8 +9,8 @@
             <div class="page-title-box d-sm-flex align-items-center justify-content-between gap-4 pt-sm-3 pb-sm-0 mb-4">
                 <h4 class="mb-sm-0 fs-18 fw-semibold">Edit Product Category</h4>
                 <div class="ms-sm-auto d-flex gap-3 align-items-center">
-                    <a href="{{ route('admin.product-categories.index') }}" class="btn btn-light">
-                        <i class="bi bi-arrow-left me-1"></i> Back to List
+                    <a href="{{ route('admin.products.index', ['tab' => 'categories']) }}" class="btn btn-light">
+                        <i class="bi bi-arrow-left me-1"></i> Back to Products
                     </a>
                 </div>
             </div>
@@ -95,10 +95,11 @@
                                 </div>
                             </div>
                             <div class="col-md-4 mb-3">
-                                <div class="form-check form-switch">
-                                    <input class="form-check-input" type="checkbox" name="status" value="1" {{ old('status', $product_category->status) == 'active' ? 'checked' : '' }}>
-                                    <label class="form-check-label">Active</label>
-                                </div>
+                                <label for="status" class="form-label">Status <span class="text-danger">*</span></label>
+                                <select name="status" class="form-select" required>
+                                    <option value="active" {{ old('status', $product_category->status) === 'active' ? 'selected' : '' }}>Active</option>
+                                    <option value="inactive" {{ old('status', $product_category->status) === 'inactive' ? 'selected' : '' }}>Inactive</option>
+                                </select>
                             </div>
                         </div>
                         
@@ -106,7 +107,7 @@
                             <button type="submit" class="btn btn-primary">
                                 <i class="bi bi-check-circle me-1"></i> Update Category
                             </button>
-                            <a href="{{ route('admin.product-categories.index') }}" class="btn btn-secondary">
+                            <a href="{{ route('admin.products.index', ['tab' => 'categories']) }}" class="btn btn-secondary">
                                 <i class="bi bi-x-circle me-1"></i> Cancel
                             </a>
                         </div>

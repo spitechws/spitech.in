@@ -66,7 +66,7 @@ class ProductCategoryController extends Controller
 
         ProductCategory::create($validated);
 
-        return redirect()->route('admin.product-categories.index')
+        return redirect()->route('admin.products.index', ['tab' => 'categories'])
             ->with('success', 'Product category created successfully.');
     }
 
@@ -111,7 +111,7 @@ class ProductCategoryController extends Controller
 
         $product_category->update($validated);
 
-        return redirect()->route('admin.product-categories.index')
+        return redirect()->route('admin.products.index', ['tab' => 'categories'])
             ->with('success', 'Product category updated successfully.');
     }
 
@@ -122,7 +122,7 @@ class ProductCategoryController extends Controller
     {
         $product_category->delete();
 
-        return redirect()->route('admin.product-categories.index')
+        return redirect()->route('admin.products.index', ['tab' => 'categories'])
             ->with('success', 'Product category deleted successfully.');
     }
 }

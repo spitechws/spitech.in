@@ -228,11 +228,15 @@ Route::prefix('admin')->name('admin.')->group(function () {
         // Products Management Routes
         Route::resource('products', App\Http\Controllers\Admin\ProductController::class)->parameters(['products' => 'product']);
         
-        // Product Categories Management Routes
+        // Product Categories Management Routes - Redirect to Products page with categories tab
+        Route::get('product-categories', function () {
+            return redirect()->route('admin.products.index', ['tab' => 'categories']);
+        })->name('product-categories.index');
         Route::post('product-categories', [App\Http\Controllers\Admin\ProductCategoryController::class, 'store'])->name('product-categories.store');
         Route::put('product-categories/{product_category}', [App\Http\Controllers\Admin\ProductCategoryController::class, 'update'])->name('product-categories.update');
         Route::delete('product-categories/{product_category}', [App\Http\Controllers\Admin\ProductCategoryController::class, 'destroy'])->name('product-categories.destroy');
-        Route::resource('product-categories', App\Http\Controllers\Admin\ProductCategoryController::class)->except(['store', 'update', 'destroy']);
+        Route::get('product-categories/create', [App\Http\Controllers\Admin\ProductCategoryController::class, 'create'])->name('product-categories.create');
+        Route::get('product-categories/{product_category}/edit', [App\Http\Controllers\Admin\ProductCategoryController::class, 'edit'])->name('product-categories.edit');
         
         // FAQs Routes
         Route::resource('faqs', App\Http\Controllers\Admin\FaqController::class)->names([

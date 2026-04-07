@@ -171,13 +171,6 @@
         </div>
 
         <div class="accordion" id="categoriesAccordion">
-          @php
-            $parentCategories = \App\Models\ProductCategory::whereNull('parent_id')
-              ->where('is_parent', true)
-              ->orderBy('order')
-              ->get();
-          @endphp
-
           @foreach($parentCategories as $index => $parent)
             <div class="accordion-item category-item">
               <div class="d-flex align-items-center justify-content-between p-2 border-bottom">
@@ -219,7 +212,7 @@
                                   <i class="{{ $child->icon_class }} text-primary fs-5 me-2"></i>
                                 @endif
                                 <h6 class="card-title mb-1">{{ $child->name }}</h6>
-                                <small class="text-muted">{{ $child->Products->count() }} Products</small>
+                                <small class="text-muted">{{ $child->products ? $child->products->count() : 0 }} products</small>
                               </div>
                               <div class="btn-group">
                                 <a href="{{ route('admin.product-categories.edit', $child->id) }}" class="btn btn-sm btn-outline-primary" title="Edit">
@@ -262,8 +255,29 @@
 
 @section('scripts')
 <script>
-  // Product Search Functionality - Instant Client-Side Search
   document.addEventListener('DOMContentLoaded', function() {
+    // Activate specific tab if URL parameter exists
+    const urlParams = new URLSearchParams(window.location.search);
+    const activeTab = urlParams.get('tab');
+    
+    if (activeTab === 'categories') {
+      const categoriesTab = document.getElementById('categories-tab');
+      const categoriesPane = document.getElementById('categories');
+      const allProductsTab = document.getElementById('all-Products-tab');
+      const allProductsPane = document.getElementById('all-Products');
+      
+      if (categoriesTab && categoriesPane) {
+        // Deactivate All Products tab
+        if (allProductsTab) allProductsTab.classList.remove('active');
+        if (allProductsPane) allProductsPane.classList.remove('show', 'active');
+        
+        // Activate Categories tab
+        categoriesTab.classList.add('active');
+        categoriesPane.classList.add('show', 'active');
+      }
+    }
+  
+    // Product Search Functionality - Instant Client-Side Search
     // Products Tab Search
     const ProductSearchInput = document.getElementById('ProductSearch');
     const ProductsTable = document.getElementById('ProductsTable');
