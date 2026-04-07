@@ -136,9 +136,10 @@
               <label class="col-sm-3 col-form-label">Status <span class="text-danger">*</span></label>
               <div class="col-sm-9">
                 <select name="status" class="form-select">
-                  <option value="active" {{ old('status') == 'active' ? 'selected' : '' }}>Active</option>
+                  <option value="active" {{ old('status', 'active') == 'active' ? 'selected' : '' }}>Active</option>
                   <option value="inactive" {{ old('status') == 'inactive' ? 'selected' : '' }}>Inactive</option>
                 </select>
+                <small class="text-muted">Set to Active to show on website immediately</small>
               </div>
             </div>
             
