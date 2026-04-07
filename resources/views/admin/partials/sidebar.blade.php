@@ -21,7 +21,7 @@
       @else
         {{-- Single menu item --}}
         <li class="nav-item">
-          <a class="nav-link {{ $item['active'] ?? false ? '' : 'collapsed' }}" href="{{ $item['external'] ? $item['url'] : route($item['route']) }}" {{ $item['external'] ?? false ? 'target="_blank"' : '' }}>
+          <a class="nav-link {{ $item['active'] ?? false ? '' : 'collapsed' }}" href="{{ isset($item['external']) && $item['external'] ? $item['url'] : route($item['route']) }}" {{ isset($item['external']) && $item['external'] ? 'target="_blank"' : '' }}>
             <i class="bi {{ $item['icon'] }}"></i>
             <span>{{ $item['title'] }}</span>
           </a>
