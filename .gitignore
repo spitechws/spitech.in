@@ -1,2 +1,53 @@
+# Environment files
 .env
-vendor
+.env.backup
+.env.production
+.phpunit.result.cache
+
+# Dependencies
+vendor/
+node_modules/
+
+# Laravel
+/public/hot
+/public/storage
+/storage/*.key
+
+# IDE
+/.idea
+/.vscode
+*.swp
+*.swo
+*~
+.project
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+/storage/logs/*
+!/storage/logs/.gitkeep
+
+# Compiled assets
+/public/build
+/public/mix-manifest.json
+/public/hot
+
+# Cached views (exclude from git)
+/storage/framework/views/*.php
+/storage/framework/cache/*
+!storage/framework/cache/.gitkeep
+
+# Session files
+/storage/framework/sessions/*
+!storage/framework/sessions/.gitkeep
+
+# Database
+/database/*.sqlite
+
+# Backup files
+*.backup
+*.bak
+*.sql.gz

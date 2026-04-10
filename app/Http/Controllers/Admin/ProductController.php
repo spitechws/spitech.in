@@ -19,7 +19,17 @@ class ProductController extends Controller
     {
         $products = Product::with('category')->orderBy('order')->get();
         \Log::info('Products count: ' . $products->count());
-        return view('admin.products.index', compact('products'));
+        
+        // Load product categories for the categories tab
+        $parentCategories = ProductCategory::whereNull('parent_id')
+            ->where('is_parent', true)
+            ->with(['children' => function ($query) {
+                $query->orderBy('order');
+            }])
+            ->orderBy('order')
+            ->get();
+        
+        return view('admin.products.index', compact('products', 'parentCategories'));
     }
 
     /**

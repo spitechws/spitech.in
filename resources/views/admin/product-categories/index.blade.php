@@ -1,13 +1,13 @@
 ﻿@extends('admin.layouts.app')
 
-@section('title', 'Service Categories')
+@section('title', 'Product Categories')
 
 @section('content')
 <div class="container-fluid">
     <div class="row">
         <div class="col-12">
             <div class="page-title-box d-sm-flex align-items-center justify-content-between gap-4 pt-sm-3 pb-sm-0 mb-4">
-                <h4 class="mb-sm-0 fs-18 fw-semibold">Service Categories Management</h4>
+                <h4 class="mb-sm-0 fs-18 fw-semibold">Product Categories Management</h4>
                 <div class="ms-sm-auto flex-sm-order-last d-flex gap-3 align-items-center">
                     <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addCategoryModal">
                         <i class="bi bi-plus-circle align-bottom me-1"></i> Add New Category
@@ -31,7 +31,7 @@
 
             <div class="card">
                 <div class="card-header">
-                    <h5 class="card-title mb-0">All Service Categories</h5>
+                    <h5 class="card-title mb-0">All Product Categories</h5>
                 </div>
                 <div class="card-body">
                     <div class="table-responsive">
@@ -78,7 +78,7 @@
                                         @endif
                                     </td>
                                     <td>
-                                        <span class="badge bg-success">{{ $category->services->count() }}</span>
+                                        <span class="badge bg-success">{{ $category->products ? $category->products->count() : 0 }}</span>
                                     </td>
                                     <td>
                                         @if($category->show_in_megamenu)
@@ -97,12 +97,12 @@
                                     <td>{{ $category->order }}</td>
                                     <td>
                                         <div class="d-flex gap-2">
-                                            <a href="{{ route('admin.product-categories.create.edit', $category->id) }}" 
+                                            <a href="{{ route('admin.product-categories.edit', $category->id) }}" 
                                                class="btn btn-sm btn-soft-warning btn-icon" 
                                                title="Edit">
                                                 <i class="bi bi-pencil"></i>
                                             </a>
-                                            <form action="{{ route('admin.product-categories.create.destroy', $category->id) }}" 
+                                            <form action="{{ route('admin.product-categories.destroy', $category->id) }}" 
                                                   method="POST" 
                                                   class="d-inline" 
                                                   onsubmit="return confirm('Are you sure? This will also delete all subcategories.');">
@@ -136,7 +136,7 @@
 <div class="modal fade" id="addCategoryModal" tabindex="-1">
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
-            <form action="{{ route('admin.product-categories.create.store') }}" method="POST">
+            <form action="{{ route('admin.product-categories.store') }}" method="POST">
                 @csrf
                 <div class="modal-header">
                     <h5 class="modal-title">Add New Product Category</h5>
@@ -190,10 +190,11 @@
                             </div>
                         </div>
                         <div class="col-md-4 mb-3">
-                            <div class="form-check form-switch">
-                                <input class="form-check-input" type="checkbox" name="status" value="1" checked>
-                                <label class="form-check-label">Active</label>
-                            </div>
+                            <label for="status" class="form-label">Status <span class="text-danger">*</span></label>
+                            <select name="status" class="form-select" required>
+                                <option value="active" selected>Active</option>
+                                <option value="inactive">Inactive</option>
+                            </select>
                         </div>
                     </div>
                 </div>
