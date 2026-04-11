@@ -39,13 +39,17 @@
                 <!-- Quick Links -->
                 <div class="col-lg-2 col-md-6">
                     <div class="widget footer-widget">
-                        <h3 class="widget_title" style="color: var(--theme-color2); font-size: 1.2rem; font-weight: 700; margin-bottom: 25px; text-transform: uppercase;">Quick Links</h3>
+                        <h3 class="widget_title" style="color: var(--theme-color2); font-size: 1.2rem; font-weight: 700; margin-bottom: 25px; text-transform: uppercase;">Our Products</h3>
                         <ul class="menu" style="list-style: none; padding: 0; margin: 0;">
-                            <li style="margin-bottom: 12px;"><a href="{{ route('about-us') }}" style="color: rgba(255,255,255,0.8); text-decoration: none; transition: all 0.3s ease; display: flex; align-items: center; gap: 8px;"><i class="fa-solid fa-chevron-right" style="font-size: 0.7rem; color: var(--theme-color2);"></i> About Us</a></li>
-                            <li style="margin-bottom: 12px;"><a href="{{ url('/services') }}" style="color: rgba(255,255,255,0.8); text-decoration: none; transition: all 0.3s ease; display: flex; align-items: center; gap: 8px;"><i class="fa-solid fa-chevron-right" style="font-size: 0.7rem; color: var(--theme-color2);"></i> Services</a></li>
-                            <li style="margin-bottom: 12px;"><a href="{{ route('portfolio') }}" style="color: rgba(255,255,255,0.8); text-decoration: none; transition: all 0.3s ease; display: flex; align-items: center; gap: 8px;"><i class="fa-solid fa-chevron-right" style="font-size: 0.7rem; color: var(--theme-color2);"></i> Portfolio</a></li>
-                            <li style="margin-bottom: 12px;"><a href="{{ route('careers') }}" style="color: rgba(255,255,255,0.8); text-decoration: none; transition: all 0.3s ease; display: flex; align-items: center; gap: 8px;"><i class="fa-solid fa-chevron-right" style="font-size: 0.7rem; color: var(--theme-color2);"></i> Careers</a></li>
-                            <li style="margin-bottom: 12px;"><a href="{{ route('contact') }}" style="color: rgba(255,255,255,0.8); text-decoration: none; transition: all 0.3s ease; display: flex; align-items: center; gap: 8px;"><i class="fa-solid fa-chevron-right" style="font-size: 0.7rem; color: var(--theme-color2);"></i> Contact</a></li>
+                            @php
+                                $footerProducts = \App\Models\Product::where('status', 'active')
+                                    ->orderBy('order')
+                                    ->take(5)
+                                    ->get();
+                            @endphp
+                            @foreach($footerProducts as $product)
+                            <li style="margin-bottom: 12px;"><a href="{{ route('products.show', $product->slug) }}" style="color: rgba(255,255,255,0.8); text-decoration: none; transition: all 0.3s ease; display: flex; align-items: center; gap: 8px;"><i class="fa-solid fa-chevron-right" style="font-size: 0.7rem; color: var(--theme-color2);"></i> {{ \Illuminate\Support\Str::limit($product->name, 20) }}</a></li>
+                            @endforeach
                         </ul>
                     </div>
                 </div>
@@ -55,11 +59,15 @@
                     <div class="widget footer-widget">
                         <h3 class="widget_title" style="color: var(--theme-color2); font-size: 1.2rem; font-weight: 700; margin-bottom: 25px; text-transform: uppercase;">Our Services</h3>
                         <ul class="menu" style="list-style: none; padding: 0; margin: 0;">
-                            <li style="margin-bottom: 12px;"><a href="{{ route('web-development') }}" style="color: rgba(255,255,255,0.8); text-decoration: none; transition: all 0.3s ease; display: flex; align-items: center; gap: 8px;"><i class="fa-solid fa-chevron-right" style="font-size: 0.7rem; color: var(--theme-color2);"></i> Web Development</a></li>
-                            <li style="margin-bottom: 12px;"><a href="{{ route('mobile-app-development') }}" style="color: rgba(255,255,255,0.8); text-decoration: none; transition: all 0.3s ease; display: flex; align-items: center; gap: 8px;"><i class="fa-solid fa-chevron-right" style="font-size: 0.7rem; color: var(--theme-color2);"></i> App Development</a></li>
-                            <li style="margin-bottom: 12px;"><a href="{{ route('digital-marketing') }}" style="color: rgba(255,255,255,0.8); text-decoration: none; transition: all 0.3s ease; display: flex; align-items: center; gap: 8px;"><i class="fa-solid fa-chevron-right" style="font-size: 0.7rem; color: var(--theme-color2);"></i> Digital Marketing</a></li>
-                            <li style="margin-bottom: 12px;"><a href="{{ route('seo-services') }}" style="color: rgba(255,255,255,0.8); text-decoration: none; transition: all 0.3s ease; display: flex; align-items: center; gap: 8px;"><i class="fa-solid fa-chevron-right" style="font-size: 0.7rem; color: var(--theme-color2);"></i> SEO Services</a></li>
-                            <li style="margin-bottom: 12px;"><a href="{{ route('ecommerce-development') }}" style="color: rgba(255,255,255,0.8); text-decoration: none; transition: all 0.3s ease; display: flex; align-items: center; gap: 8px;"><i class="fa-solid fa-chevron-right" style="font-size: 0.7rem; color: var(--theme-color2);"></i> Ecommerce</a></li>
+                            @php
+                                $footerServices = \App\Models\Service::where('status', 'active')
+                                    ->orderBy('order')
+                                    ->take(5)
+                                    ->get();
+                            @endphp
+                            @foreach($footerServices as $service)
+                            <li style="margin-bottom: 12px;"><a href="{{ route('service-details', $service->slug) }}" style="color: rgba(255,255,255,0.8); text-decoration: none; transition: all 0.3s ease; display: flex; align-items: center; gap: 8px;"><i class="fa-solid fa-chevron-right" style="font-size: 0.7rem; color: var(--theme-color2);"></i> {{ \Illuminate\Support\Str::limit($service->name, 25) }}</a></li>
+                            @endforeach
                         </ul>
                     </div>
                 </div>
