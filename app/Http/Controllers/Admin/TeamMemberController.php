@@ -34,10 +34,10 @@ class TeamMemberController extends BaseAdminController
             'photo' => 'nullable|image|max:2048',
             'department' => 'required|string|max:100',
             'order' => 'nullable|integer|min:0',
-            'is_featured' => 'required|boolean',
+            'is_featured' => 'nullable|boolean',
             'experience_years' => 'nullable|integer|min:0',
             'projects_count' => 'nullable|integer|min:0',
-            'is_active' => 'required|boolean',
+            'is_active' => 'nullable|boolean',
         ]);
 
         if ($request->hasFile('photo')) {
@@ -68,10 +68,10 @@ class TeamMemberController extends BaseAdminController
             'photo' => 'nullable|image|max:2048',
             'department' => 'required|string|max:100',
             'order' => 'nullable|integer|min:0',
-            'is_featured' => 'required|boolean',
+            'is_featured' => 'nullable|boolean',
             'experience_years' => 'nullable|integer|min:0',
             'projects_count' => 'nullable|integer|min:0',
-            'is_active' => 'required|boolean',
+            'is_active' => 'nullable|boolean',
         ]);
 
         if ($request->hasFile('photo')) {

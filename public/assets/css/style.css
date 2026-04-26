@@ -1,9 +1,5 @@
 /*
-Template Name: TechBiz
-Template URL: https://html.vecuro.com/techbiz
-Description: TechBiz - IT Solution & Service HTML Template
-Author: vecuro
-Author URI: https://themeforest.net/user/vecuro_themes
+
 Version: 1.0.0
 */
 /*=================================
@@ -239,7 +235,7 @@ p:empty {
 
 p {
   margin: 0 0 18px 0;
-  color: var(--body-color);
+  color: black;
   line-height: 1.63;
   /* Small devices */
 }

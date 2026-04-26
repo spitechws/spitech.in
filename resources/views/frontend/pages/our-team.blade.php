@@ -16,18 +16,16 @@
 ============================== -->
 @php
     $teamMembers = \App\Models\TeamMember::where('is_active', true)
-        ->orderBy('department')
         ->orderBy('order')
         ->get();
     
     $leadership = $teamMembers->filter(fn($m) => $m->is_featured);
-    $developers = $teamMembers->filter(fn($m) => $m->department === 'development');
-    $designers = $teamMembers->filter(fn($m) => $m->department === 'design');
-    $marketers = $teamMembers->filter(fn($m) => $m->department === 'marketing');
+    // All non-leadership team members in one section, ordered by 'order' field
+    $otherTeamMembers = $teamMembers->filter(fn($m) => !$m->is_featured);
 @endphp
 
 <!--==============================
-    Main Team Content (Same as About Us Team Section)
+    Main Team Content
 ============================== -->
 <section class="about-section" style="background: linear-gradient(180deg, #f8f9fa 0%, #ffffff 100%); padding: 100px 0;">
     <div class="container">
@@ -84,36 +82,40 @@
                 </div>
                 @endforeach
             @else
-            <p style="text-align: center; color: #999; font-size: 18px;">No team members available.</p>
+            <p style="text-align: center; color: #999; font-size: 18px;">No leadership team members available.</p>
             @endif
         </div>
         
-        <!-- Development Team -->
-        @if($developers->count() > 0)
+        <!-- Our Team (All non-leadership members in one section) -->
+        @if($otherTeamMembers->count() > 0)
         <div class="department-section" style="margin: 80px 0;">
             <div class="department-header" style="text-align: center; margin-bottom: 60px;">
-                <h3 class="department-title" style="font-size: 36px; font-weight: 800; color: #0e3556; margin-bottom: 0px; position: relative; display: inline-block;">Core Team</h3>
+                <h3 class="department-title" style="font-size: 36px; font-weight: 800; color: #0e3556; margin-bottom: 0px; position: relative; display: inline-block;">Our Team</h3>
                 <div style="width: 80px; height: 4px; background: linear-gradient(90deg, #0e3556 0%, #var(--theme-color2) 100%); margin: 0px auto 0; border-radius: 2px;"></div>
-                <p style="color: #666; margin-top: 20px; font-size: 18px;">Masterminds crafting innovative solutions</p>
+                <p style="color: #666; margin-top: 20px; font-size: 18px;">Valued members of the SpiTech family</p>
             </div>
             
             <div class="team-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 40px; margin: 40px 0;">
-                @foreach($developers as $developer)
+                @foreach($otherTeamMembers as $member)
                 <div class="team-member" style="background: #fff; border-radius: 24px; overflow: hidden; box-shadow: 0 10px 40px rgba(14,53,86,0.08); transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); text-align: center; border: 2px solid rgba(14,53,86,0.05);">
                     <div class="team-photo" style="position: relative; height: 320px; overflow: hidden; background: linear-gradient(135deg, #0e3556 0%, #1a4a7a 100%);">
-                        <img src="{{ $developer->photo ? asset('storage/' . $developer->photo) : 'https://ui-avatars.com/api/?name=' . urlencode($developer->name) . '&size=800&background=0e3556&color=fff' }}" alt="{{ $developer->name }}" style="width: 100%; height: 100%; object-fit: cover;">
+                        <img src="{{ $member->photo ? asset('storage/' . $member->photo) : 'https://ui-avatars.com/api/?name=' . urlencode($member->name) . '&size=800&background=0e3556&color=fff' }}" alt="{{ $member->name }}" style="width: 100%; height: 100%; object-fit: cover;">
                         <div style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(to top, rgba(14,53,86,0.9) 0%, transparent 100%); padding: 40px 20px 20px;">
                             <div class="team-social" style="display: flex; justify-content: center; gap: 12px; opacity: 0; transform: translateY(20px); transition: all 0.4s ease;">
-                                <a href="#" style="width: 40px; height: 40px; background: rgba(255,255,255,0.2); backdrop-filter: blur(10px); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; text-decoration: none; border: 2px solid rgba(255,255,255,0.3); transition: all 0.3s ease;"><i class="bi bi-linkedin"></i></a>
-                                <a href="#" style="width: 40px; height: 40px; background: rgba(255,255,255,0.2); backdrop-filter: blur(10px); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; text-decoration: none; border: 2px solid rgba(255,255,255,0.3); transition: all 0.3s ease;"><i class="bi bi-github"></i></a>
+                                @if($member->linkedin)
+                                <a href="{{ $member->linkedin }}" target="_blank" style="width: 40px; height: 40px; background: rgba(255,255,255,0.2); backdrop-filter: blur(10px); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; text-decoration: none; border: 2px solid rgba(255,255,255,0.3); transition: all 0.3s ease;"><i class="bi bi-linkedin"></i></a>
+                                @endif
+                                @if($member->github)
+                                <a href="{{ $member->github }}" target="_blank" style="width: 40px; height: 40px; background: rgba(255,255,255,0.2); backdrop-filter: blur(10px); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; text-decoration: none; border: 2px solid rgba(255,255,255,0.3); transition: all 0.3s ease;"><i class="bi bi-github"></i></a>
+                                @endif
                             </div>
                         </div>
                     </div>
                     <div class="team-info" style="padding: 30px;">
-                        <h4 class="team-name" style="font-size: 22px; font-weight: 700; color: #0e3556; margin-bottom: 8px;">{{ $developer->name }}</h4>
-                        <p class="team-role" style="font-size: 16px; color: var(--theme-color2); font-weight: 600; margin-bottom: 15px;">{{ $developer->designation }}</p>
-                        @if($developer->message)
-                        <p class="team-bio" style="font-size: 15px; line-height: 1.7; color: #666; font-style: italic;">"{{ $developer->message }}"</p>
+                        <h4 class="team-name" style="font-size: 22px; font-weight: 700; color: #0e3556; margin-bottom: 8px;">{{ $member->name }}</h4>
+                        <p class="team-role" style="font-size: 16px; color: var(--theme-color2); font-weight: 600; margin-bottom: 15px;">{{ $member->designation }}</p>
+                        @if($member->message)
+                        <p class="team-bio" style="font-size: 15px; line-height: 1.7; color: #666; font-style: italic;">"{{ $member->message }}"</p>
                         @endif
                     </div>
                 </div>
@@ -121,7 +123,6 @@
             </div>
         </div>
         @endif
-        
     
     </div>
 </section>

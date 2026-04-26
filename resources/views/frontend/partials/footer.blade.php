@@ -36,67 +36,39 @@
                     </div>
                 </div>
                 
-                <!-- Quick Links -->
-                <div class="col-lg-2 col-md-6">
+                <!-- Our Products -->
+                <div class="col-lg-4 col-md-6">
                     <div class="widget footer-widget">
-                        <h3 class="widget_title" style="color: var(--theme-color2); font-size: 1.2rem; font-weight: 700; margin-bottom: 25px; text-transform: uppercase;">Quick Links</h3>
+                        <h3 class="widget_title" style="color: var(--theme-color2); font-size: 1.2rem; font-weight: 700; margin-bottom: 25px; text-transform: uppercase;">Our Products</h3>
                         <ul class="menu" style="list-style: none; padding: 0; margin: 0;">
-                            <li style="margin-bottom: 12px;"><a href="{{ route('about-us') }}" style="color: rgba(255,255,255,0.8); text-decoration: none; transition: all 0.3s ease; display: flex; align-items: center; gap: 8px;"><i class="fa-solid fa-chevron-right" style="font-size: 0.7rem; color: var(--theme-color2);"></i> About Us</a></li>
-                            <li style="margin-bottom: 12px;"><a href="{{ url('/services') }}" style="color: rgba(255,255,255,0.8); text-decoration: none; transition: all 0.3s ease; display: flex; align-items: center; gap: 8px;"><i class="fa-solid fa-chevron-right" style="font-size: 0.7rem; color: var(--theme-color2);"></i> Services</a></li>
-                            <li style="margin-bottom: 12px;"><a href="{{ route('portfolio') }}" style="color: rgba(255,255,255,0.8); text-decoration: none; transition: all 0.3s ease; display: flex; align-items: center; gap: 8px;"><i class="fa-solid fa-chevron-right" style="font-size: 0.7rem; color: var(--theme-color2);"></i> Portfolio</a></li>
-                            <li style="margin-bottom: 12px;"><a href="{{ route('careers') }}" style="color: rgba(255,255,255,0.8); text-decoration: none; transition: all 0.3s ease; display: flex; align-items: center; gap: 8px;"><i class="fa-solid fa-chevron-right" style="font-size: 0.7rem; color: var(--theme-color2);"></i> Careers</a></li>
-                            <li style="margin-bottom: 12px;"><a href="{{ route('contact') }}" style="color: rgba(255,255,255,0.8); text-decoration: none; transition: all 0.3s ease; display: flex; align-items: center; gap: 8px;"><i class="fa-solid fa-chevron-right" style="font-size: 0.7rem; color: var(--theme-color2);"></i> Contact</a></li>
+                            @php
+                                $footerProducts = \App\Models\Product::where('status', 'active')
+                                    ->orderBy('order')
+                                    ->take(5)
+                                    ->get();
+                            @endphp
+                            @foreach($footerProducts as $product)
+                            <li style="margin-bottom: 12px;"><a href="{{ route('products.show', $product->slug) }}" style="color: rgba(255,255,255,0.8); text-decoration: none; transition: all 0.3s ease; display: flex; align-items: center; gap: 8px;"><i class="fa-solid fa-chevron-right" style="font-size: 0.7rem; color: var(--theme-color2);"></i> {{ $product->name }}</a></li>
+                            @endforeach
                         </ul>
                     </div>
                 </div>
                 
-                <!-- Services -->
-                <div class="col-lg-3 col-md-6">
+                <!-- Our Services -->
+                <div class="col-lg-4 col-md-6">
                     <div class="widget footer-widget">
                         <h3 class="widget_title" style="color: var(--theme-color2); font-size: 1.2rem; font-weight: 700; margin-bottom: 25px; text-transform: uppercase;">Our Services</h3>
                         <ul class="menu" style="list-style: none; padding: 0; margin: 0;">
-                            <li style="margin-bottom: 12px;"><a href="{{ route('web-development') }}" style="color: rgba(255,255,255,0.8); text-decoration: none; transition: all 0.3s ease; display: flex; align-items: center; gap: 8px;"><i class="fa-solid fa-chevron-right" style="font-size: 0.7rem; color: var(--theme-color2);"></i> Web Development</a></li>
-                            <li style="margin-bottom: 12px;"><a href="{{ route('mobile-app-development') }}" style="color: rgba(255,255,255,0.8); text-decoration: none; transition: all 0.3s ease; display: flex; align-items: center; gap: 8px;"><i class="fa-solid fa-chevron-right" style="font-size: 0.7rem; color: var(--theme-color2);"></i> App Development</a></li>
-                            <li style="margin-bottom: 12px;"><a href="{{ route('digital-marketing') }}" style="color: rgba(255,255,255,0.8); text-decoration: none; transition: all 0.3s ease; display: flex; align-items: center; gap: 8px;"><i class="fa-solid fa-chevron-right" style="font-size: 0.7rem; color: var(--theme-color2);"></i> Digital Marketing</a></li>
-                            <li style="margin-bottom: 12px;"><a href="{{ route('seo-services') }}" style="color: rgba(255,255,255,0.8); text-decoration: none; transition: all 0.3s ease; display: flex; align-items: center; gap: 8px;"><i class="fa-solid fa-chevron-right" style="font-size: 0.7rem; color: var(--theme-color2);"></i> SEO Services</a></li>
-                            <li style="margin-bottom: 12px;"><a href="{{ route('ecommerce-development') }}" style="color: rgba(255,255,255,0.8); text-decoration: none; transition: all 0.3s ease; display: flex; align-items: center; gap: 8px;"><i class="fa-solid fa-chevron-right" style="font-size: 0.7rem; color: var(--theme-color2);"></i> Ecommerce</a></li>
+                            @php
+                                $footerServices = \App\Models\Service::where('status', 'active')
+                                    ->orderBy('order')
+                                    ->take(5)
+                                    ->get();
+                            @endphp
+                            @foreach($footerServices as $service)
+                            <li style="margin-bottom: 12px;"><a href="{{ route('service-details', $service->slug) }}" style="color: rgba(255,255,255,0.8); text-decoration: none; transition: all 0.3s ease; display: flex; align-items: center; gap: 8px;"><i class="fa-solid fa-chevron-right" style="font-size: 0.7rem; color: var(--theme-color2);"></i> {{ $service->name }}</a></li>
+                            @endforeach
                         </ul>
-                    </div>
-                </div>
-                
-                <!-- Contact Info -->
-                <div class="col-lg-3 col-md-6">
-                    <div class="widget footer-widget">
-                        <h3 class="widget_title" style="color: var(--theme-color2); font-size: 1.2rem; font-weight: 700; margin-bottom: 25px; text-transform: uppercase;">Contact Us</h3>
-                        <div class="contact-info" style="color: rgba(255,255,255,0.8);">
-                            <div style="display: flex; gap: 15px; margin-bottom: 20px;">
-                                <div style="width: 40px; height: 40px; background: rgba(255,193,7,0.2); border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-                                    <i class="fa-solid fa-location-dot" style="color: var(--theme-color2);"></i>
-                                </div>
-                                <div>
-                                    <div style="font-weight: 600; color: #fff; margin-bottom: 5px;">Address</div>
-                                    <div style="font-size: 0.9rem; line-height: 1.6;">{{ \App\Helpers\SiteSettings::get('contact_address', '14/178, Samanvaya Bhawan, Vidya Nagar, Bilaspur-495001, CG') }}</div>
-                                </div>
-                            </div>
-                            <div style="display: flex; gap: 15px; margin-bottom: 20px;">
-                                <div style="width: 40px; height: 40px; background: rgba(255,193,7,0.2); border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-                                    <i class="fa-solid fa-phone" style="color: var(--theme-color2);"></i>
-                                </div>
-                                <div>
-                                    <div style="font-weight: 600; color: #fff; margin-bottom: 5px;">Phone</div>
-                                    <div style="font-size: 0.9rem;"><a href="tel:{{ str_replace('-', '', \App\Helpers\SiteSettings::get('contact_phone', '07752413572')) }}" style="color: rgba(255,255,255,0.8); text-decoration: none;">{{ \App\Helpers\SiteSettings::get('contact_phone', '07752-413572') }}</a></div>
-                                </div>
-                            </div>
-                            <div style="display: flex; gap: 15px;">
-                                <div style="width: 40px; height: 40px; background: rgba(255,193,7,0.2); border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-                                    <i class="fa-solid fa-envelope" style="color: var(--theme-color2);"></i>
-                                </div>
-                                <div>
-                                    <div style="font-weight: 600; color: #fff; margin-bottom: 5px;">Email</div>
-                                    <div style="font-size: 0.9rem;"><a href="mailto:{{ \App\Helpers\SiteSettings::get('contact_email', 'info@spitech.in') }}" style="color: rgba(255,255,255,0.8); text-decoration: none;">{{ \App\Helpers\SiteSettings::get('contact_email', 'info@spitech.in') }}</a></div>
-                                </div>
-                            </div>
-                        </div>
                     </div>
                 </div>
             </div>
